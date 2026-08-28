@@ -1,76 +1,286 @@
-# Welcome to your Lovable project
+# Sweethome Ice Cream
 
-## Project info
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-5.4.18-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Tailwind%20CSS-3.4.11-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
+  <img src="https://img.shields.io/badge/shadcn%2Fui-latest-000000?style=for-the-badge&logo=shadcnui&logoColor=white" alt="shadcn/ui" />
+</p>
 
-**URL**: https://lovable.dev/projects/0ac48817-7f20-4e9c-974c-2c8362198777
+<p align="center">
+  <img src="https://img.shields.io/badge/Supabase-2.49.4-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/TanStack%20Query-5.56.2-FF4154?style=for-the-badge&logo=reactquery&logoColor=white" alt="TanStack Query" />
+  <img src="https://img.shields.io/badge/i18next-25.0.1-26A69A?style=for-the-badge&logo=i18next&logoColor=white" alt="i18next" />
+  <img src="https://img.shields.io/badge/Framer%20Motion-12.7.4-EF0095?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+</p>
 
-## How can I edit this code?
+<p align="center">
+  <img src="https://img.shields.io/github/license/htn/sweethome-icecream-web?style=for-the-badge" alt="License" />
+  <img src="https://img.shields.io/github/last-commit/htn/sweethome-icecream-web?style=for-the-badge" alt="Last Commit" />
+</p>
 
-There are several ways of editing your application.
+<p align="center">
+  A modern, responsive e-commerce web application for an artisanal ice cream shop. Built with React, TypeScript, and Tailwind CSS, featuring a delightful orange-themed UI, multi-language support, and seamless shopping experience.
+</p>
 
-**Use Lovable**
+---
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/0ac48817-7f20-4e9c-974c-2c8362198777) and start prompting.
+## Table of Contents
 
-Changes made via Lovable will be committed automatically to this repo.
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Available Scripts](#available-scripts)
+- [Environment Variables](#environment-variables)
+- [Internationalization](#internationalization)
+- [Customization](#customization)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
+- [License](#license)
 
-**Use your preferred IDE**
+---
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Features
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+- **Beautiful Landing Page** — Hero section, featured flavors carousel, "How It's Made" story section, and product highlights
+- **Interactive Menu** — Browse all ice cream flavors with category filters, price range slider, and quick-add to cart
+- **Shopping Cart** — Full cart management with add, remove, update quantity, and clear functionality
+- **Checkout Flow** — Payment page with order summary and QR code generation
+- **Order Management** — Order history tracking and order success confirmation
+- **User Authentication** — Login/Register pages with password change support
+- **Multi-language Support** — Fully localized in English and Vietnamese (i18next)
+- **Responsive Design** — Mobile-first approach with Tailwind CSS breakpoints
+- **Smooth Animations** — Framer Motion animations and Tailwind CSS transitions
+- **Modern UI Components** — Built on shadcn/ui with Radix UI primitives
+- **Real-time Data** — Supabase integration for data persistence
 
-Follow these steps:
+---
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+## Tech Stack
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+| Category | Technology |
+|----------|------------|
+| **Framework** | React 18 + TypeScript |
+| **Build Tool** | Vite |
+| **Styling** | Tailwind CSS + shadcn/ui |
+| **State Management** | React Context (Cart) + TanStack Query |
+| **Routing** | React Router DOM v6 |
+| **Backend/Database** | Supabase |
+| **Forms & Validation** | React Hook Form + Zod |
+| **Animations** | Framer Motion |
+| **Icons** | Lucide React |
+| **i18n** | i18next + react-i18next |
+| **Charts** | Recharts |
+| **Carousels** | Embla Carousel |
+| **Linting** | ESLint + TypeScript ESLint |
 
-# Step 3: Install the necessary dependencies.
-npm i
+---
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18 or higher recommended)
+- [npm](https://www.npmjs.com/) or [Bun](https://bun.sh/)
+- A [Supabase](https://supabase.com/) project (for database features)
+
+### Installation
+
+1. Clone the repository:
+
+   ```sh
+   git clone https://github.com/htn/sweethome-icecream-web.git
+   cd sweethome-icecream-web
+   ```
+
+2. Install dependencies:
+
+   ```sh
+   npm install
+   # or
+   bun install
+   ```
+
+3. Set up environment variables (see [Environment Variables](#environment-variables)).
+
+4. Start the development server:
+
+   ```sh
+   npm run dev
+   # or
+   bun dev
+   ```
+
+5. Open your browser and navigate to `http://localhost:5173`
+
+---
+
+## Project Structure
+
+```
+sweethome-icecream-web/
+├── public/                  # Static assets (favicon, images)
+├── src/
+│   ├── components/          # React components
+│   │   ├── ui/              # shadcn/ui components (Button, Card, Dialog, etc.)
+│   │   ├── icons/           # Custom SVG icon components
+│   │   ├── Hero.tsx
+│   │   ├── FeaturedFlavors.tsx
+│   │   ├── HowItsMade.tsx
+│   │   ├── Products.tsx
+│   │   ├── CartDialog.tsx
+│   │   ├── Navbar.tsx
+│   │   ├── Footer.tsx
+│   │   ├── FlavorFilters.tsx
+│   │   ├── PriceRangeSlider.tsx
+│   │   ├── LanguageToggle.tsx
+│   │   ├── UserMenu.tsx
+│   │   └── About.tsx
+│   ├── pages/               # Route-level page components
+│   │   ├── Index.tsx        # Home page
+│   │   ├── Menu.tsx         # Menu/Shop page
+│   │   ├── About.tsx        # About page
+│   │   ├── Contact.tsx      # Contact page
+│   │   ├── Auth.tsx         # Login/Register
+│   │   ├── Payment.tsx      # Checkout/Payment
+│   │   ├── OrderSuccess.tsx # Order confirmation
+│   │   ├── OrderHistory.tsx # Past orders
+│   │   ├── ChangePassword.tsx
+│   │   └── NotFound.tsx     # 404 page
+│   ├── contexts/            # React Context providers
+│   │   └── CartContext.tsx  # Shopping cart state
+│   ├── hooks/               # Custom React hooks
+│   │   └── useFlavors.ts    # Flavor data fetching
+│   ├── i18n/                # Internationalization
+│   │   ├── index.ts         # i18n configuration
+│   │   └── locales/
+│   │       ├── en.json      # English translations
+│   │       └── vi.json      # Vietnamese translations
+│   ├── lib/                 # Utility functions
+│   ├── integrations/        # Third-party service integrations
+│   ├── App.tsx              # Root app component with routes
+│   ├── main.tsx             # Entry point
+│   └── index.css            # Global styles + Tailwind directives
+├── supabase/                # Supabase configuration
+├── index.html               # HTML entry point
+├── vite.config.ts           # Vite configuration
+├── tailwind.config.ts       # Tailwind CSS theme customization
+├── tsconfig.json            # TypeScript configuration
+├── package.json             # Dependencies and scripts
+└── README.md                # You are here!
 ```
 
-**Edit a file directly in GitHub**
+---
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Available Scripts
 
-**Use GitHub Codespaces**
+| Script | Description |
+|--------|-------------|
+| `npm run dev` | Start the Vite development server with HMR |
+| `npm run build` | Build the app for production |
+| `npm run build:dev` | Build the app in development mode |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run ESLint across the project |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+---
 
-## What technologies are used for this project?
+## Environment Variables
 
-This project is built with:
+Create a `.env` file in the root of your project with the following variables:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```env
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+```
 
-## How can I deploy this project?
+> **Note:** The `VITE_` prefix is required for Vite to expose environment variables to the client-side code.
 
-Simply open [Lovable](https://lovable.dev/projects/0ac48817-7f20-4e9c-974c-2c8362198777) and click on Share -> Publish.
+---
 
-## Can I connect a custom domain to my Lovable project?
+## Internationalization
 
-Yes, you can!
+This project supports multiple languages out of the box:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+- **English** (`en`)
+- **Vietnamese** (`vi`) — default
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Language files are located in `src/i18n/locales/`. The active language is persisted in `localStorage` and can be toggled via the `LanguageToggle` component in the navbar.
 
-Start browser-tools:
-npx @agentdeskai/browser-tools-server@1.2.0
+To add a new language:
+
+1. Create a new JSON file in `src/i18n/locales/` (e.g., `ja.json`)
+2. Add the translations following the structure of `en.json`
+3. Register the new language in `src/i18n/index.ts`
+
+---
+
+## Customization
+
+### Theming
+
+The project uses a custom orange-inspired color palette defined in `tailwind.config.ts`:
+
+| Color | Hex | Usage |
+|-------|-----|-------|
+| Primary Orange | `#F97316` | Brand color, CTAs |
+| Cream | `#FFF5E6` | Background accents |
+| Strawberry | `#FFB6C1` | Flavor accent |
+| Mint | `#98FF98` | Flavor accent |
+| Chocolate | `#7B3F00` | Flavor accent |
+| Vanilla | `#F3E5AB` | Flavor accent |
+
+Modify these colors in `tailwind.config.ts` to match your brand identity.
+
+### shadcn/ui Components
+
+Components are located in `src/components/ui/`. You can customize them directly or regenerate them using the shadcn/ui CLI:
+
+```sh
+npx shadcn-ui@latest add button
+```
+
+---
+
+## Deployment
+
+### Deploy with Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new)
+
+### Deploy with Netlify
+
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy)
+
+### Manual Build
+
+```sh
+npm run build
+```
+
+The static files will be generated in the `dist/` directory, ready to be served by any static hosting provider.
+
+---
+
+## Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/amazing-feature`
+3. Commit your changes: `git commit -m 'feat: add amazing feature'`
+4. Push to the branch: `git push origin feature/amazing-feature`
+5. Open a Pull Request
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
+---
+
+<p align="center">
+  Made with ❤️ and 🍦
+</p>
