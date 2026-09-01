@@ -1,6 +1,10 @@
 # Sweethome Ice Cream
 
 <p align="center">
+  <img src="public/favicon.svg" alt="Sweethome Icecream Logo" width="120" />
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React" />
   <img src="https://img.shields.io/badge/TypeScript-5.8.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Vite-5.4.18-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
