@@ -36,8 +36,8 @@
   "menu": {
     "ourMenu": "Our Menu",
     "menuDescription": "Explore our diverse world of ice cream with unique and enticing flavors",
-    "mixDescription": "Pick your base, flavors and toppings.",
-    "mixStart": "Start mixing"
+    "mixDescription": "{{flavors}} flavors, {{toppings}} toppings, put together any way you like.",
+    "mixStart": "Mix now"
   },
   "featuredFlavors": {
     "noFlavorsFound": "No ice cream flavors found matching your search",

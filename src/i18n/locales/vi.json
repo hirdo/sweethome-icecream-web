@@ -36,7 +36,7 @@
   "menu": {
     "ourMenu": "Thực đơn của chúng tôi",
     "menuDescription": "Khám phá thế giới kem đa dạng của chúng tôi với những hương vị độc đáo và hấp dẫn",
-    "mixDescription": "Chọn đế, vị kem và topping theo ý bạn.",
+    "mixDescription": "{{flavors}} vị kem, {{toppings}} loại topping, bạn ghép sao cũng được.",
     "mixStart": "Mix ngay"
   },
   "featuredFlavors": {
