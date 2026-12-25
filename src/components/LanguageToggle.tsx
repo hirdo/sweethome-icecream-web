@@ -32,13 +32,13 @@ const LanguageToggle = () => {
         <DropdownMenuRadioGroup value={i18n.language} onValueChange={handleLanguageChange}>
           <DropdownMenuRadioItem 
             value="en"
-            className="cursor-pointer hover:bg-orange-50 hover:text-orange-600"
+            className="cursor-pointer"
           >
             English
           </DropdownMenuRadioItem>
           <DropdownMenuRadioItem 
             value="vi"
-            className="cursor-pointer hover:bg-orange-50 hover:text-orange-600"
+            className="cursor-pointer"
           >
             Vietnamese
           </DropdownMenuRadioItem>
@@ -48,4 +48,5 @@ const LanguageToggle = () => {
   );
 };
 
-export default LanguageToggle; 
+export default LanguageToggle;
+

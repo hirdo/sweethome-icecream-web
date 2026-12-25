@@ -1,47 +1,73 @@
-import { IceCreamCone, Facebook, Instagram, Twitter } from "lucide-react";
+import { Facebook, Instagram, Twitter } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import Logo from "./Logo";
+import SauceEdge from "./SauceEdge";
 
+const PAGES = [
+  { to: "/", label: "common.home" },
+  { to: "/menu", label: "common.menu" },
+  { to: "/about", label: "common.about" },
+  { to: "/contact", label: "common.contact" },
+];
+
+// Placeholders until the shop has its own pages.
+const SOCIAL = [
+  { name: "Facebook", href: "#", Icon: Facebook },
+  { name: "Instagram", href: "#", Icon: Instagram },
+  { name: "Twitter", href: "#", Icon: Twitter },
+];
+
+const LINK = "underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cocoa";
+const HEADING = "mb-3 font-display text-lg";
+
+/** The page ends like a cone: the last of the cream runs down over the waffle. */
 const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-gradient-to-b from-white to-orange-50 border-t border-orange-100">
-      <div className="container mx-auto px-4 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="flex flex-col items-center md:items-start space-y-4 mb-8 md:mb-0">
-            <div className="flex items-center space-x-2">
-              <IceCreamCone className="h-8 w-8 text-orange-500" />
-              <span className="text-2xl font-bold text-orange-gradient">Sweethome</span>
-            </div>
-            <div className="flex space-x-4">
-              <a href="#" className="text-gray-500 hover:text-orange-500 transition-colors">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-500 hover:text-orange-500 transition-colors">
-                <Instagram className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-gray-500 hover:text-orange-500 transition-colors">
-                <Twitter className="h-5 w-5" />
-              </a>
-            </div>
+    <footer className="relative overflow-hidden bg-[#FBDDB0] text-cocoa bg-waffle">
+      <SauceEdge color="#fff" />
+      <div className="container relative mx-auto px-4 pb-8 pt-32">
+        <div className="grid grid-cols-[1.4fr_1fr] gap-x-6 gap-y-10 sm:grid-cols-[1.2fr_1.7fr_1fr] lg:grid-cols-[1.5fr_1.2fr_1.5fr_1fr]">
+          <div className="col-span-2 sm:col-span-3 lg:col-span-1">
+            <Logo className="h-12 sm:h-14" />
+            <ul className="-ml-2.5 mt-3 flex">
+              {SOCIAL.map(({ name, href, Icon }) => (
+                <li key={name}>
+                  <a href={href} aria-label={name} className="grid h-11 w-11 place-items-center rounded-full transition-colors hover:bg-cocoa hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-cocoa">
+                    <Icon className="h-5 w-5" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="text-center md:text-left mb-8 md:mb-0">
-            <h3 className="font-semibold text-gray-900 mb-3">{t('footer.contact')}</h3>
-            <p className="text-gray-600">{t('footer.address')}</p>
-            <p className="text-gray-600">{t('footer.phone')}</p>
+          <nav aria-label={t("footer.pages")}>
+            <h2 className={HEADING}>{t("footer.pages")}</h2>
+            <ul className="grid grid-flow-col grid-rows-2 justify-start gap-x-6 gap-y-1.5 lg:gap-x-10">
+              {PAGES.map(({ to, label }) => (
+                <li key={to}>
+                  <Link to={to} className={LINK}>{t(label)}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="order-last col-span-2 sm:order-none sm:col-span-1">
+            <h2 className={HEADING}>{t("footer.contact")}</h2>
+            <p>{t("footer.address")}</p>
+            <p className="mt-1.5">{t("footer.phone")}</p>
           </div>
-          <div className="text-center md:text-right">
-            <h3 className="font-semibold text-gray-900 mb-3">{t('footer.openingHours')}</h3>
-            <p className="text-gray-600">{t('footer.weekdays')}</p>
-            <p className="text-gray-600">{t('footer.hours')}</p>
+          <div>
+            <h2 className={HEADING}>{t("footer.openingHours")}</h2>
+            <p>{t("footer.weekdays")}</p>
+            <p className="mt-1.5">{t("footer.hours")}</p>
           </div>
         </div>
-        <div className="border-t border-orange-100 mt-8 pt-8 text-center">
-          <p className="text-gray-500">{t('footer.copyright')}</p>
-        </div>
+        <p className="mt-12 text-sm">{t("footer.copyright", { year: new Date().getFullYear() })}</p>
       </div>
     </footer>
   );
 };
 
 export default Footer;
+

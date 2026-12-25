@@ -38,6 +38,7 @@
 - [Project Structure](#project-structure)
 - [Available Scripts](#available-scripts)
 - [Environment Variables](#environment-variables)
+- [Menu photos](#menu-photos)
 - [Internationalization](#internationalization)
 - [Customization](#customization)
 - [Deployment](#deployment)
@@ -203,6 +204,41 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 
 ---
 
+## Menu photos
+
+Flavor photos are files in the public `flavors` bucket of the project's Supabase Storage, and `flavors.image_url` holds each photo's address. Visitors can only open a photo by its address: they cannot list, upload, replace or delete files.
+
+To change a photo:
+
+1. Prepare a landscape picture (3:2, about 960×640, WebP, at most 1 MB).
+2. In the Supabase dashboard, open **Storage → flavors** and upload it **under a new file name**. Browsers keep a photo for a day, so a file replaced under the same name shows up late.
+3. Copy its public URL into `image_url` of that flavor in **Table Editor → flavors**.
+
+If a photo cannot be loaded, the site draws a scoop in the flavor's colours instead (`src/components/FlavorPhoto.tsx`).
+
+The current photos are free for commercial use under the [Pexels license](https://www.pexels.com/license/) or the [Unsplash license](https://unsplash.com/license). They were cropped to 3:2.
+
+| File | Source | Note |
+|------|--------|------|
+| `banana-caramel.webp` | [Pexels 14075618](https://www.pexels.com/photo/close-up-of-a-dessert-on-a-plate-14075618/) | |
+| `blueberry.webp` | [Pexels 36576776](https://www.pexels.com/photo/delicious-blueberry-ice-cream-scoops-on-plate-36576776/) | |
+| `chocolate.webp` | [Pexels 38275683](https://www.pexels.com/photo/delicious-chocolate-ice-cream-in-rustic-dish-38275683/) | |
+| `coconut.webp` | [Pexels 28735376](https://www.pexels.com/photo/fresh-coconut-ice-cream-served-in-coconut-shell-28735376/) | |
+| `cookies-and-cream.webp` | [Pexels 5060452](https://www.pexels.com/photo/close-up-photo-of-cookies-and-cream-flavor-ice-cream-5060452/) | |
+| `mango.webp` | [Pexels 5060465](https://www.pexels.com/photo/cups-of-mango-ice-creams-5060465/) | Another shop's logo on the cups was retouched out |
+| `matcha.webp` | [Pexels 3186751](https://www.pexels.com/photo/photo-of-green-ice-cream-near-smoothie-3186751/) | |
+| `mint.webp` | [Pexels 29851712](https://www.pexels.com/photo/mint-chocolate-chip-ice-cream-in-a-black-bowl-29851712/) | |
+| `passion-fruit.webp` | [Pexels 22845431](https://www.pexels.com/photo/hand-of-woman-holding-ice-cream-22845431/) | A yellow scoop; the source does not name the flavor |
+| `peach.webp` | [Unsplash 1570197788417](https://images.unsplash.com/photo-1570197788417-0e82375c9371) | Peach-coloured scoops; the source does not name the flavor |
+| `pistachio.webp` | [Pexels 39641643](https://www.pexels.com/photo/delicious-pistachio-ice-cream-in-ceramic-bowl-39641643/) | |
+| `raspberry.webp` | [Pexels 17628607](https://www.pexels.com/photo/close-up-of-fruit-dessert-17628607/) | |
+| `salted-caramel.webp` | [Pexels 9227720](https://www.pexels.com/photo/pouring-caramel-to-ice-cream-9227720/) | |
+| `strawberry.webp` | [Pexels 2161649](https://www.pexels.com/photo/close-up-photo-of-strawberry-ice-cream-2161649/) | |
+| `tiramisu.webp` | [Pexels 29460805](https://www.pexels.com/photo/delicious-tiramisu-dessert-in-glass-bowl-29460805/) | The dessert, not an ice cream |
+| `vanilla.webp` | [Pexels 38500278](https://www.pexels.com/photo/vanilla-ice-cream-scoop-in-glass-dish-on-table-38500278/) | |
+
+---
+
 ## Internationalization
 
 This project supports multiple languages out of the box:
@@ -236,6 +272,40 @@ The project uses a custom orange-inspired color palette defined in `tailwind.con
 | Vanilla | `#F3E5AB` | Flavor accent |
 
 Modify these colors in `tailwind.config.ts` to match your brand identity.
+
+### Logo and hero word
+
+- `public/logo.svg` is the logo with the name, `public/favicon.svg` the mark alone (also shown on the sign-in, menu and about pages). `favicon.ico` and `apple-touch-icon.png` are pictures of the same mark: export them again if the mark changes.
+- The logo colours are `sauce` and `cocoa` in `tailwind.config.ts`. The display font is [Coiny](https://fontsource.org/fonts/coiny) (SIL Open Font License), used through the `font-display` class.
+- The big word in the hero (`hero.title1`) is drawn by `src/components/SauceWord.tsx` in the colours of the chosen flavor. It only knows the capitals in `src/lib/sauceLetters.ts`: a word with any other letter is shown in the display font, without the sauce.
+
+### 3D models
+
+The hero and the `/mix` page use GLB files from `public/models/`. The code finds each piece by its **object name**:
+
+| File | Objects |
+| --- | --- |
+| `icecream.glb` | `scoop`, `sauce`, `cone`, `cone_tip`, `cup` (a scoop is about 1 unit in radius) |
+| `toppings.glb` | One object per topping, e.g. `kiwi`. Extra parts use `__`, e.g. `cherry__stem` |
+| `ingredients.glb` | What floats around the hero for each flavor, e.g. `mint`, `mango_half`, `coffee_bean` |
+
+- **Replace a model:** export a GLB that keeps the same object names, sizes and pivots, with every object at the top level (no parents).
+- **Add a topping:** add the object to `toppings.glb`, an entry to `src/lib/iceCream/toppings.ts`, a 160 px thumbnail at `public/images/toppings/<id>.webp`, and a row with the same `id` in the `toppings` table.
+- **Change a flavor's colors or what floats around it:** edit `src/lib/iceCream/flavors.ts`. The things it can choose from are listed in `src/lib/iceCream/garnishes.ts`.
+
+Compress a model before committing it. The flags keep the object names intact:
+
+```bash
+npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024 --join false --flatten false --instance false --palette false --simplify false
+```
+
+### Ordering a custom mix
+
+This needs `supabase/migrations/20261225073759_mix_orders.sql`, which the live database already has. On a new database, paste it into the Supabase SQL Editor or use `supabase db push`; until then `/mix` links to the menu instead.
+
+- **Prices:** a mix costs the sum of its scoops (`flavors`) and toppings (`toppings`). Change them in the Supabase dashboard.
+- **Sold out:** set `is_available` to false on a topping.
+- **Orders:** a mix is one `order_items` row. `mix` holds its contents with the names and prices at that time, and `flavor_id` is its bottom scoop.
 
 ### shadcn/ui Components
 

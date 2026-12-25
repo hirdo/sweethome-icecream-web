@@ -1,14 +1,21 @@
 
 import { createContext, useContext, useState, ReactNode } from "react";
-import { Flavor } from "@/hooks/useFlavors";
+import type { FlavorProduct } from "@/lib/iceCream/flavors";
+import type { OrderedMix } from "@/lib/iceCream/order";
 
-interface CartItem extends Flavor {
+/** A flavor from the menu, or a custom mix (then `id` identifies the mix and `mix` says what is in it). */
+export interface CartProduct extends FlavorProduct {
+  image_url?: string;
+  mix?: OrderedMix;
+}
+
+interface CartItem extends CartProduct {
   quantity: number;
 }
 
 interface CartContextType {
   items: CartItem[];
-  addToCart: (flavor: Flavor) => void;
+  addToCart: (product: CartProduct) => void;
   removeFromCart: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -20,17 +27,17 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
 
-  const addToCart = (flavor: Flavor) => {
+  const addToCart = (product: CartProduct) => {
     setItems((currentItems) => {
-      const existingItem = currentItems.find((item) => item.id === flavor.id);
+      const existingItem = currentItems.find((item) => item.id === product.id);
       if (existingItem) {
         return currentItems.map((item) =>
-          item.id === flavor.id
+          item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
       }
-      return [...currentItems, { ...flavor, quantity: 1 }];
+      return [...currentItems, { ...product, quantity: 1 }];
     });
   };
 

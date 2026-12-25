@@ -11,7 +11,9 @@
     "about": "About Us",
     "contact": "Contact",
     "searchPlaceholder": "Search ice cream...",
-    "cart": "Cart"
+    "cart": "Cart",
+    "loadFailed": "This page could not be loaded. Please check your connection and try again.",
+    "reload": "Reload page"
   },
   "cart": {
     "title": "Cart",
@@ -33,7 +35,9 @@
   },
   "menu": {
     "ourMenu": "Our Menu",
-    "menuDescription": "Explore our diverse world of ice cream with unique and enticing flavors"
+    "menuDescription": "Explore our diverse world of ice cream with unique and enticing flavors",
+    "mixDescription": "{{flavors}} flavors, {{toppings}} toppings, put together any way you like.",
+    "mixStart": "Mix now"
   },
   "featuredFlavors": {
     "noFlavorsFound": "No ice cream flavors found matching your search",
@@ -42,28 +46,40 @@
     "dairyFree": "Dairy Free",
     "glutenFree": "Gluten Free",
     "addToCart": "Add to Cart",
-    "previous": "Previous",
-    "next": "Next",
-    "page": "Page",
+    "loginToOrder": "Sign in to order",
     "showMore": "Show more",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "results_one": "{{count}} flavor",
+    "results_other": "{{count}} flavors",
+    "clearFilters": "Clear filters",
+    "loadError": "The menu could not be loaded. Please check your connection and try again.",
+    "retry": "Try again",
+    "added": "Added",
+    "moreFlavors_one": "Show {{count}} more flavor",
+    "moreFlavors_other": "Show {{count}} more flavors",
+    "shownOf": "Showing {{shown}} of {{total}} flavors"
   },
   "contact": {
     "title": "Contact Us",
-    "contactInfo": "Contact Information",
     "address": "123 ABC Street, XYZ District, HCMC",
     "phone": "(84) 123-456-789",
     "sendMessage": "Send Message",
     "fullName": "Full Name",
     "message": "Message",
     "email": "Email",
-    "send": "Send"
+    "send": "Send",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "notSent": "Your message was not sent because this form is not working yet. Please call {{phone}} instead."
   },
   "about": {
     "title": "About Sweethome",
     "description1": "Sweethome was established in 2020 with the desire to bring high-quality handcrafted ice cream flavors to customers. We believe that each ice cream is not just a dessert, but a memorable experience.",
     "description2": "At Sweethome, we only use the freshest ingredients, combined with unique recipes developed by our experienced chefs.",
-    "description3": "Our friendly and enthusiastic staff are always ready to serve you with a smile and professionalism in every detail."
+    "description3": "Our friendly and enthusiastic staff are always ready to serve you with a smile and professionalism in every detail.",
+    "since": "Since 2020",
+    "ingredients": "Fresh ingredients",
+    "welcome": "Come on in"
   },
   "orderSuccess": {
     "title": "Order Successful!",
@@ -72,37 +88,41 @@
   },
   "hero": {
     "title1": "ICE CREAM",
-    "title2": "MADE WITH",
-    "title3": "PASSION",
+    "title2": "made with",
+    "title3": "passion",
     "description": "Creating special flavors from natural ingredients, crafted by passionate people.",
     "products": "Products",
     "howItsMade": "How It's Made?",
     "very": "VERY",
     "good": "GOOD!",
-    "flavors": "Flavors",
-    "toppings": "Toppings"
+    "photoAlt": "{{flavor}} ice cream cone with a splash of sauce",
+    "pickFlavor": "Tap to change flavor",
+    "mixCta": "Add toppings",
+    "badgeTop": "100%",
+    "badgeBottom": "organic",
+    "flavors": "flavors",
+    "toppings": "toppings"
   },
   "howItsMade": {
-    "title1": "FROM TRADITION AND LOVE",
-    "title2": "HOW IT'S MADE?",
-    "stats": {
-      "milk": "721 liters of fresh milk processed daily from our fresh dairy farms.",
-      "production": "16kg of ice cream produced on average in one batch with love.",
-      "experience": "84 years of traditional experience in making perfect ice cream."
-    },
+    "title": "Made from tradition and love",
     "description1": "Our ice cream starts with the best ingredients, beginning with fresh milk from daily dairy farms. Every morning, we select the best milk to become an essential part of our sweet treats.",
     "description2": "Using traditional methods passed down from generation to generation, we transform the finest ingredients into smooth, creamy, rich ice cream.",
-    "description3": "Quality and attention to detail are at the center of everything we do."
+    "description3": "Quality and attention to detail are at the center of everything we do.",
+    "milkUnit": "liters of fresh milk a day",
+    "batchUnit": "of ice cream in each batch",
+    "yearsUnit": "years of making ice cream",
+    "more": "About Sweethome",
+    "photoAlt": "A dairy cow beside a glass of fresh milk"
   },
   "products": {
-    "title1": "100% PRODUCTS",
-    "title2": "NATURAL",
-    "products1": "ICE CREAM CONE",
-    "products2": "ICE CREAM BAR",
-    "products3": "SCOOPABLE ICE CREAM",
+    "title": "100% natural products",
+    "products1": "Ice cream cone",
+    "products2": "Ice cream bar",
+    "products3": "Scoopable ice cream",
     "description1": "Each soft ice cream piece is wrapped in a crunchy cone. When you bite into it, you hear the 'crunch' sound, and then the ice cream melts instantly, releasing the natural vanilla flavor.",
     "description2": "Each ice cream bar is a 'touch' of refreshment: red strawberry, golden pineapple, or sour lime. Small and convenient, just 'peel - bite - feel', and you've already quenched your thirst and added natural energy to every movement.",
-    "description3": "The large ice cream box has a large volume, creamy soft ice cream mixed with caramel sauce, roasted almond and chocolate chips. Scoop each spoonful, place it on a waffle, pancakes, or mix with fruit - the whole family will have a perfect dessert in no time."
+    "description3": "The large ice cream box has a large volume, creamy soft ice cream mixed with caramel sauce, roasted almond and chocolate chips. Scoop each spoonful, place it on a waffle, pancakes, or mix with fruit - the whole family will have a perfect dessert in no time.",
+    "seeMenu": "See the menu"
   },
   "footer": {
     "contact": "Contact",
@@ -111,7 +131,8 @@
     "openingHours": "Opening Hours",
     "weekdays": "Monday - Sunday",
     "hours": "9:00 - 22:00",
-    "copyright": "© 2024 Sweethome. All rights reserved."
+    "copyright": "© {{year}} Sweethome. All rights reserved.",
+    "pages": "Pages"
   },
   "orders": {
     "noOrders": "No orders found.",
@@ -147,17 +168,56 @@
     "title": "Change Password"
   },
   "priceRangeSlider": {
-    "filterByPrice": "Filter by Price"
+    "filterByPrice": "Filter by Price",
+    "lowest": "Lowest price",
+    "highest": "Highest price"
   },
   "filters": {
     "all": "All",
     "mostPopular": "Most Popular",
     "newFlavors": "New Flavors",
     "dairyFree": "Dairy Free",
-    "glutenFree": "Gluten Free"
+    "glutenFree": "Gluten Free",
+    "label": "Filter flavors"
   },
   "orderHistory": {
     "filterByStatus": "Filter by Status",
     "allOrders": "All Orders"
+  },
+  "mix": {
+    "title": "Mix your own ice cream",
+    "description": "Pick a base, flavors and toppings. See it right away, drag sideways to spin.",
+    "vessel": "Base",
+    "cone": "Waffle cone",
+    "cup": "Paper cup",
+    "scoops": "Scoops",
+    "scoop": "Scoop {{number}}",
+    "addScoop": "Add scoop",
+    "removeScoop": "Remove scoop {{number}}",
+    "flavors": "Flavors",
+    "flavorsHint": "Changing scoop {{number}}",
+    "toppings": "Toppings",
+    "toppingsCount": "{{count}}/{{max}} kinds",
+    "toppingsFull": "That is all {{max}} kinds. Remove one to pick another.",
+    "groups": {
+      "fruit": "Fruit",
+      "nut": "Nuts",
+      "sweet": "Biscuits and sweets",
+      "sauce": "Whipped cream and sauces"
+    },
+    "random": "Surprise me",
+    "reset": "Start over",
+    "viewMenu": "Order from the menu",
+    "unsupported": "This browser cannot show 3D, but you can still pick flavors and toppings.",
+    "yourMix": "Your mix",
+    "noToppings": "no toppings",
+    "total": "Total",
+    "addToCart": "Add to cart",
+    "addedToCart": "Your mix is in the cart",
+    "loginFirst": "Please log in to order. Your mix will be waiting.",
+    "soldOut": "Sold out",
+    "cannotOrder": "Something in this mix is sold out.",
+    "back": "Back"
   }
-} 
+}
+

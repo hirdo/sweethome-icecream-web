@@ -1,76 +1,34 @@
-import FeaturedFlavors, { SearchProvider } from "@/components/FeaturedFlavors";
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-import { IceCreamCone } from "lucide-react";
-import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { useState, useEffect } from "react";
-import { User } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
+import CreamWave from "@/components/CreamWave";
+import FeaturedFlavors from "@/components/FeaturedFlavors";
+import Footer from "@/components/Footer";
+import MixIntro from "@/components/MixIntro";
+import Navbar from "@/components/Navbar";
+import { SearchProvider } from "@/contexts/SearchContext";
+import { useUser } from "@/hooks/useUser";
 
 const Menu = () => {
   const { t } = useTranslation();
-  const [user, setUser] = useState<User | null>(null);
+  const user = useUser();
 
-  useEffect(() => {
-    // Get initial session
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null);
-    });
-
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
-    return () => subscription.unsubscribe();
-  }, []);
-  
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-white to-orange-100">
+    <div className="min-h-screen bg-white">
       <SearchProvider>
         <Navbar />
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6 }}
-          className="py-16"
-        >
-          <div className="container mx-auto px-4">
-            <motion.div 
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="text-center mb-12"
-            >
-              <motion.div 
-                initial={{ scale: 0.8 }}
-                animate={{ scale: 1 }}
-                transition={{ duration: 0.5 }}
-                className="flex justify-center mb-4"
-              >
-                <IceCreamCone className="h-12 w-12 text-orange-500" />
-              </motion.div>
-              <motion.h1 
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                className="text-4xl md:text-5xl font-bold text-orange-gradient mb-4"
-              >
-                {t('menu.ourMenu')}
-              </motion.h1>
-              <motion.p 
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.6 }}
-                className="text-gray-600 max-w-2xl mx-auto"
-              >
-                {t('menu.menuDescription')}
-              </motion.p>
-            </motion.div>
-            <FeaturedFlavors user={user} />
+        <main>
+          {/* Low on purpose: the flavors should already show on the first screen. */}
+          <div className="relative overflow-hidden bg-[#FBDDB0] bg-waffle px-4 pb-24 pt-10 text-center lg:pb-32 lg:pt-14">
+            <img src="/images/scoopable-ice-cream.webp" alt="" width={806} height={760} className="absolute bottom-7 right-[calc(50%+23rem)] hidden h-auto w-56 -rotate-6 lg:block" />
+            <img src="/images/ice-cream-cone.webp" alt="" width={555} height={900} className="absolute -bottom-12 left-[calc(50%+24rem)] hidden h-72 w-auto rotate-12 lg:block" />
+            <h1 className="relative text-balance font-display text-4xl leading-tight text-cocoa lg:text-5xl">{t("menu.ourMenu")}</h1>
+            <p className="relative mx-auto mt-3 max-w-xl text-balance text-lg text-[#4A2A1C]">{t("menu.menuDescription")}</p>
+            <CreamWave />
           </div>
-        </motion.div>
+          <div className="container mx-auto px-4">
+            <MixIntro className="mb-5 mt-6 sm:mt-8" />
+          </div>
+          <FeaturedFlavors user={user} />
+        </main>
         <Footer />
       </SearchProvider>
     </div>
@@ -78,3 +36,4 @@ const Menu = () => {
 };
 
 export default Menu;
+

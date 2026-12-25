@@ -1,49 +1,49 @@
-import * as React from "react"
-import * as SliderPrimitive from "@radix-ui/react-slider"
-import { cn } from "@/lib/utils"
-import { useSearch } from "./FeaturedFlavors"
+import * as SliderPrimitive from "@radix-ui/react-slider";
 import { useTranslation } from "react-i18next";
+import { priceStep, type PriceRange } from "@/lib/menuFilters";
+import { formatPrice } from "@/lib/price";
 
-const PriceRangeSlider = () => {
-  const { priceRange, setPriceRange, maxPrice } = useSearch() 
-  const { t, i18n } = useTranslation()
-  const isEnglish = i18n.language === 'en';
-
-  const formatPrice = (price: number) => {
-    if (isEnglish) {
-      return `$${price.toFixed(2)}`;
-    }
-    return `${price.toLocaleString()}đ`;
-  };
-
-  return (
-    <div className="w-full max-w-md mx-auto px-6 py-4">
-      <div className="mb-4">
-        <h3 className="text-lg font-semibold text-gray-700 mb-2">{t('priceRangeSlider.filterByPrice')}</h3>
-        <div className="flex justify-between text-sm text-gray-500 mb-2">
-          <span>{formatPrice(priceRange[0])}</span>
-          <span>{formatPrice(priceRange[1])}</span>
-        </div>
-      </div>
-      <SliderPrimitive.Root
-        className="relative flex w-full touch-none select-none items-center"
-        value={priceRange}
-        max={maxPrice}
-        step={isEnglish ? 0.1 : 1000}
-        onValueChange={setPriceRange}
-      >
-        <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-orange-100">
-          <SliderPrimitive.Range className="absolute h-full bg-orange-500" />
-        </SliderPrimitive.Track>
-        <SliderPrimitive.Thumb
-          className="block h-5 w-5 rounded-full border-2 border-orange-500 bg-white ring-offset-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-        />
-        <SliderPrimitive.Thumb
-          className="block h-5 w-5 rounded-full border-2 border-orange-500 bg-white ring-offset-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-        />
-      </SliderPrimitive.Root>
-    </div>
-  )
+interface PriceRangeSliderProps {
+  bounds: PriceRange;
+  value: PriceRange;
+  onChange: (range: PriceRange) => void;
 }
 
-export default PriceRangeSlider 
+const PriceRangeSlider = ({ bounds, value, onChange }: PriceRangeSliderProps) => {
+  const { t, i18n } = useTranslation();
+  const isEnglish = i18n.language === "en";
+  const label = (price: number) => formatPrice(isEnglish ? price / 100 : price, isEnglish);
+
+  return (
+    <div className="w-full max-w-sm px-2.5">
+      <div className="mb-3 flex items-baseline justify-between gap-2 whitespace-nowrap">
+        <h2 className="text-sm font-bold text-cocoa">{t("priceRangeSlider.filterByPrice")}</h2>
+        <span className="text-sm tabular-nums text-[#4A2A1C]">{`${label(value[0])} – ${label(value[1])}`}</span>
+      </div>
+      <SliderPrimitive.Root
+        className="relative flex h-5 w-full touch-none select-none items-center"
+        value={value}
+        min={bounds[0]}
+        max={bounds[1]}
+        step={priceStep(isEnglish)}
+        onValueChange={([low, high]) => onChange([low, high])}
+      >
+        <SliderPrimitive.Track className="relative h-2.5 w-full grow overflow-hidden rounded-full bg-[#FBDDB0]">
+          <SliderPrimitive.Range className="absolute h-full bg-sauce" />
+        </SliderPrimitive.Track>
+        {[t("priceRangeSlider.lowest"), t("priceRangeSlider.highest")].map((name, i) => (
+          <SliderPrimitive.Thumb
+            key={i}
+            aria-label={name}
+            aria-valuetext={label(value[i])}
+            // The invisible ring around the thumb makes it easier to grab with a finger.
+            className="relative block h-6 w-6 cursor-grab rounded-full border-4 border-sauce bg-white ring-offset-white transition-colors before:absolute before:-inset-3 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa focus-visible:ring-offset-2 active:cursor-grabbing"
+          />
+        ))}
+      </SliderPrimitive.Root>
+    </div>
+  );
+};
+
+export default PriceRangeSlider;
+

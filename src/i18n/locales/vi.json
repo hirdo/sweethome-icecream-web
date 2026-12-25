@@ -8,10 +8,12 @@
     "loginWith": "Đăng nhập với tài khoản",
     "home": "Trang chủ",
     "menu": "Thực đơn",
-    "about": "Về chúng tôi",
+    "about": "Giới thiệu",
     "contact": "Liên hệ",
     "searchPlaceholder": "Tìm kiếm kem...",
-    "cart": "Giỏ hàng"
+    "cart": "Giỏ hàng",
+    "loadFailed": "Trang chưa tải được. Bạn kiểm tra mạng rồi thử lại nhé.",
+    "reload": "Tải lại trang"
   },
   "cart": {
     "title": "Giỏ hàng của bạn",
@@ -33,7 +35,9 @@
   },
   "menu": {
     "ourMenu": "Thực đơn của chúng tôi",
-    "menuDescription": "Khám phá thế giới kem đa dạng của chúng tôi với những hương vị độc đáo và hấp dẫn"
+    "menuDescription": "Khám phá thế giới kem đa dạng của chúng tôi với những hương vị độc đáo và hấp dẫn",
+    "mixDescription": "{{flavors}} vị kem, {{toppings}} loại topping, bạn ghép sao cũng được.",
+    "mixStart": "Mix ngay"
   },
   "featuredFlavors": {
     "noFlavorsFound": "Không tìm thấy kem phù hợp với tìm kiếm của bạn",
@@ -42,28 +46,38 @@
     "dairyFree": "Không sữa",
     "glutenFree": "Không gluten",
     "addToCart": "Thêm vào giỏ",
-    "previous": "Trước",
-    "next": "Tiếp",
-    "page": "Trang",
+    "loginToOrder": "Đăng nhập để đặt kem",
     "showMore": "Xem thêm",
-    "showLess": "Xem ít hơn"
+    "showLess": "Xem ít hơn",
+    "results_other": "{{count}} hương vị",
+    "clearFilters": "Xoá bộ lọc",
+    "loadError": "Chưa tải được thực đơn. Bạn kiểm tra mạng rồi thử lại nhé.",
+    "retry": "Thử lại",
+    "added": "Đã thêm",
+    "moreFlavors_other": "Xem thêm {{count}} hương vị",
+    "shownOf": "Đang xem {{shown}} trên {{total}} hương vị"
   },
   "contact": {
     "title": "Liên hệ với chúng tôi",
-    "contactInfo": "Thông tin liên hệ",
     "address": "123 Đường ABC, Quận XYZ, TP.HCM",
     "phone": "(84) 123-456-789",
     "sendMessage": "Gửi tin nhắn",
     "fullName": "Họ và tên",
     "message": "Tin nhắn",
     "email": "Email",
-    "send": "Gửi"
+    "send": "Gửi",
+    "addressLabel": "Địa chỉ",
+    "phoneLabel": "Điện thoại",
+    "notSent": "Tin nhắn chưa gửi được vì form này chưa hoạt động. Bạn gọi {{phone}} giúp chúng tôi nhé."
   },
   "about": {
     "title": "Về Sweethome",
     "description1": "Sweethome được thành lập vào năm 2020 với mong muốn mang đến những hương vị kem thủ công chất lượng cao cho khách hàng. Chúng tôi tin rằng mỗi viên kem không chỉ là món tráng miệng, mà còn là một trải nghiệm đáng nhớ.",
     "description2": "Tại Sweethome, chúng tôi chỉ sử dụng những nguyên liệu tươi ngon nhất, kết hợp với công thức độc đáo được phát triển bởi các đầu bếp giàu kinh nghiệm của chúng tôi.",
-    "description3": "Đội ngũ nhân viên thân thiện và nhiệt tình của chúng tôi luôn sẵn sàng phục vụ quý khách với nụ cười trên môi và sự chuyên nghiệp trong từng chi tiết."
+    "description3": "Đội ngũ nhân viên thân thiện và nhiệt tình của chúng tôi luôn sẵn sàng phục vụ quý khách với nụ cười trên môi và sự chuyên nghiệp trong từng chi tiết.",
+    "since": "Từ năm 2020",
+    "ingredients": "Nguyên liệu tươi",
+    "welcome": "Mời bạn vào"
   },
   "orderSuccess": {
     "title": "Đặt hàng thành công!",
@@ -72,37 +86,41 @@
   },
   "hero": {
     "title1": "KEM",
-    "title2": "ĐƯỢC LÀM TỪ",
-    "title3": "ĐAM MÊ",
+    "title2": "được làm từ",
+    "title3": "đam mê",
     "description": "Tạo nên hương vị đặc biệt từ những nguyên liệu tự nhiên, được chế biến bởi những người đam mê.",
     "products": "Sản phẩm",
     "howItsMade": "Sản xuất?",
     "very": "RẤT",
     "good": "NGON!",
-    "flavors": "Hương vị",
-    "toppings": "Toppings"
+    "photoAlt": "Kem ốc quế vị {{flavor}} với sốt văng tung toé",
+    "pickFlavor": "Chạm để đổi vị",
+    "mixCta": "Mix thêm topping",
+    "badgeTop": "100%",
+    "badgeBottom": "organic",
+    "flavors": "hương vị",
+    "toppings": "topping"
   },
   "howItsMade": {
-    "title1": "TỪ TRUYỀN THỐNG VÀ TÌNH YÊU",
-    "title2": "SẢN XUẤT?",
-    "stats": {
-      "milk": "Lít sữa tươi được xử lý hàng ngày từ các trang trại dầu tươi của chúng tôi.",
-      "production": "Số lượng kem trung bình được sản xuất trong một lô với tình yêu.",
-      "experience": "Năm kinh nghiệm truyền thống trong việc làm kem hoàn hảo."
-    },
-    "description1": "Kem của chúng tôi bắt đầu với những nguyên liệu tốt nhất, bắt đầu từ sữa tươi từ những trang trại dầu tươi hàng ngày. Mỗi buổi sáng, chúng tôi chọn lựa sữa tốt nhất để trở thành phần không thể thiếu trong những món ăn ngọt của chúng tôi.",
+    "title": "Sản xuất từ truyền thống và tình yêu",
+    "description1": "Kem của chúng tôi bắt đầu với những nguyên liệu tốt nhất, trước hết là sữa tươi lấy hàng ngày từ những trang trại bò sữa. Mỗi buổi sáng, chúng tôi chọn lựa sữa tốt nhất để trở thành phần không thể thiếu trong những món ăn ngọt của chúng tôi.",
     "description2": "Sử dụng phương pháp truyền thống được truyền từ thế hệ này sang thế hệ khác, chúng tôi biến những nguyên liệu tốt nhất thành kem mịn, béo ngậy, đậm đà.",
-    "description3": "Chất lượng và sự chú ý đến chi tiết là trung tâm mọi điều chúng tôi làm."
+    "description3": "Chất lượng và sự chú ý đến chi tiết là trung tâm mọi điều chúng tôi làm.",
+    "milkUnit": "lít sữa tươi mỗi ngày",
+    "batchUnit": "kem trong mỗi mẻ",
+    "yearsUnit": "năm kinh nghiệm làm kem",
+    "more": "Về Sweethome",
+    "photoAlt": "Chú bò sữa bên ly sữa tươi"
   },
   "products": {
-    "title1": "100% SẢN PHẨM",
-    "title2": "TỰ NHIÊN",
-    "products1": "KEM ỐC QUẾ",
-    "products2": "KEM CÂY",
-    "products3": "KEM HỘP",
+    "title": "100% sản phẩm tự nhiên",
+    "products1": "Kem ốc quế",
+    "products2": "Kem cây",
+    "products3": "Kem hộp",
     "description1": "Từng viên kem mịn như nhung ôm trọn trong chiếc ốc quế nướng giòn rụm. Cắn một miếng, bạn nghe tiếng 'rắc' vui tai, rồi ngay lập tức vị kem mát lạnh tan chảy, lan tỏa hương sữa béo quyện cùng vanilla tự nhiên.",
     "description2": "Mỗi que kem là một cú 'chạm' sảng khoái: dâu đỏ mọng, xoài vàng ươm hay chanh dây chua ngọt. Nhỏ gọn, tiện lợi, chỉ cần 'bóc - cắn - cảm nhận', bạn đã giải nhiệt tức thì và nạp thêm năng lượng tự nhiên cho mọi chuyển động.",
-    "description3": "Hộp kem dung tích lớn, kem xốp mịn hòa quyện sốt caramel, hạt hạnh nhân rang và chocolate chips. Múc từng muỗng đầy, đặt lên bánh waffle, pancakes hay mix cùng trái cây - cả gia đình sẽ có ngay bữa tráng miệng 5 sao."
+    "description3": "Hộp kem dung tích lớn, kem xốp mịn hòa quyện sốt caramel, hạt hạnh nhân rang và chocolate chips. Múc từng muỗng đầy, đặt lên bánh waffle, pancakes hay mix cùng trái cây - cả gia đình sẽ có ngay bữa tráng miệng 5 sao.",
+    "seeMenu": "Xem thực đơn"
   },
   "footer": {
     "contact": "Liên hệ",
@@ -111,7 +129,8 @@
     "openingHours": "Giờ mở cửa",
     "weekdays": "Thứ 2 - Chủ nhật",
     "hours": "9:00 - 22:00",
-    "copyright": "© 2024 Sweethome. Đã đăng ký bản quyền."
+    "copyright": "© {{year}} Sweethome. Đã đăng ký bản quyền.",
+    "pages": "Trang"
   },
   "orders": {
     "noOrders": "Không có đơn hàng nào.",
@@ -147,17 +166,56 @@
     "title": "Đổi mật khẩu"
   },
   "priceRangeSlider": {
-    "filterByPrice": "Lọc theo giá"
+    "filterByPrice": "Lọc theo giá",
+    "lowest": "Giá thấp nhất",
+    "highest": "Giá cao nhất"
   },
   "filters": {
     "all": "Tất cả",
     "mostPopular": "Phổ biến nhất",
     "newFlavors": "Mới nhất",
     "dairyFree": "Không sữa",
-    "glutenFree": "Không gluten"
+    "glutenFree": "Không gluten",
+    "label": "Lọc hương vị"
   },
   "orderHistory": {
     "filterByStatus": "Lọc theo trạng thái",
     "allOrders": "Tất cả đơn hàng"
+  },
+  "mix": {
+    "title": "Tự mix ly kem của bạn",
+    "description": "Chọn đế, vị kem và topping. Kem hiện ra ngay, kéo ngang để xoay.",
+    "vessel": "Đế kem",
+    "cone": "Ốc quế",
+    "cup": "Ly giấy",
+    "scoops": "Viên kem",
+    "scoop": "Viên {{number}}",
+    "addScoop": "Thêm viên",
+    "removeScoop": "Bỏ viên {{number}}",
+    "flavors": "Hương vị",
+    "flavorsHint": "Đổi vị cho viên {{number}}",
+    "toppings": "Topping",
+    "toppingsCount": "{{count}}/{{max}} loại",
+    "toppingsFull": "Đủ {{max}} loại rồi, bỏ bớt một loại để chọn thêm.",
+    "groups": {
+      "fruit": "Trái cây",
+      "nut": "Hạt",
+      "sweet": "Bánh và kẹo",
+      "sauce": "Kem tươi và sốt"
+    },
+    "random": "Mix ngẫu nhiên",
+    "reset": "Làm lại",
+    "viewMenu": "Đặt kem trong thực đơn",
+    "unsupported": "Trình duyệt này không hiển thị được hình 3D, nhưng bạn vẫn chọn vị và topping được.",
+    "yourMix": "Ly của bạn",
+    "noToppings": "không topping",
+    "total": "Tổng cộng",
+    "addToCart": "Thêm vào giỏ",
+    "addedToCart": "Đã thêm ly kem vào giỏ",
+    "loginFirst": "Bạn đăng nhập để đặt kem nhé. Ly kem vừa mix vẫn được giữ.",
+    "soldOut": "Hết hàng",
+    "cannotOrder": "Ly này có món đang hết hàng.",
+    "back": "Quay lại"
   }
-} 
+}
+

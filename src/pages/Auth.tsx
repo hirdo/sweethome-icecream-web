@@ -2,11 +2,13 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
-import { IceCreamCone, Mail, Lock, ArrowRight } from "lucide-react";
+import { Mail, Lock, ArrowRight } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import { useTranslation } from "react-i18next";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const Auth = () => {
   const { t } = useTranslation();
@@ -15,6 +17,9 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
+  // Set by pages inside the app that sent the visitor here, so they can carry on where they were.
+  const cameFrom: string | undefined = useLocation().state?.from;
+  const goBack = useGoBack(cameFrom ?? "/");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +35,9 @@ const Auth = () => {
         if (error) throw error;
         
         toast.success(t('auth.loginSuccess'));
-        navigate("/");
+        // Back, not onwards: that page must not be in the history twice.
+        if (cameFrom) goBack();
+        else navigate("/");
       } else {
         const { error } = await supabase.auth.signUp({
           email,
@@ -62,9 +69,9 @@ const Auth = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              className="inline-block bg-orange-100 p-3 rounded-full mb-4"
+              className="inline-block mb-4"
             >
-              <IceCreamCone className="w-8 h-8 text-orange-500" />
+              <LogoMark className="h-20 w-20" />
             </motion.div>
             <h2 className="text-2xl font-bold text-gray-800">
               {isLogin ? t('auth.welcomeBack') : t('auth.createAccount')}
@@ -157,3 +164,4 @@ const Auth = () => {
 };
 
 export default Auth;
+

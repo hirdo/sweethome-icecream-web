@@ -13,6 +13,7 @@ export type Database = {
         Row: {
           created_at: string | null
           description: string | null
+          description_en: string | null
           id: string
           image_url: string | null
           is_dairy_free: boolean | null
@@ -27,6 +28,7 @@ export type Database = {
         Insert: {
           created_at?: string | null
           description?: string | null
+          description_en?: string | null
           id?: string
           image_url?: string | null
           is_dairy_free?: boolean | null
@@ -41,6 +43,7 @@ export type Database = {
         Update: {
           created_at?: string | null
           description?: string | null
+          description_en?: string | null
           id?: string
           image_url?: string | null
           is_dairy_free?: boolean | null
@@ -143,6 +146,7 @@ export type Database = {
           price_usd: number
           total: number
           total_usd: number
+          mix: Json | null
         }
         Insert: {
           id?: string
@@ -154,6 +158,7 @@ export type Database = {
           price_usd: number
           total: number
           total_usd: number
+          mix?: Json | null
         }
         Update: {
           id?: string
@@ -165,6 +170,7 @@ export type Database = {
           price_usd?: number
           total?: number
           total_usd?: number
+          mix?: Json | null
         }
         Relationships: [
           {
@@ -201,6 +207,39 @@ export type Database = {
           created_at?: string | null
           id?: string
           username?: string | null
+        }
+        Relationships: []
+      }
+      toppings: {
+        Row: {
+          id: string
+          name: string
+          name_en: string
+          category: string
+          price: number
+          price_usd: number
+          is_available: boolean
+          created_at: string
+        }
+        Insert: {
+          id: string
+          name: string
+          name_en: string
+          category: string
+          price: number
+          price_usd: number
+          is_available?: boolean
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          name_en?: string
+          category?: string
+          price?: number
+          price_usd?: number
+          is_available?: boolean
+          created_at?: string
         }
         Relationships: []
       }

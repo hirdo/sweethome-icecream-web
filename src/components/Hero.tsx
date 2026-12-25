@@ -1,226 +1,101 @@
-import { Button } from "@/components/ui/button";
+import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
-import { IceCreamIcon } from "./icons/IceCreamIcon";
-import { ToppingsIcon } from "./icons/ToppingsIcon";
-import { OrganicBadge } from "./icons/OrganicBadge";
-import { NaturalBadge } from "./icons/NaturalBadge";
-import { SingleIceCream } from "./icons/SingleIceCream";
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
+import { POP_OUTLINE, POP_PRIMARY } from "@/lib/popButton";
+import { canPourOn } from "@/lib/sauceLetters";
+import { cn } from "@/lib/utils";
+import HeroShowcase from "./HeroShowcase";
+import MenuCounts from "./MenuCounts";
+import OrganicBiscuit from "./OrganicBiscuit";
+import SauceWord from "./SauceWord";
+
+/** The flavour in the photo as it was taken. */
+const PHOTO_FLAVOR = "fresh-strawberry";
+
+const BUTTON_SIZE = "h-14 px-5 text-lg sm:px-9";
+
+const scrollToSection = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
 const Hero = () => {
   const { t } = useTranslation();
+  const catalog = useFlavorCatalog();
+  const [flavorId, setFlavorId] = useState(PHOTO_FLAVOR);
+  const flavor = catalog.find(({ id }) => id === flavorId) ?? catalog[0];
+  const { look } = flavor;
+  const bigWord = t("hero.title1");
 
   return (
-    <div className="bg-gradient-to-br from-orange-50 via-white to-orange-100 min-h-screen relative overflow-hidden">
-      {/* Background Grid */}
-      <motion.div 
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1.5 }}
-        className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"
+    <div
+      className="relative flex items-center overflow-hidden transition-colors duration-1000 lg:min-h-[calc(100vh-65px)]"
+      style={{ backgroundColor: `color-mix(in srgb, ${look.cream} 24%, white)`, "--waffle": `color-mix(in srgb, ${look.sauce} 13%, transparent)` } as CSSProperties}
+    >
+      {/* Waffle lines, fading out towards the photo. */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[repeating-linear-gradient(58deg,var(--waffle)_0_2px,transparent_2px_46px),repeating-linear-gradient(-58deg,var(--waffle)_0_2px,transparent_2px_46px)] [mask-image:radial-gradient(ellipse_75%_90%_at_0%_100%,black,transparent)]"
       />
 
-      {/* Decorative Elements */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        className="absolute inset-0"
-      >
-        {/* Floating Ice Cream Cone 1 */}
-        <motion.div
-          className="absolute top-20 left-20"
-          animate={{
-            y: [0, -20, 0],
-            rotate: [0, 10, 0],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            repeatType: "reverse",
-          }}
-        >
-          <SingleIceCream size={64} className="opacity-60" />
-        </motion.div>
+      <div className="container relative mx-auto px-4 py-10 lg:py-12">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+          <div>
+            <div className="relative max-w-[640px]">
+              <h1>
+                {canPourOn(bigWord) ? (
+                  <>
+                    <span className="sr-only">{bigWord} </span>
+                    <SauceWord text={bigWord} look={look} className="w-[84%]" />
+                  </>
+                ) : (
+                  <span className="block font-display text-7xl text-sauce lg:text-8xl">{bigWord}</span>
+                )}
+                <span className="mt-1 block text-balance font-display text-[2.1rem] leading-tight text-cocoa sm:text-5xl md:text-4xl lg:text-5xl xl:text-[3.4rem]">
+                  {t("hero.title2")} {t("hero.title3")}
+                </span>
+              </h1>
+              <OrganicBiscuit className="absolute right-0 top-0 w-[19%] -translate-y-[6%] rotate-12" />
+            </div>
+            <p className="mt-4 max-w-md text-lg text-gray-700 md:pr-4 lg:pr-0">{t("hero.description")}</p>
 
-        {/* Floating Ice Cream Cone 2 */}
-        <motion.div
-          className="absolute bottom-32 right-20"
-          animate={{
-            y: [0, -15, 0],
-            rotate: [0, -5, 0],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            repeatType: "reverse",
-            delay: 1,
-          }}
-        >
-          <SingleIceCream size={80} className="opacity-50" />
-        </motion.div>
-
-        {/* Sprinkles */}
-        <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
-            <motion.div
-              key={i}
-              className={`absolute w-2 h-2 rounded-full ${
-                ['bg-pink-400', 'bg-yellow-400', 'bg-blue-400', 'bg-green-400'][i % 4]
-              }`}
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -10, 0],
-                scale: [1, 1.2, 1],
-              }}
-              transition={{
-                duration: 2 + Math.random() * 2,
-                repeat: Infinity,
-                repeatType: "reverse",
-                delay: Math.random() * 2,
-              }}
-            />
-          ))}
-        </div>
-      </motion.div>
-      
-      <div className="container mx-auto px-4 relative py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-          {/* Left Content */}
-          <motion.div
-            initial={{ x: -50, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.6 }}
-          >
-            <h1 className="text-5xl md:text-7xl font-bold mb-6">
-              <span className="text-gray-800">{t('hero.title1')}</span><br />
-              <span className="text-orange-500">{t('hero.title2')}</span><br />
-              <span className="text-orange-600">{t('hero.title3')}</span>
-            </h1>
-            <p className="text-gray-600 text-lg mb-8 max-w-md">
-              {t('hero.description')}
-            </p>
-            <div className="flex gap-4">
-              <Button 
-                className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-6 text-lg"
-                onClick={() => {
-                  document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+            <div className="mt-7 flex flex-wrap gap-4">
+              <Button
+                className={cn(POP_PRIMARY, BUTTON_SIZE)}
+                onClick={() => scrollToSection("products")}
               >
-                {t('hero.products')}
+                {t("hero.products")}
               </Button>
-              <Button 
-                variant="outline" 
-                className="border-orange-500 text-orange-500 hover:bg-orange-50 px-8 py-6 text-lg"
-                onClick={() => {
-                  document.getElementById('how-its-made')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+              <Button
+                variant="outline"
+                className={cn(POP_OUTLINE, BUTTON_SIZE)}
+                onClick={() => scrollToSection("how-its-made")}
               >
-                {t('hero.howItsMade')}
+                {t("hero.howItsMade")}
               </Button>
             </div>
-            
-            {/* Stats with Icons */}
-            <div className="mt-12 flex gap-8">
-              <div className="flex items-center gap-2">
-                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                  <IceCreamIcon size={24} />
-                </div>
-                <div>
-                  <h3 className="text-4xl font-bold text-orange-500">16</h3>
-                  <p className="text-gray-600">{t('hero.flavors')}</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                  <ToppingsIcon size={24} />
-                </div>
-                <div>
-                  <h3 className="text-4xl font-bold text-orange-500">23</h3>
-                  <p className="text-gray-600">{t('hero.toppings')}</p>
-                </div>
-              </div>
-            </div>
 
-            {/* Quality Badges */}
-            <div className="mt-8 flex gap-4">
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="bg-white p-3 rounded-full shadow-md"
-              >
-                <OrganicBadge size={48} />
-              </motion.div>
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                className="bg-white p-3 rounded-full shadow-md"
-              >
-                <NaturalBadge size={48} />
-              </motion.div>
-            </div>
-          </motion.div>
+            <MenuCounts flavors={catalog} className="mt-8 flex flex-wrap gap-x-4 gap-y-2 lg:gap-x-9" />
+          </div>
 
-          {/* Right Content - Ice Cream Image */}
+          {/* The photo with 3D toppings */}
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.6 }}
             className="relative"
           >
-            {/* Orange Circle Background */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[300px] h-[300px] bg-orange-100 rounded-full opacity-90" />
-            
-            <div className="relative w-full max-w-[700px] mx-auto z-10">
-              <img
-                src="/images/ice-cream-stack.png"
-                alt="Delicious Ice Cream Sundae"
-                className="w-full h-auto object-contain"
-              />
-            </div>
-            
-            {/* Floating Elements around main ice cream */}
-            <motion.div
-              className="absolute left-0 top-1/4 bg-white rounded-lg p-2 shadow-lg z-20"
-              animate={{
-                x: [0, -10, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                repeatType: "reverse"
-              }}
-            >
-              <IceCreamIcon size={32} />
-            </motion.div>
+            <HeroShowcase catalog={catalog} flavor={flavor} onPick={setFlavorId} onSceneFail={() => setFlavorId(PHOTO_FLAVOR)} />
 
             <motion.div
-              className="absolute right-0 bottom-1/4 bg-white rounded-full p-4 shadow-lg z-20"
-              animate={{
-                y: [0, -15, 0],
-              }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                repeatType: "reverse"
-              }}
+              className="pointer-events-none absolute right-0 top-[8%] z-20 rounded-full bg-white p-4 shadow-lg"
+              animate={{ y: [0, -15, 0] }}
+              transition={{ duration: 2.5, repeat: Infinity, repeatType: "reverse" }}
             >
-              <p className="text-orange-500 font-bold">{t('hero.very')}<br />{t('hero.good')}</p>
-            </motion.div>
-
-            <motion.div
-              className="absolute right-1/4 top-0 bg-white rounded-lg p-2 shadow-lg z-20"
-              animate={{
-                y: [0, -8, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                repeatType: "reverse"
-              }}
-            >
-              <span className="text-orange-500 font-bold text-2xl">♥</span>
+              <p className="font-bold text-orange-500">
+                {t("hero.very")}
+                <br />
+                {t("hero.good")}
+              </p>
             </motion.div>
           </motion.div>
         </div>
