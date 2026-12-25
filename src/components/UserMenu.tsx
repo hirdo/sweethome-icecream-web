@@ -48,7 +48,7 @@ const UserMenu = ({ user }: UserMenuProps) => {
         >
           <UserIcon className="h-5 w-5" />
           {/* Icon only where the bar is tight; the label stays available to screen readers. */}
-          <span className="max-sm:sr-only md:max-lg:sr-only">{t('common.login')}</span>
+          <span className="max-sm:sr-only">{t('common.login')}</span>
         </Button>
       </div>
     );

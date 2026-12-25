@@ -49,11 +49,11 @@ const Navbar = () => {
         <div className="flex items-center justify-between">
           <Link to="/" className="flex items-center space-x-2">
             <IceCreamCone className="h-8 w-8 text-orange-500" />
-            <span className="text-2xl font-bold text-orange-gradient">Sweethome</span>
+            <span className="text-xl font-bold text-orange-gradient sm:text-2xl">Sweethome</span>
           </Link>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:space-x-0 lg:space-x-4">
+          <div className="hidden lg:flex lg:space-x-4">
             <Link to="/">
               <Button 
                 variant="ghost" 
@@ -106,12 +106,12 @@ const Navbar = () => {
             </Link>
           </div>
 
-          <div className="flex items-center space-x-2">
+          <div className="flex items-center sm:space-x-2">
             {/* Mobile Menu Button */}
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="lg:hidden"
               onClick={() => setShowMobileMenu(!showMobileMenu)}
             >
               {showMobileMenu ? (
@@ -164,7 +164,7 @@ const Navbar = () => {
 
         {/* Mobile Navigation Menu */}
         {showMobileMenu && (
-          <div className="md:hidden py-4 space-y-2">
+          <div className="lg:hidden py-4 space-y-2">
             <Link to="/" onClick={() => setShowMobileMenu(false)}>
               <Button 
                 variant="ghost" 
