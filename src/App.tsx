@@ -1,9 +1,12 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { CartProvider } from "./contexts/CartContext";
+import ErrorBoundary from "./components/ErrorBoundary";
+import LoadFailed from "./components/LoadFailed";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import Auth from "./pages/Auth";
@@ -14,6 +17,9 @@ import Payment from "./pages/Payment";
 import OrderSuccess from "./pages/OrderSuccess";
 import OrderHistory from "./pages/OrderHistory";
 import ChangePassword from "./pages/ChangePassword";
+
+// Loaded on demand: most visitors never need the 3D code.
+const Mix = lazy(() => import("./pages/Mix"));
 
 const queryClient = new QueryClient();
 
@@ -27,6 +33,16 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/menu" element={<Menu />} />
+            <Route
+              path="/mix"
+              element={
+                <ErrorBoundary fallback={<LoadFailed />}>
+                  <Suspense fallback={<div className="min-h-screen bg-white" />}>
+                    <Mix />
+                  </Suspense>
+                </ErrorBoundary>
+              }
+            />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/auth" element={<Auth />} />

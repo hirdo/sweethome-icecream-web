@@ -11,7 +11,10 @@
     "about": "Về chúng tôi",
     "contact": "Liên hệ",
     "searchPlaceholder": "Tìm kiếm kem...",
-    "cart": "Giỏ hàng"
+    "cart": "Giỏ hàng",
+    "mix": "Tự mix",
+    "loadFailed": "Trang chưa tải được. Bạn kiểm tra mạng rồi thử lại nhé.",
+    "reload": "Tải lại trang"
   },
   "cart": {
     "title": "Giỏ hàng của bạn",
@@ -80,7 +83,10 @@
     "very": "RẤT",
     "good": "NGON!",
     "flavors": "Hương vị",
-    "toppings": "Toppings"
+    "toppings": "Toppings",
+    "photoAlt": "Kem ốc quế vị {{flavor}} với sốt văng tung toé",
+    "pickFlavor": "Chạm để đổi vị",
+    "mixCta": "Mix thêm topping"
   },
   "howItsMade": {
     "title1": "TỪ TRUYỀN THỐNG VÀ TÌNH YÊU",
@@ -159,5 +165,36 @@
   "orderHistory": {
     "filterByStatus": "Lọc theo trạng thái",
     "allOrders": "Tất cả đơn hàng"
+  },
+  "mix": {
+    "title": "Tự mix ly kem của bạn",
+    "description": "Chọn đế, vị kem và topping. Kem hiện ra ngay, kéo ngang để xoay.",
+    "vessel": "Đế kem",
+    "cone": "Ốc quế",
+    "cup": "Ly giấy",
+    "scoops": "Viên kem",
+    "scoop": "Viên {{number}}",
+    "addScoop": "Thêm viên",
+    "removeScoop": "Bỏ viên {{number}}",
+    "flavors": "Hương vị",
+    "flavorsHint": "Đổi vị cho viên {{number}}",
+    "toppings": "Topping",
+    "toppingsCount": "{{count}}/{{max}} loại",
+    "toppingsFull": "Đủ {{max}} loại rồi, bỏ bớt một loại để chọn thêm.",
+    "groups": {
+      "fruit": "Trái cây",
+      "nut": "Hạt",
+      "sweet": "Bánh và kẹo",
+      "sauce": "Kem tươi và sốt"
+    },
+    "random": "Mix ngẫu nhiên",
+    "reset": "Làm lại",
+    "copy": "Chép link",
+    "copied": "Đã chép link, gửi cho bạn bè thôi!",
+    "copyFailed": "Trình duyệt không cho chép. Bạn chép link trên thanh địa chỉ nhé.",
+    "viewMenu": "Đặt kem trong thực đơn",
+    "unsupported": "Trình duyệt này không hiển thị được hình 3D, nhưng bạn vẫn chọn vị và topping được.",
+    "yourMix": "Ly của bạn",
+    "noToppings": "không topping"
   }
-} 
+}

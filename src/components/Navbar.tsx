@@ -53,7 +53,7 @@ const Navbar = () => {
           </Link>
           
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-6">
+          <div className="hidden md:flex md:space-x-0 lg:space-x-4">
             <Link to="/">
               <Button 
                 variant="ghost" 
@@ -72,6 +72,16 @@ const Navbar = () => {
                 }`}
               >
                 {t('common.menu')}
+              </Button>
+            </Link>
+            <Link to="/mix">
+              <Button 
+                variant="ghost" 
+                className={`text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
+                  location.pathname === "/mix" ? "bg-orange-50 text-orange-500" : ""
+                }`}
+              >
+                {t('common.mix')}
               </Button>
             </Link>
             <Link to="/about">
@@ -173,6 +183,16 @@ const Navbar = () => {
                 }`}
               >
                 {t('common.menu')}
+              </Button>
+            </Link>
+            <Link to="/mix" onClick={() => setShowMobileMenu(false)}>
+              <Button 
+                variant="ghost" 
+                className={`w-full justify-start text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
+                  location.pathname === "/mix" ? "bg-orange-50 text-orange-500" : ""
+                }`}
+              >
+                {t('common.mix')}
               </Button>
             </Link>
             <Link to="/about" onClick={() => setShowMobileMenu(false)}>

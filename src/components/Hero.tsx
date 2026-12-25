@@ -4,7 +4,8 @@ import { IceCreamIcon } from "./icons/IceCreamIcon";
 import { ToppingsIcon } from "./icons/ToppingsIcon";
 import { OrganicBadge } from "./icons/OrganicBadge";
 import { NaturalBadge } from "./icons/NaturalBadge";
-import { SingleIceCream } from "./icons/SingleIceCream";
+import HeroShowcase from "./HeroShowcase";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 const Hero = () => {
@@ -20,74 +21,7 @@ const Hero = () => {
         className="absolute inset-0 bg-[url('/grid.svg')] bg-center [mask-image:linear-gradient(180deg,white,rgba(255,255,255,0))]"
       />
 
-      {/* Decorative Elements */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        className="absolute inset-0"
-      >
-        {/* Floating Ice Cream Cone 1 */}
-        <motion.div
-          className="absolute top-20 left-20"
-          animate={{
-            y: [0, -20, 0],
-            rotate: [0, 10, 0],
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            repeatType: "reverse",
-          }}
-        >
-          <SingleIceCream size={64} className="opacity-60" />
-        </motion.div>
-
-        {/* Floating Ice Cream Cone 2 */}
-        <motion.div
-          className="absolute bottom-32 right-20"
-          animate={{
-            y: [0, -15, 0],
-            rotate: [0, -5, 0],
-          }}
-          transition={{
-            duration: 3,
-            repeat: Infinity,
-            repeatType: "reverse",
-            delay: 1,
-          }}
-        >
-          <SingleIceCream size={80} className="opacity-50" />
-        </motion.div>
-
-        {/* Sprinkles */}
-        <div className="absolute inset-0">
-          {[...Array(20)].map((_, i) => (
-            <motion.div
-              key={i}
-              className={`absolute w-2 h-2 rounded-full ${
-                ['bg-pink-400', 'bg-yellow-400', 'bg-blue-400', 'bg-green-400'][i % 4]
-              }`}
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-              }}
-              animate={{
-                y: [0, -10, 0],
-                scale: [1, 1.2, 1],
-              }}
-              transition={{
-                duration: 2 + Math.random() * 2,
-                repeat: Infinity,
-                repeatType: "reverse",
-                delay: Math.random() * 2,
-              }}
-            />
-          ))}
-        </div>
-      </motion.div>
-      
-      <div className="container mx-auto px-4 relative py-20">
+      <div className="container mx-auto px-4 relative py-16 lg:py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
           {/* Left Content */}
           <motion.div
@@ -125,7 +59,7 @@ const Hero = () => {
             
             {/* Stats with Icons */}
             <div className="mt-12 flex gap-8">
-              <div className="flex items-center gap-2">
+              <Link to="/mix" className="flex items-center gap-2 rounded-xl hover:opacity-80 transition-opacity">
                 <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
                   <IceCreamIcon size={24} />
                 </div>
@@ -133,8 +67,8 @@ const Hero = () => {
                   <h3 className="text-4xl font-bold text-orange-500">16</h3>
                   <p className="text-gray-600">{t('hero.flavors')}</p>
                 </div>
-              </div>
-              <div className="flex items-center gap-2">
+              </Link>
+              <Link to="/mix" className="flex items-center gap-2 rounded-xl hover:opacity-80 transition-opacity">
                 <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
                   <ToppingsIcon size={24} />
                 </div>
@@ -142,7 +76,7 @@ const Hero = () => {
                   <h3 className="text-4xl font-bold text-orange-500">23</h3>
                   <p className="text-gray-600">{t('hero.toppings')}</p>
                 </div>
-              </div>
+              </Link>
             </div>
 
             {/* Quality Badges */}
@@ -162,41 +96,17 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right Content - Ice Cream Image */}
+          {/* Right Content - photo with 3D toppings */}
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.3, duration: 0.6 }}
             className="relative"
           >
-            {/* Orange Circle Background */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/3 w-[300px] h-[300px] bg-orange-100 rounded-full opacity-90" />
-            
-            <div className="relative w-full max-w-[700px] mx-auto z-10">
-              <img
-                src="/images/ice-cream-stack.png"
-                alt="Delicious Ice Cream Sundae"
-                className="w-full h-auto object-contain"
-              />
-            </div>
-            
-            {/* Floating Elements around main ice cream */}
-            <motion.div
-              className="absolute left-0 top-1/4 bg-white rounded-lg p-2 shadow-lg z-20"
-              animate={{
-                x: [0, -10, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                repeatType: "reverse"
-              }}
-            >
-              <IceCreamIcon size={32} />
-            </motion.div>
+            <HeroShowcase />
 
             <motion.div
-              className="absolute right-0 bottom-1/4 bg-white rounded-full p-4 shadow-lg z-20"
+              className="pointer-events-none absolute right-0 top-[8%] bg-white rounded-full p-4 shadow-lg z-20"
               animate={{
                 y: [0, -15, 0],
               }}
@@ -207,20 +117,6 @@ const Hero = () => {
               }}
             >
               <p className="text-orange-500 font-bold">{t('hero.very')}<br />{t('hero.good')}</p>
-            </motion.div>
-
-            <motion.div
-              className="absolute right-1/4 top-0 bg-white rounded-lg p-2 shadow-lg z-20"
-              animate={{
-                y: [0, -8, 0],
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                repeatType: "reverse"
-              }}
-            >
-              <span className="text-orange-500 font-bold text-2xl">♥</span>
             </motion.div>
           </motion.div>
         </div>

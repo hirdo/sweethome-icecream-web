@@ -11,7 +11,10 @@
     "about": "About Us",
     "contact": "Contact",
     "searchPlaceholder": "Search ice cream...",
-    "cart": "Cart"
+    "cart": "Cart",
+    "mix": "Mix your own",
+    "loadFailed": "This page could not be loaded. Please check your connection and try again.",
+    "reload": "Reload page"
   },
   "cart": {
     "title": "Cart",
@@ -80,7 +83,10 @@
     "very": "VERY",
     "good": "GOOD!",
     "flavors": "Flavors",
-    "toppings": "Toppings"
+    "toppings": "Toppings",
+    "photoAlt": "{{flavor}} ice cream cone with a splash of sauce",
+    "pickFlavor": "Tap to change flavor",
+    "mixCta": "Add toppings"
   },
   "howItsMade": {
     "title1": "FROM TRADITION AND LOVE",
@@ -159,5 +165,36 @@
   "orderHistory": {
     "filterByStatus": "Filter by Status",
     "allOrders": "All Orders"
+  },
+  "mix": {
+    "title": "Mix your own ice cream",
+    "description": "Pick a base, flavors and toppings. See it right away, drag sideways to spin.",
+    "vessel": "Base",
+    "cone": "Waffle cone",
+    "cup": "Paper cup",
+    "scoops": "Scoops",
+    "scoop": "Scoop {{number}}",
+    "addScoop": "Add scoop",
+    "removeScoop": "Remove scoop {{number}}",
+    "flavors": "Flavors",
+    "flavorsHint": "Changing scoop {{number}}",
+    "toppings": "Toppings",
+    "toppingsCount": "{{count}}/{{max}} kinds",
+    "toppingsFull": "That is all {{max}} kinds. Remove one to pick another.",
+    "groups": {
+      "fruit": "Fruit",
+      "nut": "Nuts",
+      "sweet": "Biscuits and sweets",
+      "sauce": "Whipped cream and sauces"
+    },
+    "random": "Surprise me",
+    "reset": "Start over",
+    "copy": "Copy link",
+    "copied": "Link copied. Send it to a friend!",
+    "copyFailed": "Your browser blocked copying. Please copy the link from the address bar.",
+    "viewMenu": "Order from the menu",
+    "unsupported": "This browser cannot show 3D, but you can still pick flavors and toppings.",
+    "yourMix": "Your mix",
+    "noToppings": "no toppings"
   }
-} 
+}

@@ -237,6 +237,25 @@ The project uses a custom orange-inspired color palette defined in `tailwind.con
 
 Modify these colors in `tailwind.config.ts` to match your brand identity.
 
+### 3D models
+
+The hero and the `/mix` page use GLB files from `public/models/`. The code finds each piece by its **object name**:
+
+| File | Objects |
+| --- | --- |
+| `icecream.glb` | `scoop`, `sauce`, `cone`, `cone_tip`, `cup` (a scoop is about 1 unit in radius) |
+| `toppings.glb` | One object per topping, e.g. `kiwi`. Extra parts use `__`, e.g. `cherry__stem` |
+
+- **Replace a model:** export a GLB that keeps the same object names, sizes and pivots, with every object at the top level (no parents).
+- **Add a topping:** add the object to `toppings.glb`, an entry to `src/lib/iceCream/toppings.ts`, and a 160 px thumbnail at `public/images/toppings/<id>.webp`.
+- **Change a flavor's colors:** edit `src/lib/iceCream/flavors.ts`.
+
+Compress a model before committing it. The flags keep the object names intact:
+
+```bash
+npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024 --join false --flatten false --instance false --palette false --simplify false
+```
+
 ### shadcn/ui Components
 
 Components are located in `src/components/ui/`. You can customize them directly or regenerate them using the shadcn/ui CLI:
