@@ -8,6 +8,7 @@ import { createRandom } from "@/lib/iceCream/random";
 import { TOPPING_BY_ID, type ToppingId } from "@/lib/iceCream/toppings";
 import { CreamMaterial } from "./creamMaterial";
 import { BASE_MODEL_URL, getPart, SCOOP_MASK_URL, TOPPINGS_MODEL_URL, useParts } from "./models";
+import { SaucePour } from "./sauceMaterial";
 import { SceneCanvas } from "./SceneCanvas";
 
 const FOV = 26;
@@ -54,22 +55,43 @@ const Scoop = ({ placement, look, still, onSelect }: { placement: ScoopPlacement
   );
 };
 
-const Sauce = ({ placement, color, still }: { placement: ScoopPlacement; color: string; still: boolean }) => {
+/** One unit tall, standing on its base, a little thicker where it lands. */
+const STREAM = new THREE.CylinderGeometry(0.045, 0.062, 1, 14, 60, true).translate(0, 0.5, 0);
+
+/** Poured from above: a stream falls, spreads over the top, then runs down the sides. */
+const Sauce = ({ placement, color, order, still }: { placement: ScoopPlacement; color: string | undefined; order: number; still: boolean }) => {
   const { geometry, material: source } = getPart(useParts(BASE_MODEL_URL), "sauce");
-  const mesh = useRef<THREE.Mesh>(null);
-  const goal = useMemo(() => new THREE.Color(color), [color]);
-  const material = useMemo(() => { const m = source.clone(); m.color.set(color); return m; },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [source]);
-  useEffect(() => () => material.dispose(), [material]);
-  const age = useRef(still ? 9 : 0);
+  const mesh = useRef<THREE.Mesh>(null), stream = useRef<THREE.Mesh>(null);
+  const pour = useMemo(() => new SaucePour(source, geometry, still), [source, geometry, still]);
+  useEffect(() => () => pour.dispose(), [pour]);
+  const crown = useMemo(() => { geometry.computeBoundingBox(); return geometry.boundingBox!.max.y * 0.97; }, [geometry]);
+
+  const age = useRef(0);
+  useEffect(() => {
+    // On a scoop that is still dropping into place, the sauce waits until it has landed.
+    if (color) pour.pour(color, Math.max(0, 0.55 - age.current) + order * 0.22);
+    else pour.drain();
+  }, [pour, color, order]);
+
   useFrame((_, delta) => {
-    age.current += Math.min(delta, 0.05);
-    material.color.lerp(goal, 1 - Math.exp(-delta * 7));
-    // Starts just under the surface of the scoop and wells up through it.
-    mesh.current?.scale.setScalar(placement.scale * (0.92 + 0.08 * THREE.MathUtils.smoothstep(age.current, 0.35, 1.1)));
+    const dt = Math.min(delta, 0.05);
+    age.current += dt;
+    const { visible, stream: falling } = pour.update(dt);
+    if (mesh.current) mesh.current.visible = visible;
+    if (!stream.current) return;
+    stream.current.visible = !!falling;
+    if (falling) {
+      stream.current.position.y = crown * placement.scale + falling.from;
+      stream.current.scale.y = Math.max(0.001, falling.to - falling.from);
+    }
   });
-  return <mesh ref={mesh} geometry={geometry} material={material} position={placement.position} rotation-y={placement.rotation} scale={placement.scale * 0.92} castShadow receiveShadow />;
+
+  return (
+    <group position={placement.position}>
+      <mesh ref={mesh} visible={false} geometry={geometry} material={pour.material} customDepthMaterial={pour.depthMaterial} rotation-y={placement.rotation} scale={placement.scale} castShadow receiveShadow />
+      <mesh ref={stream} visible={false} geometry={STREAM} material={pour.streamMaterial} />
+    </group>
+  );
 };
 
 /** Every piece of one topping, drawn with one instanced mesh per part of the model. */
@@ -219,7 +241,7 @@ const Contents = ({ mix, looks, still, onSelectScoop }: MixerSceneProps) => {
     <Turntable arrangement={arrangement} tilt={isCone ? 0.14 : 0.42} still={still}>
       <Vessel kind={vessel} />
       {arrangement.scoops.map((placement, i) => <Scoop key={`${vessel}-${i}`} placement={placement} look={looks[i]} still={still} onSelect={() => onSelectScoop(i)} />)}
-      {sauce && arrangement.sauced.map((i) => <Sauce key={`${vessel}-${i}`} placement={arrangement.scoops[i]} color={sauce} still={still} />)}
+      {arrangement.sauced.map((i, order) => <Sauce key={`${vessel}-${i}`} placement={arrangement.scoops[i]} color={sauce} order={order} still={still} />)}
       {[...arrangement.pieces].map(([id, pieces]) => <ToppingPieces key={id} id={id} pieces={pieces} still={still} />)}
       <GroundShadow y={arrangement.bottom - 0.02} size={isCone ? 1.8 : 4.6} />
     </Turntable>
