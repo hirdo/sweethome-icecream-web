@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Check, Dices, Plus, RotateCcw, ShoppingCart, X } from "lucide-react";
+import { ArrowLeft, Check, Dices, Plus, RotateCcw, ShoppingCart, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
@@ -10,12 +10,14 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { useCart } from "@/contexts/CartContext";
 import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
+import { useGoBack } from "@/hooks/useGoBack";
 import { useToppingPrices } from "@/hooks/useToppingPrices";
 import { useUser } from "@/hooks/useUser";
 import { LOCAL_CATALOG } from "@/lib/iceCream/flavors";
 import { createDefaultMix, createRandomMix, MAX_SCOOPS, MAX_TOPPINGS, mixFromSearch, mixToSearch, toggleTopping, type Mix as MixState, type Vessel } from "@/lib/iceCream/mix";
 import { cartIdOf, CUSTOM_MIX_NAME, toOrderedMix, totalOf } from "@/lib/iceCream/order";
 import { TOPPING_BY_ID, TOPPING_GROUPS, TOPPINGS } from "@/lib/iceCream/toppings";
+import { POP_OUTLINE } from "@/lib/popButton";
 import { formatPrice } from "@/lib/price";
 import { cn } from "@/lib/utils";
 
@@ -73,6 +75,7 @@ const Mix = () => {
   };
 
   const navigate = useNavigate();
+  const goBack = useGoBack("/menu");
   const user = useUser();
   const { addToCart } = useCart();
   const { prices, isPending } = useToppingPrices();
@@ -115,6 +118,9 @@ const Mix = () => {
               </Suspense>
             </ErrorBoundary>
           </div>
+          <button type="button" onClick={goBack} className={cn(POP_OUTLINE, "absolute left-4 top-4 inline-flex h-11 items-center gap-2 px-4 text-sm", focusRing)}>
+            <ArrowLeft className="h-5 w-5" />{t("mix.back")}
+          </button>
         </div>
 
         <div className="mx-auto w-full max-w-2xl space-y-9 px-4 py-8 sm:px-8 lg:py-12">
@@ -226,3 +232,4 @@ const Mix = () => {
 };
 
 export default Mix;
+

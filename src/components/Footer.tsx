@@ -7,7 +7,6 @@ import SauceEdge from "./SauceEdge";
 const PAGES = [
   { to: "/", label: "common.home" },
   { to: "/menu", label: "common.menu" },
-  { to: "/mix", label: "common.mix" },
   { to: "/about", label: "common.about" },
   { to: "/contact", label: "common.contact" },
 ];
@@ -45,7 +44,7 @@ const Footer = () => {
           </div>
           <nav aria-label={t("footer.pages")}>
             <h2 className={HEADING}>{t("footer.pages")}</h2>
-            <ul className="grid grid-flow-col grid-rows-3 justify-start gap-x-6 gap-y-1.5 lg:gap-x-10">
+            <ul className="grid grid-flow-col grid-rows-2 justify-start gap-x-6 gap-y-1.5 lg:gap-x-10">
               {PAGES.map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to} className={LINK}>{t(label)}</Link>

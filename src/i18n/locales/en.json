@@ -12,7 +12,6 @@
     "contact": "Contact",
     "searchPlaceholder": "Search ice cream...",
     "cart": "Cart",
-    "mix": "Mix your own",
     "loadFailed": "This page could not be loaded. Please check your connection and try again.",
     "reload": "Reload page"
   },
@@ -37,8 +36,7 @@
   "menu": {
     "ourMenu": "Our Menu",
     "menuDescription": "Explore our diverse world of ice cream with unique and enticing flavors",
-    "mixDescription": "Pick a base, flavors and toppings, and watch your cup come together.",
-    "mixFrom": "from",
+    "mixDescription": "Pick your base, flavors and toppings.",
     "mixStart": "Start mixing"
   },
   "featuredFlavors": {
@@ -57,7 +55,9 @@
     "loadError": "The menu could not be loaded. Please check your connection and try again.",
     "retry": "Try again",
     "added": "Added",
-    "seeAll": "See all {{total}} flavors"
+    "moreFlavors_one": "Show {{count}} more flavor",
+    "moreFlavors_other": "Show {{count}} more flavors",
+    "shownOf": "Showing {{shown}} of {{total}} flavors"
   },
   "contact": {
     "title": "Contact Us",
@@ -216,7 +216,8 @@
     "addedToCart": "Your mix is in the cart",
     "loginFirst": "Please log in to order. Your mix will be waiting.",
     "soldOut": "Sold out",
-    "cannotOrder": "Something in this mix is sold out."
+    "cannotOrder": "Something in this mix is sold out.",
+    "back": "Back"
   }
 }
 

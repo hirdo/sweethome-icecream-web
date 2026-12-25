@@ -7,20 +7,18 @@ import { useTranslation } from "react-i18next";
 import { useCart } from "@/contexts/CartContext";
 import { useSearch } from "@/contexts/SearchContext";
 import { useFlavors } from "@/hooks/useFlavors";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { bestFirst, CATEGORIES, matchesCategory, matchesPrice, matchesSearch, priceBounds, type Category, type PriceRange } from "@/lib/menuFilters";
 import { POP_OUTLINE, POP_PRIMARY } from "@/lib/popButton";
-import { formatPrice } from "@/lib/price";
 import { cn } from "@/lib/utils";
 import FlavorCard, { FlavorCardSkeleton } from "./FlavorCard";
 import { FlavorFilters } from "./FlavorFilters";
-import MixCard from "./MixCard";
 import PriceRangeSlider from "./PriceRangeSlider";
 import { Button } from "./ui/button";
 
 const GRID = "grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-7 lg:grid-cols-3 xl:grid-cols-4";
-/** Cards shown before "See all": 8 fill two and four columns, 9 fill three columns, so the ninth only shows there. */
-const FIRST_CARDS = 9;
-const HIDE_NINTH = "[&>:nth-child(9)]:hidden lg:max-xl:[&>:nth-child(9)]:flex";
+/** Where the grid has three columns. */
+const THREE_COLUMNS = "(min-width: 1024px) and (max-width: 1279.98px)";
 
 const FeaturedFlavors = ({ user }: { user: User | null }) => {
   const { flavors, isLoading, isError, refetch } = useFlavors();
@@ -36,7 +34,9 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
   const [chosenPrice, setChosenPrice] = useState<{ isEnglish: boolean; range: PriceRange } | null>(null);
   const priceRange = chosenPrice?.isEnglish === isEnglish ? chosenPrice.range : null;
 
-  const [isShowingAll, setIsShowingAll] = useState(false);
+  // The flavors come in batches that fill whole rows, so the page stays short however long the menu gets.
+  const [batches, setBatches] = useState(1);
+  const batch = useMediaQuery(THREE_COLUMNS) ? 9 : 8;
 
   const bounds = useMemo(() => priceBounds(flavors, isEnglish), [flavors, isEnglish]);
   const { counts, results } = useMemo(() => {
@@ -49,12 +49,8 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
   }, [flavors, searchQuery, priceRange, isEnglish, category]);
 
   const isFiltered = category !== "all" || searchQuery.trim() !== "" || priceRange !== null;
-  // The mixer is on the menu too, but it is not a flavor, so filtering and searching leave it out.
-  const mixCards = isFiltered ? 0 : 1;
-  const cardCount = results.length + mixCards;
-  const isCut = !isShowingAll && cardCount >= FIRST_CARDS;
-  const shown = isCut ? results.slice(0, FIRST_CARDS - mixCards) : results;
-  const cheapest = Math.min(...flavors.map((flavor) => (isEnglish ? flavor.price_usd : flavor.price)));
+  const shown = results.slice(0, batches * batch);
+  const hiddenCount = results.length - shown.length;
 
   // Choosing a filter swaps the cards at once under one short fade. Typing and dragging update them without any.
   const list = useRef<HTMLDivElement>(null);
@@ -64,18 +60,23 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
     else if (!reducedMotion) list.current?.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
   }, [category, isLoading, reducedMotion]);
 
-  // "See all" disappears when it is used, so the keyboard continues at the first card that it brought.
   const grid = useRef<HTMLDivElement>(null);
-  const showAll = () => {
-    flushSync(() => setIsShowingAll(true));
-    const firstNew = grid.current?.querySelector<HTMLElement>(":scope > :nth-child(9)");
+  const showMore = () => {
+    flushSync(() => setBatches(batches + 1));
+    // The button moves away or disappears, so the keyboard continues at the first card that it brought.
+    const firstNew = grid.current?.children[shown.length] as HTMLElement | undefined;
     if (!firstNew) return;
     firstNew.tabIndex = -1;
     firstNew.focus({ preventScroll: true });
   };
 
+  const chooseCategory = (next: Category) => {
+    setCategory(next);
+    setBatches(1);
+  };
+
   const clearFilters = () => {
-    setCategory("all");
+    chooseCategory("all");
     setChosenPrice(null);
     setSearchQuery("");
   };
@@ -92,9 +93,9 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
   }
 
   return (
-    <div className="container mx-auto px-4 pb-20 pt-2 sm:pt-6">
+    <div className="container mx-auto px-4 pb-20 pt-2">
       <div className="flex flex-col gap-x-6 gap-y-5 lg:flex-row lg:items-center lg:justify-between">
-        <FlavorFilters active={category} counts={isLoading ? null : counts} onChange={setCategory} className="lg:shrink-0" />
+        <FlavorFilters active={category} counts={isLoading ? null : counts} onChange={chooseCategory} className="lg:shrink-0" />
         {/* Keeps its height while loading, so the cards do not move down when the slider appears. */}
         <div className="flex min-h-14 w-full items-center lg:max-w-sm">
           {bounds && <PriceRangeSlider bounds={bounds} value={priceRange ?? bounds} onChange={(range) => setChosenPrice({ isEnglish, range })} />}
@@ -114,7 +115,7 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
       {/* The minimum height stops the footer from jumping up when only a few flavors match. */}
       <div ref={list} aria-busy={isLoading} className="min-h-[70vh]">
         {isLoading ? (
-          <div className={GRID}>{Array.from({ length: 8 }, (_, i) => <FlavorCardSkeleton key={i} />)}</div>
+          <div className={GRID}>{Array.from({ length: batch }, (_, i) => <FlavorCardSkeleton key={i} />)}</div>
         ) : results.length === 0 ? (
           <div className="flex flex-col items-center gap-4 py-16 text-center text-lg text-[#4A2A1C]">
             <SearchX aria-hidden className="h-14 w-14 text-sauce" />
@@ -127,17 +128,16 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
           </div>
         ) : (
           <>
-            <div ref={grid} className={cn(GRID, isCut && HIDE_NINTH)}>
-              {mixCards > 0 && <MixCard priceFrom={formatPrice(cheapest, isEnglish)} />}
+            <div ref={grid} className={GRID}>
               {shown.map((flavor) => (
                 <FlavorCard key={flavor.id} flavor={flavor} isSignedIn={isSignedIn} onAdd={addToCart} />
               ))}
             </div>
-            {isCut && (
-              // With exactly nine cards, three columns already show them all.
-              <div className={cn("mt-10 text-center", cardCount === FIRST_CARDS && "lg:max-xl:hidden")}>
-                <button type="button" onClick={showAll} className={cn(POP_OUTLINE, "px-6 py-3")}>
-                  {t("featuredFlavors.seeAll", { total: results.length })}
+            {hiddenCount > 0 && (
+              <div className="mt-10 text-center text-[#4A2A1C]">
+                <p className="mb-3">{t("featuredFlavors.shownOf", { shown: shown.length, total: results.length })}</p>
+                <button type="button" onClick={showMore} className={cn(POP_OUTLINE, "px-6 py-3")}>
+                  {t("featuredFlavors.moreFlavors", { count: Math.min(batch, hiddenCount) })}
                 </button>
               </div>
             )}

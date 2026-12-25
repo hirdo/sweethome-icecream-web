@@ -12,7 +12,6 @@
     "contact": "Liên hệ",
     "searchPlaceholder": "Tìm kiếm kem...",
     "cart": "Giỏ hàng",
-    "mix": "Tự mix",
     "loadFailed": "Trang chưa tải được. Bạn kiểm tra mạng rồi thử lại nhé.",
     "reload": "Tải lại trang"
   },
@@ -37,8 +36,7 @@
   "menu": {
     "ourMenu": "Thực đơn của chúng tôi",
     "menuDescription": "Khám phá thế giới kem đa dạng của chúng tôi với những hương vị độc đáo và hấp dẫn",
-    "mixDescription": "Chọn đế, vị kem và topping theo ý bạn, xem ly kem hiện ra ngay.",
-    "mixFrom": "từ",
+    "mixDescription": "Chọn đế, vị kem và topping theo ý bạn.",
     "mixStart": "Mix ngay"
   },
   "featuredFlavors": {
@@ -56,7 +54,8 @@
     "loadError": "Chưa tải được thực đơn. Bạn kiểm tra mạng rồi thử lại nhé.",
     "retry": "Thử lại",
     "added": "Đã thêm",
-    "seeAll": "Xem tất cả {{total}} hương vị"
+    "moreFlavors_other": "Xem thêm {{count}} hương vị",
+    "shownOf": "Đang xem {{shown}} trên {{total}} hương vị"
   },
   "contact": {
     "title": "Liên hệ với chúng tôi",
@@ -215,7 +214,8 @@
     "addedToCart": "Đã thêm ly kem vào giỏ",
     "loginFirst": "Bạn đăng nhập để đặt kem nhé. Ly kem vừa mix vẫn được giữ.",
     "soldOut": "Hết hàng",
-    "cannotOrder": "Ly này có món đang hết hàng."
+    "cannotOrder": "Ly này có món đang hết hàng.",
+    "back": "Quay lại"
   }
 }
 

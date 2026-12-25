@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { Mail, Lock, ArrowRight } from "lucide-react";
 import { LogoMark } from "@/components/Logo";
 import { useTranslation } from "react-i18next";
+import { useGoBack } from "@/hooks/useGoBack";
 
 const Auth = () => {
   const { t } = useTranslation();
@@ -17,7 +18,8 @@ const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
   // Set by pages inside the app that sent the visitor here, so they can carry on where they were.
-  const returnTo: string = useLocation().state?.from ?? "/";
+  const cameFrom: string | undefined = useLocation().state?.from;
+  const goBack = useGoBack(cameFrom ?? "/");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,7 +35,9 @@ const Auth = () => {
         if (error) throw error;
         
         toast.success(t('auth.loginSuccess'));
-        navigate(returnTo);
+        // Back, not onwards: that page must not be in the history twice.
+        if (cameFrom) goBack();
+        else navigate("/");
       } else {
         const { error } = await supabase.auth.signUp({
           email,
@@ -160,3 +164,4 @@ const Auth = () => {
 };
 
 export default Auth;
+

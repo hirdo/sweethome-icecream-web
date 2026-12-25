@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import CreamWave from "@/components/CreamWave";
 import FeaturedFlavors from "@/components/FeaturedFlavors";
 import Footer from "@/components/Footer";
+import MixIntro from "@/components/MixIntro";
 import Navbar from "@/components/Navbar";
 import { SearchProvider } from "@/contexts/SearchContext";
 import { useUser } from "@/hooks/useUser";
@@ -15,12 +16,15 @@ const Menu = () => {
       <SearchProvider>
         <Navbar />
         <main>
-          {/* Low on purpose: the flavors should already show on the first screen. */}
-          <div className="relative overflow-hidden bg-[#FBDDB0] bg-waffle px-4 pb-24 pt-10 text-center lg:pb-32 lg:pt-14">
-            <img src="/images/scoopable-ice-cream.webp" alt="" width={806} height={760} className="absolute bottom-7 right-[calc(50%+23rem)] hidden h-auto w-56 -rotate-6 lg:block" />
-            <img src="/images/ice-cream-cone.webp" alt="" width={555} height={900} className="absolute -bottom-12 left-[calc(50%+24rem)] hidden h-72 w-auto rotate-12 lg:block" />
-            <h1 className="relative text-balance font-display text-4xl leading-tight text-cocoa lg:text-5xl">{t("menu.ourMenu")}</h1>
-            <p className="relative mx-auto mt-3 max-w-xl text-balance text-lg text-[#4A2A1C]">{t("menu.menuDescription")}</p>
+          <div className="relative overflow-hidden bg-[#FBDDB0] bg-waffle pb-16 pt-7 sm:pb-20 lg:pb-32 lg:pt-20">
+            <div className="container relative z-10 mx-auto grid items-center gap-x-12 gap-y-10 px-4 sm:gap-y-20 lg:grid-cols-[1fr_32rem]">
+              {/* On phones the title fits on one line and the description is left out, so the flavors start higher up. */}
+              <div>
+                <h1 className="text-balance font-display text-[min(7.4vw,2.25rem)] leading-tight text-cocoa xl:text-5xl xl:leading-tight">{t("menu.ourMenu")}</h1>
+                <p className="mt-3 max-w-lg text-pretty text-lg text-[#4A2A1C] max-sm:hidden">{t("menu.menuDescription")}</p>
+              </div>
+              <MixIntro />
+            </div>
             <CreamWave />
           </div>
           <FeaturedFlavors user={user} />
