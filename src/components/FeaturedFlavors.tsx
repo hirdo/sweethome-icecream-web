@@ -1,19 +1,21 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, SearchX, X } from "lucide-react";
+import { SearchX, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useSearch } from "@/contexts/SearchContext";
 import { useFlavors } from "@/hooks/useFlavors";
 import { CATEGORIES, matchesCategory, matchesPrice, matchesSearch, priceBounds, type Category, type PriceRange } from "@/lib/menuFilters";
+import { POP_OUTLINE, POP_PRIMARY } from "@/lib/popButton";
+import { cn } from "@/lib/utils";
 import FlavorCard, { FlavorCardSkeleton } from "./FlavorCard";
 import { FlavorFilters } from "./FlavorFilters";
 import PriceRangeSlider from "./PriceRangeSlider";
 import { Button } from "./ui/button";
 
-const ITEMS_PER_PAGE = 9;
-const GRID = "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8";
+const GRID = "grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-7 lg:grid-cols-3 xl:grid-cols-4";
 
 const FeaturedFlavors = ({ user }: { user: User | null }) => {
   const { flavors, isLoading, isError, refetch } = useFlavors();
@@ -28,14 +30,6 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
   // A price range only makes sense in the currency it was chosen in.
   const [chosenPrice, setChosenPrice] = useState<{ isEnglish: boolean; range: PriceRange } | null>(null);
   const priceRange = chosenPrice?.isEnglish === isEnglish ? chosenPrice.range : null;
-  const [openedPage, setOpenedPage] = useState(1);
-  // Any change to the filters starts again from page 1, in the same render, so the old page never flashes by.
-  const listKey = [category, searchQuery.trim(), priceRange].join("|");
-  const [lastListKey, setLastListKey] = useState(listKey);
-  if (lastListKey !== listKey) {
-    setLastListKey(listKey);
-    setOpenedPage(1);
-  }
 
   const bounds = useMemo(() => priceBounds(flavors, isEnglish), [flavors, isEnglish]);
   const { counts, results } = useMemo(() => {
@@ -47,24 +41,15 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
     };
   }, [flavors, searchQuery, priceRange, isEnglish, category]);
 
-  const totalPages = Math.max(1, Math.ceil(results.length / ITEMS_PER_PAGE));
-  const page = Math.min(openedPage, totalPages);
-  const shown = results.slice((page - 1) * ITEMS_PER_PAGE, page * ITEMS_PER_PAGE);
   const isFiltered = category !== "all" || searchQuery.trim() !== "" || priceRange !== null;
 
-  // Choosing a filter or a page swaps the cards at once under one short fade. Typing and dragging update them without any.
+  // Choosing a filter swaps the cards at once under one short fade. Typing and dragging update them without any.
   const list = useRef<HTMLDivElement>(null);
   const isFirstRender = useRef(true);
   useLayoutEffect(() => {
     if (isFirstRender.current) isFirstRender.current = false;
     else if (!reducedMotion) list.current?.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 200, easing: "ease-out" });
-  }, [category, page, isLoading, reducedMotion]);
-
-  const start = useRef<HTMLDivElement>(null);
-  const openPage = (next: number) => {
-    setOpenedPage(next);
-    start.current?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-  };
+  }, [category, isLoading, reducedMotion]);
 
   const clearFilters = () => {
     setCategory("all");
@@ -74,9 +59,9 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
 
   if (isError) {
     return (
-      <div role="alert" className="py-8 text-center text-gray-600">
+      <div role="alert" className="px-4 py-16 text-center text-lg text-[#4A2A1C]">
         <p className="mb-4">{t("featuredFlavors.loadError")}</p>
-        <Button onClick={() => refetch()} className="bg-orange-500 hover:bg-orange-600">
+        <Button onClick={() => refetch()} className={POP_PRIMARY}>
           {t("featuredFlavors.retry")}
         </Button>
       </div>
@@ -84,71 +69,58 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
   }
 
   return (
-    <div ref={start} className="container mx-auto scroll-mt-24 px-4">
-      <FlavorFilters active={category} counts={isLoading ? null : counts} onChange={setCategory} className="mb-4 justify-center" />
-      {/* Keeps its height while loading, so the cards do not move down when the slider appears. */}
-      <div className="min-h-[84px]">
-        {bounds && <PriceRangeSlider bounds={bounds} value={priceRange ?? bounds} onChange={(range) => setChosenPrice({ isEnglish, range })} />}
+    <div className="container mx-auto px-4 pb-20 pt-2 sm:pt-6">
+      <div className="flex flex-col gap-x-6 gap-y-5 lg:flex-row lg:items-center lg:justify-between">
+        <FlavorFilters active={category} counts={isLoading ? null : counts} onChange={setCategory} className="lg:shrink-0" />
+        {/* Keeps its height while loading, so the cards do not move down when the slider appears. */}
+        <div className="flex min-h-14 w-full items-center lg:max-w-sm">
+          {bounds && <PriceRangeSlider bounds={bounds} value={priceRange ?? bounds} onChange={(range) => setChosenPrice({ isEnglish, range })} />}
+        </div>
       </div>
 
-      <div className="mb-4 flex min-h-9 flex-wrap items-center justify-center gap-x-4 text-sm text-gray-600">
-        <p role="status">{!isLoading && t("featuredFlavors.results", { count: results.length })}</p>
-        {isFiltered && results.length > 0 && (
-          <Button variant="ghost" size="sm" onClick={clearFilters} className="gap-1 text-orange-700 hover:bg-orange-100 hover:text-orange-700">
-            <X className="h-4 w-4" />
-            {t("featuredFlavors.clearFilters")}
-          </Button>
+      <div className="mb-5 mt-4 flex min-h-12 flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[#4A2A1C]">
+        <div className="flex min-h-9 items-center gap-2">
+          <p role="status">{!isLoading && t("featuredFlavors.results", { count: results.length })}</p>
+          {isFiltered && results.length > 0 && (
+            <Button variant="ghost" size="sm" onClick={clearFilters} className="gap-1 font-bold text-cocoa hover:bg-orange-100 hover:text-cocoa">
+              <X className="h-4 w-4" />
+              {t("featuredFlavors.clearFilters")}
+            </Button>
+          )}
+        </div>
+        {/* Says why the add buttons are off. On a phone there is no tooltip to tell. */}
+        {!isSignedIn && !isLoading && (
+          <Link to="/auth" state={{ from: "/menu" }} className={cn(POP_OUTLINE, "px-4 py-2 text-sm")}>
+            {t("featuredFlavors.loginToOrder")}
+          </Link>
         )}
       </div>
 
       {/* The minimum height stops the footer from jumping up when only a few flavors match. */}
       <div ref={list} aria-busy={isLoading} className="min-h-[70vh]">
         {isLoading ? (
-          <div className={GRID}>{Array.from({ length: 6 }, (_, i) => <FlavorCardSkeleton key={i} />)}</div>
+          <div className={GRID}>{Array.from({ length: 8 }, (_, i) => <FlavorCardSkeleton key={i} />)}</div>
         ) : results.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 py-16 text-center text-gray-600">
-            <SearchX aria-hidden className="h-12 w-12 text-orange-300" />
+          <div className="flex flex-col items-center gap-4 py-16 text-center text-lg text-[#4A2A1C]">
+            <SearchX aria-hidden className="h-14 w-14 text-sauce" />
             <p>{t("featuredFlavors.noFlavorsFound")}</p>
             {isFiltered && (
-              <Button onClick={clearFilters} className="bg-orange-500 hover:bg-orange-600">
+              <Button onClick={clearFilters} className={POP_PRIMARY}>
                 {t("featuredFlavors.clearFilters")}
               </Button>
             )}
           </div>
         ) : (
           <div className={GRID}>
-            {shown.map((flavor) => (
+            {results.map((flavor) => (
               <FlavorCard key={flavor.id} flavor={flavor} isSignedIn={isSignedIn} onAdd={addToCart} />
             ))}
           </div>
         )}
       </div>
-
-      {totalPages > 1 && (
-        <nav aria-label={t("featuredFlavors.page")} className="mb-8 mt-12 flex items-center justify-center gap-4">
-          <Button
-            variant="outline"
-            onClick={() => openPage(page - 1)}
-            disabled={page === 1}
-            className="flex items-center gap-2 hover:bg-orange-50 hover:text-orange-500 disabled:opacity-50"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            {t("featuredFlavors.previous")}
-          </Button>
-          <span className="text-gray-600">{`${t("featuredFlavors.page")} ${page} / ${totalPages}`}</span>
-          <Button
-            variant="outline"
-            onClick={() => openPage(page + 1)}
-            disabled={page === totalPages}
-            className="flex items-center gap-2 hover:bg-orange-50 hover:text-orange-500 disabled:opacity-50"
-          >
-            {t("featuredFlavors.next")}
-            <ChevronRight className="h-4 w-4" />
-          </Button>
-        </nav>
-      )}
     </div>
   );
 };
 
 export default FeaturedFlavors;
+

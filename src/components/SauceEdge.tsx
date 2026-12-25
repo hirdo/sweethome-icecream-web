@@ -19,19 +19,21 @@ interface SauceEdgeProps {
   color: string;
   /** Moves the runs sideways, so edges next to each other do not look the same. */
   shift?: number;
+  /** 1 is for a whole section. Smaller things need smaller runs. */
+  scale?: number;
   className?: string;
 }
 
 /** Sauce running down from the top of a section, as wide as the section. Place it in a `relative` box. */
-const SauceEdge = ({ color, shift = 0, className }: SauceEdgeProps) => {
+const SauceEdge = ({ color, shift = 0, scale = 1, className }: SauceEdgeProps) => {
   const id = useId().replace(/:/g, "");
   return (
     // The solid part above lets the whole edge slide down a little without showing a gap.
     <span aria-hidden className={cn("pointer-events-none absolute inset-x-0 -top-10 block", className)} style={{ color }}>
       <span className="block h-10 bg-current" />
-      <svg className="-mt-px block w-full" height={TILE.height}>
+      <svg className="-mt-px block w-full" height={TILE.height * scale}>
         <defs>
-          <pattern id={id} width={TILE.width} height={TILE.height} patternUnits="userSpaceOnUse" patternTransform={`translate(${shift})`}>
+          <pattern id={id} width={TILE.width} height={TILE.height} patternUnits="userSpaceOnUse" patternTransform={`translate(${shift}) scale(${scale})`}>
             <path d={SHAPE} fill="currentColor" />
             <path d={SHINE} stroke="#fff" strokeOpacity=".35" strokeWidth="3.5" strokeLinecap="round" />
           </pattern>
@@ -43,3 +45,4 @@ const SauceEdge = ({ color, shift = 0, className }: SauceEdgeProps) => {
 };
 
 export default SauceEdge;
+

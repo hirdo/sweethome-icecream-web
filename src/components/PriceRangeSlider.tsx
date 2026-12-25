@@ -15,10 +15,10 @@ const PriceRangeSlider = ({ bounds, value, onChange }: PriceRangeSliderProps) =>
   const label = (price: number) => formatPrice(isEnglish ? price / 100 : price, isEnglish);
 
   return (
-    <div className="mx-auto w-full max-w-md px-6 py-4">
-      <div className="mb-3 flex items-baseline justify-between gap-4">
-        <h3 className="font-semibold text-gray-700">{t("priceRangeSlider.filterByPrice")}</h3>
-        <span className="text-sm tabular-nums text-gray-600">{`${label(value[0])} – ${label(value[1])}`}</span>
+    <div className="w-full max-w-sm px-2.5">
+      <div className="mb-3 flex items-baseline justify-between gap-2 whitespace-nowrap">
+        <h2 className="text-sm font-bold text-cocoa">{t("priceRangeSlider.filterByPrice")}</h2>
+        <span className="text-sm tabular-nums text-[#4A2A1C]">{`${label(value[0])} – ${label(value[1])}`}</span>
       </div>
       <SliderPrimitive.Root
         className="relative flex h-5 w-full touch-none select-none items-center"
@@ -28,8 +28,8 @@ const PriceRangeSlider = ({ bounds, value, onChange }: PriceRangeSliderProps) =>
         step={priceStep(isEnglish)}
         onValueChange={([low, high]) => onChange([low, high])}
       >
-        <SliderPrimitive.Track className="relative h-2 w-full grow overflow-hidden rounded-full bg-orange-100">
-          <SliderPrimitive.Range className="absolute h-full bg-orange-500" />
+        <SliderPrimitive.Track className="relative h-2.5 w-full grow overflow-hidden rounded-full bg-[#FBDDB0]">
+          <SliderPrimitive.Range className="absolute h-full bg-sauce" />
         </SliderPrimitive.Track>
         {[t("priceRangeSlider.lowest"), t("priceRangeSlider.highest")].map((name, i) => (
           <SliderPrimitive.Thumb
@@ -37,7 +37,7 @@ const PriceRangeSlider = ({ bounds, value, onChange }: PriceRangeSliderProps) =>
             aria-label={name}
             aria-valuetext={label(value[i])}
             // The invisible ring around the thumb makes it easier to grab with a finger.
-            className="relative block h-5 w-5 cursor-grab rounded-full border-2 border-orange-500 bg-white ring-offset-white transition-colors before:absolute before:-inset-3 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 focus-visible:ring-offset-2 active:cursor-grabbing"
+            className="relative block h-6 w-6 cursor-grab rounded-full border-4 border-sauce bg-white ring-offset-white transition-colors before:absolute before:-inset-3 before:content-[''] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cocoa focus-visible:ring-offset-2 active:cursor-grabbing"
           />
         ))}
       </SliderPrimitive.Root>
@@ -46,3 +46,4 @@ const PriceRangeSlider = ({ bounds, value, onChange }: PriceRangeSliderProps) =>
 };
 
 export default PriceRangeSlider;
+

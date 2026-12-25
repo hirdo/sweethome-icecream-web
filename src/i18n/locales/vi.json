@@ -46,15 +46,13 @@
     "glutenFree": "Không gluten",
     "addToCart": "Thêm vào giỏ",
     "loginToOrder": "Đăng nhập để đặt kem",
-    "previous": "Trước",
-    "next": "Tiếp",
-    "page": "Trang",
     "showMore": "Xem thêm",
     "showLess": "Xem ít hơn",
     "results_other": "{{count}} hương vị",
     "clearFilters": "Xoá bộ lọc",
     "loadError": "Chưa tải được thực đơn. Bạn kiểm tra mạng rồi thử lại nhé.",
-    "retry": "Thử lại"
+    "retry": "Thử lại",
+    "added": "Đã thêm"
   },
   "contact": {
     "title": "Liên hệ với chúng tôi",

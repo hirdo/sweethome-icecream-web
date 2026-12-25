@@ -46,16 +46,14 @@
     "glutenFree": "Gluten Free",
     "addToCart": "Add to Cart",
     "loginToOrder": "Sign in to order",
-    "previous": "Previous",
-    "next": "Next",
-    "page": "Page",
     "showMore": "Show more",
     "showLess": "Show less",
     "results_one": "{{count}} flavor",
     "results_other": "{{count}} flavors",
     "clearFilters": "Clear filters",
     "loadError": "The menu could not be loaded. Please check your connection and try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "added": "Added"
   },
   "contact": {
     "title": "Contact Us",
