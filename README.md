@@ -259,7 +259,7 @@ npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-com
 
 ### Ordering a custom mix
 
-Mixes can be ordered once `supabase/migrations/20261225080000_mix_orders.sql` has been run (paste it into the Supabase SQL Editor, or use `supabase db push`). Until then `/mix` links to the menu instead.
+This needs `supabase/migrations/20261225073759_mix_orders.sql`, which the live database already has. On a new database, paste it into the Supabase SQL Editor or use `supabase db push`; until then `/mix` links to the menu instead.
 
 - **Prices:** a mix costs the sum of its scoops (`flavors`) and toppings (`toppings`). Change them in the Supabase dashboard.
 - **Sold out:** set `is_available` to false on a topping.
