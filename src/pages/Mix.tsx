@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { useCart } from "@/contexts/CartContext";
 import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
+import { useFlavors } from "@/hooks/useFlavors";
 import { useGoBack } from "@/hooks/useGoBack";
 import { useToppingPrices } from "@/hooks/useToppingPrices";
 import { useUser } from "@/hooks/useUser";
@@ -42,6 +43,7 @@ const Mix = () => {
   const isEnglish = i18n.language === "en";
   const still = !!useReducedMotion();
   const catalog = useFlavorCatalog();
+  const { isLoading: isMenuLoading } = useFlavors();
   const [searchParams, setSearchParams] = useSearchParams();
   const [mix, setMix] = useState<MixState>(() => mixFromSearch(searchParams) ?? createDefaultMix());
   const [activeScoop, setActiveScoop] = useState(mix.scoops.length - 1);
@@ -215,7 +217,7 @@ const Mix = () => {
           {prices ? (
             <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-between gap-4 border-t border-orange-100 bg-white px-4 py-3 sm:-mx-8 sm:px-8">
               <p className="leading-tight text-gray-600">
-                {total ? <>{t("mix.total")}<strong className="block text-2xl text-orange-700">{money(total)}</strong></> : t("mix.cannotOrder")}
+                {total ? <>{t("mix.total")}<strong className="block text-2xl text-orange-700">{money(total)}</strong></> : !isMenuLoading && t("mix.cannotOrder")}
               </p>
               <button type="button" disabled={!total} onClick={order} className={cn("inline-flex h-12 items-center gap-2 rounded-full bg-orange-600 px-6 font-semibold text-white transition-colors hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-40", focusRing)}>
                 <ShoppingCart className="h-5 w-5" />{t("mix.addToCart")}
