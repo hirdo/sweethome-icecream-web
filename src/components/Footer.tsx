@@ -27,7 +27,7 @@ const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <footer className="relative overflow-hidden bg-[#FBDDB0] text-cocoa bg-[repeating-linear-gradient(58deg,#F7D198_0_3px,transparent_3px_46px),repeating-linear-gradient(-58deg,#F7D198_0_3px,transparent_3px_46px)]">
+    <footer className="relative overflow-hidden bg-[#FBDDB0] text-cocoa bg-waffle">
       <SauceEdge color="#fff" />
       <div className="container relative mx-auto px-4 pb-8 pt-32">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1.7fr_1fr] lg:grid-cols-[1.6fr_1fr_1.5fr_1fr]">
@@ -71,3 +71,4 @@ const Footer = () => {
 };
 
 export default Footer;
+

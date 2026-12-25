@@ -59,20 +59,25 @@
   },
   "contact": {
     "title": "Contact Us",
-    "contactInfo": "Contact Information",
     "address": "123 ABC Street, XYZ District, HCMC",
     "phone": "(84) 123-456-789",
     "sendMessage": "Send Message",
     "fullName": "Full Name",
     "message": "Message",
     "email": "Email",
-    "send": "Send"
+    "send": "Send",
+    "addressLabel": "Address",
+    "phoneLabel": "Phone",
+    "notSent": "Your message was not sent because this form is not working yet. Please call {{phone}} instead."
   },
   "about": {
     "title": "About Sweethome",
     "description1": "Sweethome was established in 2020 with the desire to bring high-quality handcrafted ice cream flavors to customers. We believe that each ice cream is not just a dessert, but a memorable experience.",
     "description2": "At Sweethome, we only use the freshest ingredients, combined with unique recipes developed by our experienced chefs.",
-    "description3": "Our friendly and enthusiastic staff are always ready to serve you with a smile and professionalism in every detail."
+    "description3": "Our friendly and enthusiastic staff are always ready to serve you with a smile and professionalism in every detail.",
+    "since": "Since 2020",
+    "ingredients": "Fresh ingredients",
+    "welcome": "Come on in"
   },
   "orderSuccess": {
     "title": "Order Successful!",
@@ -212,3 +217,4 @@
     "cannotOrder": "Something in this mix is sold out."
   }
 }
+

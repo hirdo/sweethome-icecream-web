@@ -79,6 +79,10 @@ export default {
           foreground: "hsl(var(--card-foreground))",
         },
       },
+      backgroundImage: {
+        // Lines of a waffle. Lay them over the biscuit colour #FBDDB0.
+        waffle: "repeating-linear-gradient(58deg, #F7D198 0 3px, transparent 3px 46px), repeating-linear-gradient(-58deg, #F7D198 0 3px, transparent 3px 46px)",
+      },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },

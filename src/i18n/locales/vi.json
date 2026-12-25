@@ -58,20 +58,25 @@
   },
   "contact": {
     "title": "Liên hệ với chúng tôi",
-    "contactInfo": "Thông tin liên hệ",
     "address": "123 Đường ABC, Quận XYZ, TP.HCM",
     "phone": "(84) 123-456-789",
     "sendMessage": "Gửi tin nhắn",
     "fullName": "Họ và tên",
     "message": "Tin nhắn",
     "email": "Email",
-    "send": "Gửi"
+    "send": "Gửi",
+    "addressLabel": "Địa chỉ",
+    "phoneLabel": "Điện thoại",
+    "notSent": "Tin nhắn chưa gửi được vì form này chưa hoạt động. Bạn gọi {{phone}} giúp chúng tôi nhé."
   },
   "about": {
     "title": "Về Sweethome",
     "description1": "Sweethome được thành lập vào năm 2020 với mong muốn mang đến những hương vị kem thủ công chất lượng cao cho khách hàng. Chúng tôi tin rằng mỗi viên kem không chỉ là món tráng miệng, mà còn là một trải nghiệm đáng nhớ.",
     "description2": "Tại Sweethome, chúng tôi chỉ sử dụng những nguyên liệu tươi ngon nhất, kết hợp với công thức độc đáo được phát triển bởi các đầu bếp giàu kinh nghiệm của chúng tôi.",
-    "description3": "Đội ngũ nhân viên thân thiện và nhiệt tình của chúng tôi luôn sẵn sàng phục vụ quý khách với nụ cười trên môi và sự chuyên nghiệp trong từng chi tiết."
+    "description3": "Đội ngũ nhân viên thân thiện và nhiệt tình của chúng tôi luôn sẵn sàng phục vụ quý khách với nụ cười trên môi và sự chuyên nghiệp trong từng chi tiết.",
+    "since": "Từ năm 2020",
+    "ingredients": "Nguyên liệu tươi",
+    "welcome": "Mời bạn vào"
   },
   "orderSuccess": {
     "title": "Đặt hàng thành công!",
@@ -211,3 +216,4 @@
     "cannotOrder": "Ly này có món đang hết hàng."
   }
 }
+

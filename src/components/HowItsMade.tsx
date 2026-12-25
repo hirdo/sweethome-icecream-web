@@ -1,9 +1,8 @@
-import { useRef } from "react";
-import { useInView } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { POP_OUTLINE } from "@/lib/popButton";
 import { cn } from "@/lib/utils";
+import CreamWave from "./CreamWave";
 
 /** Each number belongs to the part of the story that it is about. */
 const FACTS = [
@@ -14,8 +13,6 @@ const FACTS = [
 
 const HowItsMade = () => {
   const { t } = useTranslation();
-  const milk = useRef<SVGSVGElement>(null);
-  const filled = useInView(milk, { once: true, margin: "0px 0px -15% 0px" });
 
   return (
     <section id="how-its-made" className="scroll-mt-16 overflow-hidden bg-white">
@@ -36,17 +33,7 @@ const HowItsMade = () => {
             className="mx-auto mt-8 h-auto w-full max-w-[420px] md:mt-0 lg:max-w-[560px]"
           />
         </div>
-        {/* The milk rises around the cow once, when the scene comes into view. */}
-        <svg
-          ref={milk}
-          aria-hidden
-          viewBox="0 0 1440 120"
-          preserveAspectRatio="none"
-          className={cn("absolute inset-x-0 -bottom-px h-20 w-full transition-transform duration-[1400ms] ease-out motion-reduce:transition-none lg:h-28", !filled && "translate-y-[70%]")}
-        >
-          <path fill="#fff" fillOpacity=".55" d="M0 46C160 8 330 14 520 38S820 66 1000 48 1290 30 1440 46V121H0Z" />
-          <path fill="#fff" d="M0 70C190 104 340 96 540 72S880 58 1080 64 1330 70 1440 58V121H0Z" />
-        </svg>
+        <CreamWave />
       </div>
 
       <ul className="container relative mx-auto grid gap-x-12 gap-y-10 px-4 pb-20 pt-8 md:grid-cols-3">
@@ -65,3 +52,4 @@ const HowItsMade = () => {
 };
 
 export default HowItsMade;
+
