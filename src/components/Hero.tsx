@@ -6,7 +6,7 @@ import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
 import { canPourOn } from "@/lib/sauceLetters";
 import { cn } from "@/lib/utils";
 import HeroShowcase from "./HeroShowcase";
-import MixTray from "./MixTray";
+import MenuCounts from "./MenuCounts";
 import OrganicBiscuit from "./OrganicBiscuit";
 import SauceWord from "./SauceWord";
 
@@ -39,7 +39,7 @@ const Hero = () => {
       />
 
       <div className="container relative mx-auto px-4 py-10 lg:py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
           <div>
             <div className="relative max-w-[640px]">
               <h1>
@@ -75,7 +75,7 @@ const Hero = () => {
               </Button>
             </div>
 
-            <MixTray flavors={catalog} flavorId={flavor.id} className="mt-8 max-w-[640px]" />
+            <MenuCounts flavors={catalog} className="mt-8 flex flex-wrap gap-x-4 gap-y-2 lg:gap-x-9" />
           </div>
 
           {/* The photo with 3D toppings */}
