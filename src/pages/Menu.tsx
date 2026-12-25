@@ -1,6 +1,7 @@
-import FeaturedFlavors, { SearchProvider } from "@/components/FeaturedFlavors";
+import FeaturedFlavors from "@/components/FeaturedFlavors";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { SearchProvider } from "@/contexts/SearchContext";
 import { IceCreamCone } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -55,7 +56,7 @@ const Menu = () => {
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.2, duration: 0.6 }}
-                className="text-4xl md:text-5xl font-bold text-orange-gradient mb-4"
+                className="text-4xl md:text-5xl md:leading-tight font-bold text-orange-gradient mb-4"
               >
                 {t('menu.ourMenu')}
               </motion.h1>

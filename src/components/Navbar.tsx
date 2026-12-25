@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Link, useLocation } from "react-router-dom";
 import CartDialog from "./CartDialog";
 import { Input } from "./ui/input";
-import { useSearch } from "./FeaturedFlavors";
+import { useSearch } from "@/contexts/SearchContext";
 import { useTranslation } from "react-i18next";
 
 const Navbar = () => {

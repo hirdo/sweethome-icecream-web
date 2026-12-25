@@ -49,7 +49,12 @@
     "next": "Next",
     "page": "Page",
     "showMore": "Show more",
-    "showLess": "Show less"
+    "showLess": "Show less",
+    "results_one": "{{count}} flavor",
+    "results_other": "{{count}} flavors",
+    "clearFilters": "Clear filters",
+    "loadError": "The menu could not be loaded. Please check your connection and try again.",
+    "retry": "Try again"
   },
   "contact": {
     "title": "Contact Us",
@@ -153,14 +158,17 @@
     "title": "Change Password"
   },
   "priceRangeSlider": {
-    "filterByPrice": "Filter by Price"
+    "filterByPrice": "Filter by Price",
+    "lowest": "Lowest price",
+    "highest": "Highest price"
   },
   "filters": {
     "all": "All",
     "mostPopular": "Most Popular",
     "newFlavors": "New Flavors",
     "dairyFree": "Dairy Free",
-    "glutenFree": "Gluten Free"
+    "glutenFree": "Gluten Free",
+    "label": "Filter flavors"
   },
   "orderHistory": {
     "filterByStatus": "Filter by Status",

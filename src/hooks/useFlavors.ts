@@ -1,6 +1,5 @@
-import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
-import { FlavorFilter } from '@/components/FlavorFilters';
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
 
 export interface Flavor {
   id: string;
@@ -17,35 +16,26 @@ export interface Flavor {
   is_gluten_free: boolean;
 }
 
-export const useFlavors = (activeFilter: FlavorFilter['key'] = 'all') => {
-  const [flavors, setFlavors] = useState<Flavor[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+const fetchFlavors = async (): Promise<Flavor[]> => {
+  const { data, error } = await supabase.from("flavors").select("*").order("name");
+  if (error) throw error;
+  return data.map((flavor) => ({
+    ...flavor,
+    description: flavor.description ?? "",
+    description_en: flavor.description_en ?? "",
+    image_url: flavor.image_url ?? "",
+    is_popular: flavor.is_popular ?? false,
+    is_new: flavor.is_new ?? false,
+    is_dairy_free: flavor.is_dairy_free ?? false,
+    is_gluten_free: flavor.is_gluten_free ?? false,
+  }));
+};
 
-  useEffect(() => {
-    const fetchFlavors = async () => {
-      try {
-        const query = supabase.from('flavors').select('*');
-        const { data, error } = await (activeFilter === 'all' ? query : query.eq(activeFilter, true)).order('name');
+/** One shared empty list, so that components depending on `flavors` do not re-render while it loads. */
+const NONE: Flavor[] = [];
 
-        if (error) throw error;
-
-        setFlavors((data || []).map(flavor => ({
-          ...flavor,
-          is_popular: flavor.is_popular || false,
-          is_new: flavor.is_new || false, 
-          is_dairy_free: flavor.is_dairy_free || false,
-          is_gluten_free: flavor.is_gluten_free || false
-        })));
-        setIsLoading(false);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'An unknown error occurred');
-        setIsLoading(false);
-      }
-    };
-
-    fetchFlavors();
-  }, [activeFilter]);
-
-  return { flavors, isLoading, error };
+/** The whole menu, loaded once and shared by every page. Filtering happens in the browser. */
+export const useFlavors = () => {
+  const { data, isPending, isError, refetch } = useQuery({ queryKey: ["flavors"], queryFn: fetchFlavors, retry: 1, staleTime: 5 * 60_000 });
+  return { flavors: data ?? NONE, isLoading: isPending, isError: isError && !data, refetch };
 };
