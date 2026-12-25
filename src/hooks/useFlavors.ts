@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { FlavorFilter } from '@/components/FlavorFilters';
-import { PostgrestFilterBuilder } from '@supabase/postgrest-js';
 
 export interface Flavor {
   id: string;
@@ -26,12 +25,8 @@ export const useFlavors = (activeFilter: FlavorFilter['key'] = 'all') => {
   useEffect(() => {
     const fetchFlavors = async () => {
       try {
-        let query: PostgrestFilterBuilder<any, any, any> = supabase.from('flavors').select('*');
-        if (activeFilter !== 'all') {
-          query = query.eq(activeFilter, true);
-        }
-
-        const { data, error } = await query.order('name');
+        const query = supabase.from('flavors').select('*');
+        const { data, error } = await (activeFilter === 'all' ? query : query.eq(activeFilter, true)).order('name');
 
         if (error) throw error;
 
