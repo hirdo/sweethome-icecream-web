@@ -2,27 +2,37 @@ import { lazy, Suspense, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
+import type { CatalogFlavor } from "@/lib/iceCream/flavors";
 import { cn } from "@/lib/utils";
 import ErrorBoundary from "./ErrorBoundary";
 import FlavorSwatch from "./FlavorSwatch";
 
 const HeroScene = lazy(() => import("./three/HeroScene"));
 
+interface HeroShowcaseProps {
+  catalog: CatalogFlavor[];
+  flavor: CatalogFlavor;
+  onPick: (flavorId: string) => void;
+  /** The photo can no longer change colour, so only the flavour it was taken with still fits. */
+  onSceneFail: () => void;
+}
+
 /**
  * The hero photo with real 3D toppings around it. The <img> paints first (fast, and works without
  * WebGL); once the 3D scene has drawn the same photo at the same place, it takes over.
  */
-const HeroShowcase = () => {
+const HeroShowcase = ({ catalog, flavor, onPick, onSceneFail }: HeroShowcaseProps) => {
   const { t, i18n } = useTranslation();
   const isEnglish = i18n.language === "en";
   const still = !!useReducedMotion();
-  const catalog = useFlavorCatalog();
-  const [flavorId, setFlavorId] = useState("fresh-strawberry");
   const [scene, setScene] = useState<"loading" | "ready" | "failed">("loading");
 
-  const flavor = catalog.find(({ id }) => id === flavorId) ?? catalog[0];
   const flavorName = isEnglish ? flavor.name_en : flavor.name;
+
+  const failScene = () => {
+    setScene("failed");
+    onSceneFail();
+  };
 
   return (
     <div className="relative">
@@ -41,9 +51,9 @@ const HeroShowcase = () => {
         {/* Matches HERO_BLEED in HeroScene: the canvas overlaps the photo by 14% on each side. */}
         <div className={cn("pointer-events-none absolute -inset-[14%] transition-opacity duration-300", scene === "ready" ? "opacity-100" : "opacity-0")}>
           {scene !== "failed" && (
-            <ErrorBoundary fallback={null} onError={() => setScene("failed")}>
+            <ErrorBoundary fallback={null} onError={failScene}>
               <Suspense fallback={null}>
-                <HeroScene look={flavor.look} still={still} onReady={() => setScene("ready")} onError={() => setScene("failed")} />
+                <HeroScene look={flavor.look} still={still} onReady={() => setScene("ready")} onError={failScene} />
               </Suspense>
             </ErrorBoundary>
           )}
@@ -53,7 +63,7 @@ const HeroShowcase = () => {
       <div className="relative z-10 mt-4 flex flex-col items-center gap-2">
         {/* Recolouring the photo needs WebGL, so the picker waits for the scene and goes away if it fails. */}
         <div className={cn("flex flex-col items-center gap-2", scene === "loading" && "invisible", scene === "failed" && "hidden")}>
-          <p className="text-gray-600" aria-live="polite">
+          <p className="rounded-full bg-white/80 px-4 py-1 text-gray-600" aria-live="polite">
             {t("hero.pickFlavor")}: <strong className="text-lg text-orange-700">{flavorName}</strong>
           </p>
           <div className="grid grid-cols-8 justify-items-center">
@@ -67,7 +77,7 @@ const HeroShowcase = () => {
                   title={name}
                   aria-label={name}
                   aria-pressed={selected}
-                  onClick={() => setFlavorId(option.id)}
+                  onClick={() => onPick(option.id)}
                   className="group grid h-11 w-10 place-items-center rounded-full sm:w-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-600"
                 >
                   <FlavorSwatch look={option.look} className={cn("h-8 w-8 transition-transform duration-200 group-hover:scale-110", selected && "scale-110 ring-2 ring-orange-600 ring-offset-2")} />

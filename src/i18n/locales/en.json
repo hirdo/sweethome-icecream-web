@@ -81,18 +81,19 @@
   },
   "hero": {
     "title1": "ICE CREAM",
-    "title2": "MADE WITH",
-    "title3": "PASSION",
+    "title2": "made with",
+    "title3": "passion",
     "description": "Creating special flavors from natural ingredients, crafted by passionate people.",
     "products": "Products",
     "howItsMade": "How It's Made?",
     "very": "VERY",
     "good": "GOOD!",
-    "flavors": "Flavors",
-    "toppings": "Toppings",
     "photoAlt": "{{flavor}} ice cream cone with a splash of sauce",
     "pickFlavor": "Tap to change flavor",
-    "mixCta": "Add toppings"
+    "mixCta": "Add toppings",
+    "badgeTop": "100%",
+    "badgeBottom": "organic",
+    "mixLine": "{{flavors}} flavors, {{toppings}} toppings: mix your own"
   },
   "howItsMade": {
     "title1": "FROM TRADITION AND LOVE",
