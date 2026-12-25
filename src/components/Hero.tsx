@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
+import { POP_OUTLINE, POP_PRIMARY } from "@/lib/popButton";
 import { canPourOn } from "@/lib/sauceLetters";
 import { cn } from "@/lib/utils";
 import HeroShowcase from "./HeroShowcase";
@@ -13,9 +14,7 @@ import SauceWord from "./SauceWord";
 /** The flavour in the photo as it was taken. */
 const PHOTO_FLAVOR = "fresh-strawberry";
 
-// A thick edge below, like the letters. Pressing the button pushes it down onto that edge.
-const BUTTON =
-  "h-14 rounded-2xl px-5 text-lg font-bold transition-[transform,box-shadow,background-color] duration-100 active:translate-y-[5px] active:shadow-none motion-reduce:transition-none sm:px-9";
+const BUTTON_SIZE = "h-14 px-5 text-lg sm:px-9";
 
 const scrollToSection = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -61,14 +60,14 @@ const Hero = () => {
 
             <div className="mt-7 flex flex-wrap gap-4">
               <Button
-                className={cn(BUTTON, "bg-sauce text-white shadow-[0_5px_0_theme(colors.sauce.dark)] hover:bg-orange-700")}
+                className={cn(POP_PRIMARY, BUTTON_SIZE)}
                 onClick={() => scrollToSection("products")}
               >
                 {t("hero.products")}
               </Button>
               <Button
                 variant="outline"
-                className={cn(BUTTON, "border-2 border-cocoa bg-white text-cocoa shadow-[0_5px_0_theme(colors.cocoa)] hover:bg-orange-100 hover:text-cocoa")}
+                className={cn(POP_OUTLINE, BUTTON_SIZE)}
                 onClick={() => scrollToSection("how-its-made")}
               >
                 {t("hero.howItsMade")}

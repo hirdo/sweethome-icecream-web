@@ -1,3 +1,5 @@
+import type { Drip } from "./sauceShape";
+
 /**
  * Coiny capitals (SIL Open Font License) as outlines, 200 units per em with the baseline at y = 160.
  * Outlines rather than text, so the sauce always lands on the letters, even before the web font has loaded.
@@ -6,7 +8,7 @@
 export interface SauceLetter {
   width: number;
   path: string;
-  drips: [left: number, right: number, end: number][];
+  drips: Drip[];
 }
 
 export const SAUCE_LETTERS: Record<string, SauceLetter> = {

@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import type { FlavorLook } from "@/lib/iceCream/flavors";
-import { SAUCE_LETTERS, type SauceLetter } from "@/lib/sauceLetters";
+import { SAUCE_LETTERS } from "@/lib/sauceLetters";
+import { sauceShape, type Drip } from "@/lib/sauceShape";
 
 const LINE_HEIGHT = 152;
 /** One line of letters with its outline and the sauce that hangs below. The sides cut the empty space around the letters. */
@@ -11,7 +12,7 @@ const SAUCE_LEVEL = 88;
 interface Line {
   width: number;
   letters: { x: number; path: string }[];
-  drips: SauceLetter["drips"];
+  drips: Drip[];
 }
 
 const layOut = (word: string): Line => {
@@ -19,29 +20,10 @@ const layOut = (word: string): Line => {
   for (const { width, path, drips } of [...word].map((char) => SAUCE_LETTERS[char])) {
     const x = line.width;
     line.letters.push({ x, path });
-    line.drips.push(...drips.map(([left, right, end]): [number, number, number] => [left + x, right + x, end]));
+    line.drips.push(...drips.map(([left, right, end]): Drip => [left + x, right + x, end]));
     line.width += width;
   }
   return line;
-};
-
-/** A sheet of sauce: straight on top, with round-ended runs of different lengths below. */
-const sauceShape = ({ width, drips }: Line) => {
-  let x = width + 30;
-  let shape = `M-30 -200H${x}V${SAUCE_LEVEL}`;
-  const arch = (to: number) => {
-    const y = SAUCE_LEVEL - Math.min(14, (x - to) / 2);
-    shape += `C${x} ${y} ${to} ${y} ${to} ${SAUCE_LEVEL}`;
-    x = to;
-  };
-  for (const [left, right, end] of [...drips].reverse()) {
-    const radius = (right - left) / 2;
-    arch(right);
-    shape += `V${end - radius}A${radius} ${radius} 0 0 1 ${left} ${end - radius}V${SAUCE_LEVEL}`;
-    x = left;
-  }
-  arch(-30);
-  return `${shape}Z`;
 };
 
 /**
@@ -124,7 +106,7 @@ const SauceWord = ({ text, look, className }: { text: string; look: FlavorLook; 
       </defs>
       {lines.map((line, index) => {
         const letters = line.letters.map(({ x, path }) => <path key={x} d={path} transform={`translate(${x})`} />);
-        const shape = sauceShape(line);
+        const shape = sauceShape({ from: -30, to: line.width + 30, level: SAUCE_LEVEL, drips: line.drips });
         return (
           <g key={index} transform={`translate(0 ${LINE_HEIGHT * index})`}>
             <g className="transition-[fill,stroke] duration-700" style={{ fill: deep, stroke: deep }} strokeWidth={6} strokeLinejoin="round">
