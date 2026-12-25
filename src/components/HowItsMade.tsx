@@ -1,118 +1,67 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { useInView } from 'framer-motion';
-import { useTranslation } from 'react-i18next';
+import { useRef } from "react";
+import { useInView } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
+import { POP_OUTLINE } from "@/lib/popButton";
+import { cn } from "@/lib/utils";
+
+/** Each number belongs to the part of the story that it is about. */
+const FACTS = [
+  { value: "721", unit: "howItsMade.milkUnit", story: "howItsMade.description1" },
+  { value: "16 kg", unit: "howItsMade.batchUnit", story: "howItsMade.description3" },
+  { value: "84", unit: "howItsMade.yearsUnit", story: "howItsMade.description2" },
+];
 
 const HowItsMade = () => {
   const { t } = useTranslation();
-  const stats = [
-    {
-      number: '721',
-      icon: '🥛',
-      description: t('howItsMade.stats.milk')
-    },
-    {
-      number: '16kg',
-      icon: '🍦',
-      description: t('howItsMade.stats.production')
-    },
-    {
-      number: '84',
-      icon: '❤️',
-      description: t('howItsMade.stats.experience')
-    }
-  ];
+  const milk = useRef<SVGSVGElement>(null);
+  const filled = useInView(milk, { once: true, margin: "0px 0px -15% 0px" });
 
   return (
-    <section id="how-its-made" className="py-16 bg-white overflow-hidden">
-      <div className="container mx-auto px-4">
-        <motion.div 
-          className="text-center mb-8"
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+    <section id="how-its-made" className="scroll-mt-16 overflow-hidden bg-white">
+      <div className="relative overflow-hidden bg-[#CBE6F2]">
+        <div className="container mx-auto grid items-center gap-x-8 px-4 pt-16 md:grid-cols-2">
+          <div className="md:pb-28">
+            <h2 className="max-w-xl text-balance font-display text-4xl leading-tight text-cocoa lg:text-5xl xl:text-6xl xl:leading-[1.1]">{t("howItsMade.title")}</h2>
+            <Link to="/about" className={cn(POP_OUTLINE, "mt-8 inline-block px-6 py-3")}>
+              {t("howItsMade.more")}
+            </Link>
+          </div>
+          <img
+            src="/images/cow-milk.webp"
+            alt={t("howItsMade.photoAlt")}
+            width={1300}
+            height={1277}
+            loading="lazy"
+            className="mx-auto mt-8 h-auto w-full max-w-[420px] md:mt-0 lg:max-w-[560px]"
+          />
+        </div>
+        {/* The milk rises around the cow once, when the scene comes into view. */}
+        <svg
+          ref={milk}
+          aria-hidden
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+          className={cn("absolute inset-x-0 -bottom-px h-20 w-full transition-transform duration-[1400ms] ease-out motion-reduce:transition-none lg:h-28", !filled && "translate-y-[70%]")}
         >
-          <h2 className="text-3xl font-bold text-orange-400 mb-4">{t('howItsMade.title1')}</h2>
-          <h3 className="text-5xl font-bold text-orange-600">{t('howItsMade.title2')}</h3>
-        </motion.div>
-
-        <div className="flex flex-col md:flex-row gap-8 mb-12">
-          <motion.div 
-            className="md:w-1/2"
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="relative w-[400px] h-[400px] mx-auto">
-              <motion.div 
-                className="absolute inset-0 bg-pink-100 rounded-full"
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-              ></motion.div>
-              
-              <motion.div 
-                className="absolute inset-0 rounded-full overflow-hidden"
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.5 }}
-              >
-                <img
-                  src="/images/cow-milk.webp"
-                  alt="Fresh milk from happy cow"
-                  className="w-full h-full object-cover"
-                />
-              </motion.div>
-            </div>
-          </motion.div>
-
-          <motion.div 
-            className="md:w-1/2 flex flex-col justify-center"
-            initial={{ opacity: 0, x: 100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-          >
-            <p className="text-gray-800 mb-4">{t('howItsMade.description1')}</p>
-            <p className="text-gray-700 mb-4">{t('howItsMade.description2')}</p>
-            <p className="text-gray-700 mb-6">{t('howItsMade.description3')}</p>
-            <motion.button 
-              className="text-orange-500 font-semibold flex items-center hover:text-orange-600 transition-colors"
-              whileHover={{ x: 10 }}
-              transition={{ type: "spring", stiffness: 400 }}
-            >
-              Read more
-              <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </motion.button>
-          </motion.div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {stats.map((stat, index) => (
-            <motion.div 
-              key={index} 
-              className="text-center"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.2 }}
-            >
-              <div className="text-4xl mb-2">{stat.icon}</div>
-              <motion.h3 
-                className="text-orange-500 text-5xl font-bold mb-4"
-                initial={{ scale: 0 }}
-                whileInView={{ scale: 1 }}
-                transition={{ duration: 0.5, delay: 0.2 + index * 0.2 }}
-              >
-                {stat.number}
-              </motion.h3>
-              <p className="text-gray-700">{stat.description}</p>
-            </motion.div>
-          ))}
-        </div>
+          <path fill="#fff" fillOpacity=".55" d="M0 46C160 8 330 14 520 38S820 66 1000 48 1290 30 1440 46V121H0Z" />
+          <path fill="#fff" d="M0 70C190 104 340 96 540 72S880 58 1080 64 1330 70 1440 58V121H0Z" />
+        </svg>
       </div>
+
+      <ul className="container relative mx-auto grid gap-x-12 gap-y-10 px-4 pb-20 pt-8 md:grid-cols-3">
+        {FACTS.map(({ value, unit, story }) => (
+          <li key={unit}>
+            <h3 className="font-display text-xl text-cocoa">
+              <span className="block text-5xl leading-tight text-sauce lg:text-6xl">{value}</span>
+              {t(unit)}
+            </h3>
+            <p className="mt-3 max-w-prose leading-relaxed text-gray-700">{t(story)}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 };
 
-export default HowItsMade; 
+export default HowItsMade;

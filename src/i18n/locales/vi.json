@@ -96,26 +96,25 @@
     "toppings": "topping"
   },
   "howItsMade": {
-    "title1": "TỪ TRUYỀN THỐNG VÀ TÌNH YÊU",
-    "title2": "SẢN XUẤT?",
-    "stats": {
-      "milk": "Lít sữa tươi được xử lý hàng ngày từ các trang trại dầu tươi của chúng tôi.",
-      "production": "Số lượng kem trung bình được sản xuất trong một lô với tình yêu.",
-      "experience": "Năm kinh nghiệm truyền thống trong việc làm kem hoàn hảo."
-    },
-    "description1": "Kem của chúng tôi bắt đầu với những nguyên liệu tốt nhất, bắt đầu từ sữa tươi từ những trang trại dầu tươi hàng ngày. Mỗi buổi sáng, chúng tôi chọn lựa sữa tốt nhất để trở thành phần không thể thiếu trong những món ăn ngọt của chúng tôi.",
+    "title": "Sản xuất từ truyền thống và tình yêu",
+    "description1": "Kem của chúng tôi bắt đầu với những nguyên liệu tốt nhất, trước hết là sữa tươi lấy hàng ngày từ những trang trại bò sữa. Mỗi buổi sáng, chúng tôi chọn lựa sữa tốt nhất để trở thành phần không thể thiếu trong những món ăn ngọt của chúng tôi.",
     "description2": "Sử dụng phương pháp truyền thống được truyền từ thế hệ này sang thế hệ khác, chúng tôi biến những nguyên liệu tốt nhất thành kem mịn, béo ngậy, đậm đà.",
-    "description3": "Chất lượng và sự chú ý đến chi tiết là trung tâm mọi điều chúng tôi làm."
+    "description3": "Chất lượng và sự chú ý đến chi tiết là trung tâm mọi điều chúng tôi làm.",
+    "milkUnit": "lít sữa tươi mỗi ngày",
+    "batchUnit": "kem trong mỗi mẻ",
+    "yearsUnit": "năm kinh nghiệm làm kem",
+    "more": "Về Sweethome",
+    "photoAlt": "Chú bò sữa bên ly sữa tươi"
   },
   "products": {
-    "title1": "100% SẢN PHẨM",
-    "title2": "TỰ NHIÊN",
-    "products1": "KEM ỐC QUẾ",
-    "products2": "KEM CÂY",
-    "products3": "KEM HỘP",
+    "title": "100% sản phẩm tự nhiên",
+    "products1": "Kem ốc quế",
+    "products2": "Kem cây",
+    "products3": "Kem hộp",
     "description1": "Từng viên kem mịn như nhung ôm trọn trong chiếc ốc quế nướng giòn rụm. Cắn một miếng, bạn nghe tiếng 'rắc' vui tai, rồi ngay lập tức vị kem mát lạnh tan chảy, lan tỏa hương sữa béo quyện cùng vanilla tự nhiên.",
     "description2": "Mỗi que kem là một cú 'chạm' sảng khoái: dâu đỏ mọng, xoài vàng ươm hay chanh dây chua ngọt. Nhỏ gọn, tiện lợi, chỉ cần 'bóc - cắn - cảm nhận', bạn đã giải nhiệt tức thì và nạp thêm năng lượng tự nhiên cho mọi chuyển động.",
-    "description3": "Hộp kem dung tích lớn, kem xốp mịn hòa quyện sốt caramel, hạt hạnh nhân rang và chocolate chips. Múc từng muỗng đầy, đặt lên bánh waffle, pancakes hay mix cùng trái cây - cả gia đình sẽ có ngay bữa tráng miệng 5 sao."
+    "description3": "Hộp kem dung tích lớn, kem xốp mịn hòa quyện sốt caramel, hạt hạnh nhân rang và chocolate chips. Múc từng muỗng đầy, đặt lên bánh waffle, pancakes hay mix cùng trái cây - cả gia đình sẽ có ngay bữa tráng miệng 5 sao.",
+    "seeMenu": "Xem thực đơn"
   },
   "footer": {
     "contact": "Liên hệ",
@@ -124,7 +123,8 @@
     "openingHours": "Giờ mở cửa",
     "weekdays": "Thứ 2 - Chủ nhật",
     "hours": "9:00 - 22:00",
-    "copyright": "© 2024 Sweethome. Đã đăng ký bản quyền."
+    "copyright": "© {{year}} Sweethome. Đã đăng ký bản quyền.",
+    "pages": "Trang"
   },
   "orders": {
     "noOrders": "Không có đơn hàng nào.",

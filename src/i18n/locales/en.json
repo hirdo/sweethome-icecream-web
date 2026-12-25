@@ -97,26 +97,25 @@
     "toppings": "toppings"
   },
   "howItsMade": {
-    "title1": "FROM TRADITION AND LOVE",
-    "title2": "HOW IT'S MADE?",
-    "stats": {
-      "milk": "721 liters of fresh milk processed daily from our fresh dairy farms.",
-      "production": "16kg of ice cream produced on average in one batch with love.",
-      "experience": "84 years of traditional experience in making perfect ice cream."
-    },
+    "title": "Made from tradition and love",
     "description1": "Our ice cream starts with the best ingredients, beginning with fresh milk from daily dairy farms. Every morning, we select the best milk to become an essential part of our sweet treats.",
     "description2": "Using traditional methods passed down from generation to generation, we transform the finest ingredients into smooth, creamy, rich ice cream.",
-    "description3": "Quality and attention to detail are at the center of everything we do."
+    "description3": "Quality and attention to detail are at the center of everything we do.",
+    "milkUnit": "liters of fresh milk a day",
+    "batchUnit": "of ice cream in each batch",
+    "yearsUnit": "years of making ice cream",
+    "more": "About Sweethome",
+    "photoAlt": "A dairy cow beside a glass of fresh milk"
   },
   "products": {
-    "title1": "100% PRODUCTS",
-    "title2": "NATURAL",
-    "products1": "ICE CREAM CONE",
-    "products2": "ICE CREAM BAR",
-    "products3": "SCOOPABLE ICE CREAM",
+    "title": "100% natural products",
+    "products1": "Ice cream cone",
+    "products2": "Ice cream bar",
+    "products3": "Scoopable ice cream",
     "description1": "Each soft ice cream piece is wrapped in a crunchy cone. When you bite into it, you hear the 'crunch' sound, and then the ice cream melts instantly, releasing the natural vanilla flavor.",
     "description2": "Each ice cream bar is a 'touch' of refreshment: red strawberry, golden pineapple, or sour lime. Small and convenient, just 'peel - bite - feel', and you've already quenched your thirst and added natural energy to every movement.",
-    "description3": "The large ice cream box has a large volume, creamy soft ice cream mixed with caramel sauce, roasted almond and chocolate chips. Scoop each spoonful, place it on a waffle, pancakes, or mix with fruit - the whole family will have a perfect dessert in no time."
+    "description3": "The large ice cream box has a large volume, creamy soft ice cream mixed with caramel sauce, roasted almond and chocolate chips. Scoop each spoonful, place it on a waffle, pancakes, or mix with fruit - the whole family will have a perfect dessert in no time.",
+    "seeMenu": "See the menu"
   },
   "footer": {
     "contact": "Contact",
@@ -125,7 +124,8 @@
     "openingHours": "Opening Hours",
     "weekdays": "Monday - Sunday",
     "hours": "9:00 - 22:00",
-    "copyright": "© 2024 Sweethome. All rights reserved."
+    "copyright": "© {{year}} Sweethome. All rights reserved.",
+    "pages": "Pages"
   },
   "orders": {
     "noOrders": "No orders found.",
