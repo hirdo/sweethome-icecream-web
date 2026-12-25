@@ -39,7 +39,7 @@ const FlavorCard = ({ flavor, isSignedIn, onAdd }: FlavorCardProps) => {
   const { t, i18n } = useTranslation();
   const isEnglish = i18n.language === "en";
   const name = isEnglish ? flavor.name_en : flavor.name;
-  const action = isSignedIn ? t("featuredFlavors.addToCart") : t("common.login");
+  const addLabel = t("featuredFlavors.addToCart");
 
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-orange-100 bg-white shadow-lg transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -75,16 +75,20 @@ const FlavorCard = ({ flavor, isSignedIn, onAdd }: FlavorCardProps) => {
         </p>
         <div className="mt-auto flex items-center justify-between">
           <span className="text-lg font-bold text-orange-500">{formatPrice(isEnglish ? flavor.price_usd : flavor.price, isEnglish)}</span>
-          <Button
-            onClick={() => onAdd(flavor)}
-            aria-label={`${action}: ${name}`}
-            className="group relative h-10 w-10 overflow-hidden bg-orange-500 p-0 shadow-lg transition-all duration-300 hover:w-[130px] hover:bg-orange-600 hover:shadow-xl focus-visible:w-[130px]"
-          >
-            <Plus className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 text-white transition-all duration-300 group-hover:left-3 group-hover:translate-x-0 group-focus-visible:left-3 group-focus-visible:translate-x-0" />
-            <span className="absolute right-3 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-              {action}
-            </span>
-          </Button>
+          {/* Not clickable until signed in. The wrapper still shows the reason, because a disabled button has no tooltip. */}
+          <span title={isSignedIn ? undefined : t("featuredFlavors.loginToOrder")} className={isSignedIn ? undefined : "cursor-not-allowed"}>
+            <Button
+              onClick={() => onAdd(flavor)}
+              disabled={!isSignedIn}
+              aria-label={`${isSignedIn ? addLabel : t("featuredFlavors.loginToOrder")}: ${name}`}
+              className="group relative h-10 w-10 overflow-hidden bg-orange-500 p-0 shadow-lg transition-all duration-300 hover:w-[130px] hover:bg-orange-600 hover:shadow-xl focus-visible:w-[130px]"
+            >
+              <Plus className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 text-white transition-all duration-300 group-hover:left-3 group-hover:translate-x-0 group-focus-visible:left-3 group-focus-visible:translate-x-0" />
+              <span className="absolute right-3 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                {addLabel}
+              </span>
+            </Button>
+          </span>
         </div>
       </div>
     </article>

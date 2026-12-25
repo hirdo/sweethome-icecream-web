@@ -1,12 +1,11 @@
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
 import { useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, SearchX, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { useSearch } from "@/contexts/SearchContext";
-import { useFlavors, type Flavor } from "@/hooks/useFlavors";
+import { useFlavors } from "@/hooks/useFlavors";
 import { CATEGORIES, matchesCategory, matchesPrice, matchesSearch, priceBounds, type Category, type PriceRange } from "@/lib/menuFilters";
 import FlavorCard, { FlavorCardSkeleton } from "./FlavorCard";
 import { FlavorFilters } from "./FlavorFilters";
@@ -21,7 +20,6 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
   const { addToCart } = useCart();
   const { searchQuery, setSearchQuery } = useSearch();
   const { t, i18n } = useTranslation();
-  const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
   const isEnglish = i18n.language === "en";
   const isSignedIn = user !== null;
@@ -74,14 +72,6 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
     setSearchQuery("");
   };
 
-  const handleAdd = useCallback(
-    (flavor: Flavor) => {
-      if (isSignedIn) addToCart(flavor);
-      else navigate("/auth");
-    },
-    [isSignedIn, addToCart, navigate],
-  );
-
   if (isError) {
     return (
       <div role="alert" className="py-8 text-center text-gray-600">
@@ -128,7 +118,7 @@ const FeaturedFlavors = ({ user }: { user: User | null }) => {
         ) : (
           <div className={GRID}>
             {shown.map((flavor) => (
-              <FlavorCard key={flavor.id} flavor={flavor} isSignedIn={isSignedIn} onAdd={handleAdd} />
+              <FlavorCard key={flavor.id} flavor={flavor} isSignedIn={isSignedIn} onAdd={addToCart} />
             ))}
           </div>
         )}
