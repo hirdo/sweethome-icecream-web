@@ -92,7 +92,9 @@
     "mixCta": "Mix thêm topping",
     "badgeTop": "100%",
     "badgeBottom": "organic",
-    "mixLine": "{{flavors}} hương vị, {{toppings}} topping: tự mix ly của bạn"
+    "flavors": "hương vị",
+    "toppings": "topping",
+    "mixYourOwn": "Tự mix ly của bạn"
   },
   "howItsMade": {
     "title1": "TỪ TRUYỀN THỐNG VÀ TÌNH YÊU",

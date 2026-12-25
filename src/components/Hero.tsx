@@ -1,23 +1,21 @@
 import { useState, type CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
-import { TOPPINGS, type ToppingId } from "@/lib/iceCream/toppings";
 import { canPourOn } from "@/lib/sauceLetters";
 import { cn } from "@/lib/utils";
 import HeroShowcase from "./HeroShowcase";
+import MixTray from "./MixTray";
 import OrganicBiscuit from "./OrganicBiscuit";
 import SauceWord from "./SauceWord";
 
 /** The flavour in the photo as it was taken. */
 const PHOTO_FLAVOR = "fresh-strawberry";
-const TOPPING_ROW: ToppingId[] = ["strawberry", "cookie", "mango", "blueberry", "wafer", "kiwi", "marshmallow", "cherry", "almond"];
 
 // A thick edge below, like the letters. Pressing the button pushes it down onto that edge.
 const BUTTON =
-  "h-14 rounded-2xl px-7 text-lg font-bold transition-[transform,box-shadow,background-color] duration-100 active:translate-y-[5px] active:shadow-none motion-reduce:transition-none sm:px-9";
+  "h-14 rounded-2xl px-5 text-lg font-bold transition-[transform,box-shadow,background-color] duration-100 active:translate-y-[5px] active:shadow-none motion-reduce:transition-none sm:px-9";
 
 const scrollToSection = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
@@ -41,7 +39,7 @@ const Hero = () => {
       />
 
       <div className="container relative mx-auto px-4 py-10 lg:py-12">
-        <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           <div>
             <div className="relative max-w-[640px]">
               <h1>
@@ -59,7 +57,7 @@ const Hero = () => {
               </h1>
               <OrganicBiscuit className="absolute right-0 top-0 w-[19%] -translate-y-[6%] rotate-12" />
             </div>
-            <p className="mt-4 max-w-md text-lg text-gray-700">{t("hero.description")}</p>
+            <p className="mt-4 max-w-md text-lg text-gray-700 md:pr-4 lg:pr-0">{t("hero.description")}</p>
 
             <div className="mt-7 flex flex-wrap gap-4">
               <Button
@@ -77,27 +75,7 @@ const Hero = () => {
               </Button>
             </div>
 
-            <Link
-              to={`/mix?de=cone&vi=${flavor.id}`}
-              className="group mt-10 block w-fit max-w-full rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sauce"
-            >
-              <span aria-hidden className="flex w-[30rem] max-w-full">
-                {TOPPING_ROW.map((topping, index) => (
-                  <img
-                    key={topping}
-                    src={`/images/toppings/${topping}.webp`}
-                    alt=""
-                    width={64}
-                    height={64}
-                    className="-mr-[2.5%] h-auto w-[13.3%] transition-transform duration-300 ease-out group-hover:-translate-y-2 group-focus-visible:-translate-y-2 motion-reduce:transform-none"
-                    style={{ transitionDelay: `${index * 35}ms` }}
-                  />
-                ))}
-              </span>
-              <span className="mt-1 block text-balance font-semibold text-cocoa underline sm:text-lg decoration-2 underline-offset-4 decoration-cocoa/30 group-hover:decoration-cocoa">
-                {t("hero.mixLine", { flavors: catalog.length, toppings: TOPPINGS.length })}
-              </span>
-            </Link>
+            <MixTray flavors={catalog} flavorId={flavor.id} className="mt-8 max-w-[640px]" />
           </div>
 
           {/* The photo with 3D toppings */}
