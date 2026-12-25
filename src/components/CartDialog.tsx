@@ -80,6 +80,7 @@ export default function CartDialog({ user }: CartDialogProps) {
                     <OrderItemPicture
                       src={item.image_url}
                       alt={isEnglish ? item.name_en : item.name}
+                      nameEn={item.name_en}
                       mix={item.mix}
                       className="h-16 w-16 rounded-lg shadow-md"
                     />

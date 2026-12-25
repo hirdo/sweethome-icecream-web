@@ -286,6 +286,7 @@ const OrderHistory = () => {
                                   <OrderItemPicture
                                     src={item.image_url}
                                     alt={isEnglish ? item.name_en : item.name}
+                                    nameEn={item.name_en}
                                     mix={item.mix}
                                     className="w-16 h-16 rounded-lg shadow-md"
                                   />

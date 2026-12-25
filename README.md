@@ -38,6 +38,7 @@
 - [Project Structure](#project-structure)
 - [Available Scripts](#available-scripts)
 - [Environment Variables](#environment-variables)
+- [Menu photos](#menu-photos)
 - [Internationalization](#internationalization)
 - [Customization](#customization)
 - [Deployment](#deployment)
@@ -200,6 +201,41 @@ VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
 ```
 
 > **Note:** The `VITE_` prefix is required for Vite to expose environment variables to the client-side code.
+
+---
+
+## Menu photos
+
+Flavor photos are files in the public `flavors` bucket of the project's Supabase Storage, and `flavors.image_url` holds each photo's address. Visitors can only open a photo by its address: they cannot list, upload, replace or delete files.
+
+To change a photo:
+
+1. Prepare a landscape picture (3:2, about 960×640, WebP, at most 1 MB).
+2. In the Supabase dashboard, open **Storage → flavors** and upload it **under a new file name**. Browsers keep a photo for a day, so a file replaced under the same name shows up late.
+3. Copy its public URL into `image_url` of that flavor in **Table Editor → flavors**.
+
+If a photo cannot be loaded, the site draws a scoop in the flavor's colours instead (`src/components/FlavorPhoto.tsx`).
+
+The current photos are free for commercial use under the [Pexels license](https://www.pexels.com/license/) or the [Unsplash license](https://unsplash.com/license). They were cropped to 3:2.
+
+| File | Source | Note |
+|------|--------|------|
+| `banana-caramel.webp` | [Pexels 14075618](https://www.pexels.com/photo/close-up-of-a-dessert-on-a-plate-14075618/) | |
+| `blueberry.webp` | [Pexels 36576776](https://www.pexels.com/photo/delicious-blueberry-ice-cream-scoops-on-plate-36576776/) | |
+| `chocolate.webp` | [Pexels 38275683](https://www.pexels.com/photo/delicious-chocolate-ice-cream-in-rustic-dish-38275683/) | |
+| `coconut.webp` | [Pexels 28735376](https://www.pexels.com/photo/fresh-coconut-ice-cream-served-in-coconut-shell-28735376/) | |
+| `cookies-and-cream.webp` | [Pexels 5060452](https://www.pexels.com/photo/close-up-photo-of-cookies-and-cream-flavor-ice-cream-5060452/) | |
+| `mango.webp` | [Pexels 5060465](https://www.pexels.com/photo/cups-of-mango-ice-creams-5060465/) | Another shop's logo on the cups was retouched out |
+| `matcha.webp` | [Pexels 3186751](https://www.pexels.com/photo/photo-of-green-ice-cream-near-smoothie-3186751/) | |
+| `mint.webp` | [Pexels 29851712](https://www.pexels.com/photo/mint-chocolate-chip-ice-cream-in-a-black-bowl-29851712/) | |
+| `passion-fruit.webp` | [Pexels 22845431](https://www.pexels.com/photo/hand-of-woman-holding-ice-cream-22845431/) | A yellow scoop; the source does not name the flavor |
+| `peach.webp` | [Unsplash 1570197788417](https://images.unsplash.com/photo-1570197788417-0e82375c9371) | Peach-coloured scoops; the source does not name the flavor |
+| `pistachio.webp` | [Pexels 39641643](https://www.pexels.com/photo/delicious-pistachio-ice-cream-in-ceramic-bowl-39641643/) | |
+| `raspberry.webp` | [Pexels 17628607](https://www.pexels.com/photo/close-up-of-fruit-dessert-17628607/) | |
+| `salted-caramel.webp` | [Pexels 9227720](https://www.pexels.com/photo/pouring-caramel-to-ice-cream-9227720/) | |
+| `strawberry.webp` | [Pexels 2161649](https://www.pexels.com/photo/close-up-photo-of-strawberry-ice-cream-2161649/) | |
+| `tiramisu.webp` | [Pexels 29460805](https://www.pexels.com/photo/delicious-tiramisu-dessert-in-glass-bowl-29460805/) | The dessert, not an ice cream |
+| `vanilla.webp` | [Pexels 38500278](https://www.pexels.com/photo/vanilla-ice-cream-scoop-in-glass-dish-on-table-38500278/) | |
 
 ---
 

@@ -2,10 +2,11 @@ import { useTranslation } from "react-i18next";
 import { lookOf } from "@/lib/iceCream/flavors";
 import type { OrderedMix } from "@/lib/iceCream/order";
 import { cn } from "@/lib/utils";
+import FlavorPhoto from "./FlavorPhoto";
 import FlavorSwatch from "./FlavorSwatch";
 
 /** Photo of a cart or order line. A custom mix has no photo, so its scoops are stacked up instead. */
-export const OrderItemPicture = ({ src, alt, mix, className }: { src?: string; alt: string; mix?: OrderedMix | null; className?: string }) =>
+export const OrderItemPicture = ({ src, alt, nameEn, mix, className }: { src?: string; alt: string; nameEn: string; mix?: OrderedMix | null; className?: string }) =>
   mix ? (
     <div role="img" aria-label={alt} className={cn("flex shrink-0 flex-col-reverse items-center justify-center bg-orange-100", className)}>
       {mix.scoops.map((scoop, i) => (
@@ -13,7 +14,7 @@ export const OrderItemPicture = ({ src, alt, mix, className }: { src?: string; a
       ))}
     </div>
   ) : (
-    <img src={src} alt={alt} className={cn("shrink-0 object-cover", className)} />
+    <FlavorPhoto src={src} alt={alt} nameEn={nameEn} className={className} />
   );
 
 /** What is in a custom mix, e.g. "Ốc quế · Vani Pháp + Dâu tươi · Kiwi, Sốt dâu". */
