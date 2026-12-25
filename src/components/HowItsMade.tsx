@@ -58,7 +58,7 @@ const HowItsMade = () => {
                 transition={{ duration: 0.5, delay: 0.5 }}
               >
                 <img
-                  src="/images/cow-milk.png"
+                  src="/images/cow-milk.webp"
                   alt="Fresh milk from happy cow"
                   className="w-full h-full object-cover"
                 />

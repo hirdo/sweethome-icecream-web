@@ -10,19 +10,19 @@ const Products = () => {
     {
       title: t('products.products1'),
       description: t('products.description1'),
-      image: "/images/ice-cream-cone.png",
+      image: "/images/ice-cream-cone.webp",
       bgColor: "bg-orange-100",
     },
     {
       title: t('products.products2'),
       description: t('products.description2'),
-      image: "/images/ice-cream-bar.png",
+      image: "/images/ice-cream-bar.webp",
       bgColor: "bg-orange-50",
     },
     {
       title: t('products.products3'),
       description: t('products.description3'),
-      image: "/images/scoopable-ice-cream.png",
+      image: "/images/scoopable-ice-cream.webp",
       bgColor: "bg-orange-100",
     },
   ];
