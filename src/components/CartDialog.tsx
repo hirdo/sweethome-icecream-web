@@ -7,6 +7,7 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { ShoppingCart } from "lucide-react";
+import { MixContents, OrderItemPicture } from "./OrderItem";
 import { useCart } from "@/contexts/CartContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -76,13 +77,15 @@ export default function CartDialog({ user }: CartDialogProps) {
                   className="flex items-center justify-between space-x-4 bg-orange-50/50 p-3 rounded-lg"
                 >
                   <div className="flex items-center space-x-4">
-                    <img
+                    <OrderItemPicture
                       src={item.image_url}
                       alt={isEnglish ? item.name_en : item.name}
-                      className="h-16 w-16 rounded-lg object-cover shadow-md"
+                      mix={item.mix}
+                      className="h-16 w-16 rounded-lg shadow-md"
                     />
                     <div>
                       <p className="font-medium text-gray-800">{isEnglish ? item.name_en : item.name}</p>
+                      <MixContents mix={item.mix} />
                       <p className="text-sm text-orange-600 font-medium">
                         {formatPrice(isEnglish ? item.price_usd : item.price)} x {item.quantity}
                       </p>

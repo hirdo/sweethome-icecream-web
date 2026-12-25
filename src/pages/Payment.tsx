@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useCart } from "@/contexts/CartContext";
+import { MixContents, OrderItemPicture } from "@/components/OrderItem";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -134,7 +135,9 @@ export default function Payment() {
       // 2. Create order items
       const orderItems = items.map(item => ({
         order_id: order.id,
-        flavor_id: item.id,
+        // A custom mix is filed under its bottom scoop; `mix` holds everything that is in it.
+        flavor_id: item.mix ? item.mix.scoops[0].flavor_id : item.id,
+        ...(item.mix && { mix: item.mix }),
         quantity: item.quantity,
         price: item.price,
         price_usd: item.price_usd,
@@ -199,13 +202,15 @@ export default function Payment() {
               {items.map((item) => (
                 <div key={item.id} className="flex justify-between items-center border-b border-orange-100 pb-6">
                   <div className="flex items-center gap-4">
-                    <img
+                    <OrderItemPicture
                       src={item.image_url}
                       alt={isEnglish ? item.name_en : item.name}
-                      className="w-20 h-20 object-cover rounded-xl shadow-md"
+                      mix={item.mix}
+                      className="w-20 h-20 rounded-xl shadow-md"
                     />
                     <div>
                       <h3 className="font-medium text-gray-800">{isEnglish ? item.name_en : item.name}</h3>
+                      <MixContents mix={item.mix} />
                       <p className="text-sm text-gray-500">{t('payment.quantity')}: {item.quantity}</p>
                     </div>
                   </div>

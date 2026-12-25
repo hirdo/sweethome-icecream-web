@@ -245,16 +245,25 @@ The hero and the `/mix` page use GLB files from `public/models/`. The code finds
 | --- | --- |
 | `icecream.glb` | `scoop`, `sauce`, `cone`, `cone_tip`, `cup` (a scoop is about 1 unit in radius) |
 | `toppings.glb` | One object per topping, e.g. `kiwi`. Extra parts use `__`, e.g. `cherry__stem` |
+| `ingredients.glb` | What floats around the hero for each flavor, e.g. `mint`, `mango_half`, `coffee_bean` |
 
 - **Replace a model:** export a GLB that keeps the same object names, sizes and pivots, with every object at the top level (no parents).
-- **Add a topping:** add the object to `toppings.glb`, an entry to `src/lib/iceCream/toppings.ts`, and a 160 px thumbnail at `public/images/toppings/<id>.webp`.
-- **Change a flavor's colors:** edit `src/lib/iceCream/flavors.ts`.
+- **Add a topping:** add the object to `toppings.glb`, an entry to `src/lib/iceCream/toppings.ts`, a 160 px thumbnail at `public/images/toppings/<id>.webp`, and a row with the same `id` in the `toppings` table.
+- **Change a flavor's colors or what floats around it:** edit `src/lib/iceCream/flavors.ts`. The things it can choose from are listed in `src/lib/iceCream/garnishes.ts`.
 
 Compress a model before committing it. The flags keep the object names intact:
 
 ```bash
 npx @gltf-transform/cli optimize in.glb out.glb --compress meshopt --texture-compress webp --texture-size 1024 --join false --flatten false --instance false --palette false --simplify false
 ```
+
+### Ordering a custom mix
+
+Mixes can be ordered once `supabase/migrations/20261225080000_mix_orders.sql` has been run (paste it into the Supabase SQL Editor, or use `supabase db push`). Until then `/mix` links to the menu instead.
+
+- **Prices:** a mix costs the sum of its scoops (`flavors`) and toppings (`toppings`). Change them in the Supabase dashboard.
+- **Sold out:** set `is_available` to false on a topping.
+- **Orders:** a mix is one `order_items` row. `mix` holds its contents with the names and prices at that time, and `flavor_id` is its bottom scoop.
 
 ### shadcn/ui Components
 

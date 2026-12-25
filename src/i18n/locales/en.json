@@ -189,12 +189,15 @@
     },
     "random": "Surprise me",
     "reset": "Start over",
-    "copy": "Copy link",
-    "copied": "Link copied. Send it to a friend!",
-    "copyFailed": "Your browser blocked copying. Please copy the link from the address bar.",
     "viewMenu": "Order from the menu",
     "unsupported": "This browser cannot show 3D, but you can still pick flavors and toppings.",
     "yourMix": "Your mix",
-    "noToppings": "no toppings"
+    "noToppings": "no toppings",
+    "total": "Total",
+    "addToCart": "Add to cart",
+    "addedToCart": "Your mix is in the cart",
+    "loginFirst": "Please log in to order. Your mix will be waiting.",
+    "soldOut": "Sold out",
+    "cannotOrder": "Something in this mix is sold out."
   }
 }

@@ -1,17 +1,22 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useReducedMotion } from "framer-motion";
-import { Check, Dices, Link2, Plus, RotateCcw, X } from "lucide-react";
+import { Check, Dices, Plus, RotateCcw, ShoppingCart, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import FlavorSwatch from "@/components/FlavorSwatch";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
+import { useCart } from "@/contexts/CartContext";
 import { useFlavorCatalog } from "@/hooks/useFlavorCatalog";
+import { useToppingPrices } from "@/hooks/useToppingPrices";
+import { useUser } from "@/hooks/useUser";
 import { LOCAL_CATALOG } from "@/lib/iceCream/flavors";
 import { createDefaultMix, createRandomMix, MAX_SCOOPS, MAX_TOPPINGS, mixFromSearch, mixToSearch, toggleTopping, type Mix as MixState, type Vessel } from "@/lib/iceCream/mix";
+import { cartIdOf, CUSTOM_MIX_NAME, toOrderedMix, totalOf } from "@/lib/iceCream/order";
 import { TOPPING_BY_ID, TOPPING_GROUPS, TOPPINGS } from "@/lib/iceCream/toppings";
+import { formatPrice } from "@/lib/price";
 import { cn } from "@/lib/utils";
 
 const MixerScene = lazy(() => import("@/components/three/MixerScene"));
@@ -39,7 +44,7 @@ const Mix = () => {
   const [mix, setMix] = useState<MixState>(() => mixFromSearch(searchParams) ?? createDefaultMix());
   const [activeScoop, setActiveScoop] = useState(mix.scoops.length - 1);
 
-  // The address bar always describes the current mix, so the page can be shared or refreshed.
+  // The address bar always describes the current mix, so refreshing or signing in keeps it.
   useEffect(() => {
     setSearchParams(mixToSearch(mix), { replace: true });
   }, [mix, setSearchParams]);
@@ -66,13 +71,23 @@ const Mix = () => {
     setMix((current) => ({ ...current, scoops: current.scoops.filter((_, i) => i !== index) }));
     setActiveScoop((current) => Math.max(0, current > index || current === mix.scoops.length - 1 ? current - 1 : current));
   };
-  const copyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      toast.success(t("mix.copied"));
-    } catch {
-      toast.error(t("mix.copyFailed"));
+
+  const navigate = useNavigate();
+  const user = useUser();
+  const { addToCart } = useCart();
+  const { prices, isPending } = useToppingPrices();
+  const orderedMix = toOrderedMix(mix, flavors, prices);
+  const total = orderedMix && totalOf(orderedMix);
+  const money = (item: { price: number; price_usd: number }) => formatPrice(isEnglish ? item.price_usd : item.price, isEnglish);
+  const order = () => {
+    if (!orderedMix || !total) return;
+    if (!user) {
+      toast.info(t("mix.loginFirst"));
+      navigate("/auth", { state: { from: `/mix?${mixToSearch(mix)}` } });
+      return;
     }
+    addToCart({ id: cartIdOf(orderedMix), ...CUSTOM_MIX_NAME, ...total, mix: orderedMix });
+    toast.success(t("mix.addedToCart"));
   };
 
   const summary = [
@@ -90,7 +105,7 @@ const Mix = () => {
       <main className="lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
         {/* Stays in view on every screen size, so each choice is seen right away. */}
         <div
-          className="sticky top-[60px] z-20 h-[44vh] min-h-[300px] overflow-hidden border-b border-orange-100 transition-colors duration-700 lg:h-[calc(100vh-60px)] lg:border-b-0"
+          className="sticky top-[60px] z-20 h-[40vh] min-h-[260px] overflow-hidden border-b border-orange-100 transition-colors duration-700 lg:h-[calc(100vh-60px)] lg:border-b-0"
           style={{ backgroundColor: `color-mix(in srgb, ${topLook.cream} 34%, white)` }}
         >
           <div role="img" aria-label={`${t("mix.yourMix")}: ${summary}`} className="h-full w-full cursor-grab active:cursor-grabbing">
@@ -111,7 +126,6 @@ const Mix = () => {
               <button type="button" className={cn(actionButton, "border-orange-600 bg-orange-600 text-white hover:bg-orange-700")} onClick={() => replaceMix(createRandomMix(catalog.map(({ id }) => id)))}>
                 <Dices className="h-5 w-5" />{t("mix.random")}
               </button>
-              <button type="button" className={actionButton} onClick={copyLink}><Link2 className="h-5 w-5" />{t("mix.copy")}</button>
               <button type="button" className={actionButton} onClick={() => replaceMix({ ...createDefaultMix(), toppings: [] })}><RotateCcw className="h-5 w-5" />{t("mix.reset")}</button>
             </div>
           </header>
@@ -155,7 +169,8 @@ const Mix = () => {
                 const selected = mix.scoops[active] === flavor.id;
                 return (
                   <button key={flavor.id} type="button" aria-pressed={selected} onClick={() => setFlavor(flavor.id)} className={cn(tile(selected), "flex min-h-[52px] items-center gap-3 px-3 py-2 text-left font-medium leading-tight text-gray-800")}>
-                    <FlavorSwatch look={flavor.look} className="h-8 w-8" />{label(flavor)}
+                    <FlavorSwatch look={flavor.look} className="h-8 w-8" />
+                    <span>{label(flavor)}{prices && flavor.product && <span className="block text-sm font-normal text-gray-600">{money(flavor.product)}</span>}</span>
                   </button>
                 );
               })}
@@ -172,12 +187,15 @@ const Mix = () => {
                     {TOPPINGS.filter((topping) => topping.group === group).map((topping) => {
                       const selected = mix.toppings.includes(topping.id);
                       const swapsSauce = !!topping.sauce && hasSauce;
+                      const price = prices?.get(topping.id);
+                      const soldOut = price?.is_available === false;
                       return (
-                        <button key={topping.id} type="button" aria-pressed={selected} disabled={isFull && !selected && !swapsSauce}
+                        <button key={topping.id} type="button" aria-pressed={selected} disabled={!selected && (soldOut || (isFull && !swapsSauce))}
                           onClick={() => setMix((current) => ({ ...current, toppings: toggleTopping(current.toppings, topping.id) }))}
                           className={cn(tile(selected), "relative flex flex-col items-center gap-1 px-1 pb-2 pt-1 text-center text-sm font-medium leading-tight text-gray-800 disabled:cursor-not-allowed disabled:opacity-40")}>
                           <span className="grid w-full place-items-center rounded-lg bg-orange-50"><img src={`/images/toppings/${topping.id}.webp`} alt="" width={160} height={160} loading="lazy" className="h-16 w-16" /></span>
                           {label(topping)}
+                          {price && <span className="font-normal text-gray-600">{price.is_available ? `+${money(price)}` : t("mix.soldOut")}</span>}
                           {selected && <span className="absolute right-1.5 top-1.5 grid h-5 w-5 place-items-center rounded-full bg-orange-600 text-white"><Check className="h-3.5 w-3.5" /></span>}
                         </button>
                       );
@@ -188,7 +206,18 @@ const Mix = () => {
             </div>
           </Section>
 
-          <Link to="/menu" className={cn("inline-flex h-12 items-center rounded-full bg-orange-600 px-7 font-semibold text-white transition-colors hover:bg-orange-700", focusRing)}>{t("mix.viewMenu")}</Link>
+          {prices ? (
+            <div className="sticky bottom-0 z-10 -mx-4 flex items-center justify-between gap-4 border-t border-orange-100 bg-white px-4 py-3 sm:-mx-8 sm:px-8">
+              <p className="leading-tight text-gray-600">
+                {total ? <>{t("mix.total")}<strong className="block text-2xl text-orange-700">{money(total)}</strong></> : t("mix.cannotOrder")}
+              </p>
+              <button type="button" disabled={!total} onClick={order} className={cn("inline-flex h-12 items-center gap-2 rounded-full bg-orange-600 px-6 font-semibold text-white transition-colors hover:bg-orange-700 disabled:cursor-not-allowed disabled:opacity-40", focusRing)}>
+                <ShoppingCart className="h-5 w-5" />{t("mix.addToCart")}
+              </button>
+            </div>
+          ) : !isPending && (
+            <Link to="/menu" className={cn("inline-flex h-12 items-center rounded-full bg-orange-600 px-7 font-semibold text-white transition-colors hover:bg-orange-700", focusRing)}>{t("mix.viewMenu")}</Link>
+          )}
         </div>
       </main>
       <Footer />

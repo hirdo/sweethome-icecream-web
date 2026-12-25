@@ -29,7 +29,7 @@ export const mixToSearch = ({ vessel, scoops, toppings }: Mix) => {
   return params;
 };
 
-/** Reads a shared link. Anything unknown is dropped, so a hand-edited URL can never break the page. */
+/** Reads the mix back from the URL. Anything unknown is dropped, so a hand-edited URL can never break the page. */
 export const mixFromSearch = (params: URLSearchParams): Mix | null => {
   const scoops = (params.get("vi") ?? "").split(".").filter((id) => /^[a-z0-9-]{1,60}$/.test(id)).slice(0, MAX_SCOOPS);
   if (scoops.length === 0) return null;

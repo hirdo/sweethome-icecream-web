@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { supabase } from "@/integrations/supabase/client";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
 import { IceCreamCone, Mail, Lock, ArrowRight } from "lucide-react";
@@ -15,6 +15,8 @@ const Auth = () => {
   const [loading, setLoading] = useState(false);
   const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
+  // Set by pages inside the app that sent the visitor here, so they can carry on where they were.
+  const returnTo: string = useLocation().state?.from ?? "/";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,7 +32,7 @@ const Auth = () => {
         if (error) throw error;
         
         toast.success(t('auth.loginSuccess'));
-        navigate("/");
+        navigate(returnTo);
       } else {
         const { error } = await supabase.auth.signUp({
           email,

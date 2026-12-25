@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { Loader2, Filter, Package, Calendar, Clock } from "lucide-react";
 import { Database } from "@/integrations/supabase/types";
+import { MixContents, OrderItemPicture } from "@/components/OrderItem";
+import { CUSTOM_MIX_NAME, type OrderedMix } from "@/lib/iceCream/order";
 import Navbar from "@/components/Navbar";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -32,6 +34,7 @@ type Order = Database["public"]["Tables"]["orders"]["Row"] & {
     total: number;
     total_usd: number;
     image_url: string;
+    mix: OrderedMix | null;
   }>;
 };
 
@@ -141,11 +144,7 @@ const OrderHistory = () => {
             const { data: itemsData, error: itemsError } = await supabase
               .from("order_items")
               .select(`
-                quantity,
-                price,
-                price_usd,
-                total,
-                total_usd,
+                *,
                 flavors (
                   name,
                   name_en,
@@ -159,14 +158,15 @@ const OrderHistory = () => {
             return {
               ...order,
               items: (itemsData || []).map((item) => ({
-                name: item.flavors?.name || "Unknown Flavor",
-                name_en: item.flavors?.name_en || "Unknown Flavor",
+                name: item.mix ? CUSTOM_MIX_NAME.name : item.flavors?.name || "Unknown Flavor",
+                name_en: item.mix ? CUSTOM_MIX_NAME.name_en : item.flavors?.name_en || "Unknown Flavor",
                 quantity: item.quantity,
                 price: item.price,
                 price_usd: item.price_usd,
                 total: item.total,
                 total_usd: item.total_usd,
-                image_url: item.flavors?.image_url || ""
+                image_url: item.flavors?.image_url || "",
+                mix: (item.mix as OrderedMix | null) ?? null
               }))
             };
           })
@@ -282,11 +282,12 @@ const OrderHistory = () => {
                               className="flex justify-between items-center p-3 rounded-lg bg-orange-50/50 group-hover:bg-orange-50 transition-colors duration-200"
                             >
                               <div className="flex items-center gap-4">
-                                {item.image_url ? (
-                                  <img
+                                {item.image_url || item.mix ? (
+                                  <OrderItemPicture
                                     src={item.image_url}
                                     alt={isEnglish ? item.name_en : item.name}
-                                    className="w-16 h-16 object-cover rounded-lg shadow-md"
+                                    mix={item.mix}
+                                    className="w-16 h-16 rounded-lg shadow-md"
                                   />
                                 ) : (
                                   <div className="bg-white p-2 rounded-md w-16 h-16 flex items-center justify-center">
@@ -295,6 +296,7 @@ const OrderHistory = () => {
                                 )}
                                 <div>
                                   <p className="font-medium text-gray-800">{isEnglish ? item.name_en : item.name}</p>
+                                  <MixContents mix={item.mix} />
                                   <p className="text-sm text-gray-500">Quantity: {item.quantity}</p>
                                   <p className="text-sm font-medium text-orange-600 mt-1">
                                     {formatPrice(isEnglish ? item.price_usd : item.price)} x {item.quantity}

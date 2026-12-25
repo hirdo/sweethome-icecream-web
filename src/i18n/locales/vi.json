@@ -189,12 +189,15 @@
     },
     "random": "Mix ngẫu nhiên",
     "reset": "Làm lại",
-    "copy": "Chép link",
-    "copied": "Đã chép link, gửi cho bạn bè thôi!",
-    "copyFailed": "Trình duyệt không cho chép. Bạn chép link trên thanh địa chỉ nhé.",
     "viewMenu": "Đặt kem trong thực đơn",
     "unsupported": "Trình duyệt này không hiển thị được hình 3D, nhưng bạn vẫn chọn vị và topping được.",
     "yourMix": "Ly của bạn",
-    "noToppings": "không topping"
+    "noToppings": "không topping",
+    "total": "Tổng cộng",
+    "addToCart": "Thêm vào giỏ",
+    "addedToCart": "Đã thêm ly kem vào giỏ",
+    "loginFirst": "Bạn đăng nhập để đặt kem nhé. Ly kem vừa mix vẫn được giữ.",
+    "soldOut": "Hết hàng",
+    "cannotOrder": "Ly này có món đang hết hàng."
   }
 }
