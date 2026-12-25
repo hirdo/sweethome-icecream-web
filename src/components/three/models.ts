@@ -5,6 +5,7 @@ import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.j
 
 export const BASE_MODEL_URL = "/models/icecream.glb";
 export const TOPPINGS_MODEL_URL = "/models/toppings.glb";
+export const INGREDIENTS_MODEL_URL = "/models/ingredients.glb";
 export const SCOOP_MASK_URL = "/models/scoop-mask.webp";
 
 export interface Part { geometry: THREE.BufferGeometry; material: THREE.MeshStandardMaterial }

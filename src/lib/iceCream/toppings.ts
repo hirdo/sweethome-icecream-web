@@ -7,7 +7,7 @@ export type ToppingGroup = "fruit" | "nut" | "sweet" | "sauce";
 export type ToppingId =
   | "strawberry" | "blueberry" | "raspberry" | "cherry" | "banana" | "kiwi" | "mango"
   | "almond" | "peanut" | "pistachio" | "coconut"
-  | "cookie" | "wafer" | "stick" | "marshmallow" | "sprinkle" | "candy" | "chips" | "boba" | "whip"
+  | "cookie" | "wafer" | "stick" | "marshmallow" | "sprinkle" | "candy" | "chips" | "brownie" | "whip"
   | "sauce-chocolate" | "sauce-caramel" | "sauce-strawberry";
 
 export interface Topping {
@@ -55,7 +55,7 @@ export const TOPPINGS: Topping[] = [
   { id: "sprinkle", name: "Cốm màu", name_en: "Sprinkles", group: "sweet", nodes: ["sprinkle"], count: 70, radius: 0.05, polar: [0.05, 1.4], sink: 0.005, colors: CANDY },
   { id: "candy", name: "Kẹo viên màu", name_en: "Candy buttons", group: "sweet", nodes: ["candy"], count: 10, radius: 0.13, polar: [0.25, 1.2], sink: 0.02, colors: CANDY },
   { id: "chips", name: "Sô-cô-la chip", name_en: "Chocolate chips", group: "sweet", nodes: ["chips"], count: 16, radius: 0.1, polar: [0.15, 1.3], sink: 0.015 },
-  { id: "boba", name: "Trân châu", name_en: "Boba pearls", group: "sweet", nodes: ["boba"], count: 12, radius: 0.11, polar: [0.2, 1.2], sink: 0.02 },
+  { id: "brownie", name: "Bánh brownie", name_en: "Brownie bites", group: "sweet", nodes: ["brownie"], count: 5, radius: 0.2, polar: [0.35, 1.05], sink: 0.05, scale: 0.95 },
   { id: "whip", name: "Kem tươi", name_en: "Whipped cream", group: "sauce", nodes: ["whip"], count: 1, radius: 0.42, polar: [0, 0], sink: 0.04, pose: "crown" },
   { id: "sauce-chocolate", name: "Sốt sô-cô-la", name_en: "Chocolate sauce", group: "sauce", nodes: [], count: 0, radius: 0, polar: [0, 0], sauce: "#3d1a0c" },
   { id: "sauce-caramel", name: "Sốt caramel", name_en: "Caramel sauce", group: "sauce", nodes: [], count: 0, radius: 0, polar: [0, 0], sauce: "#b8600f" },

@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState, type MutableRefObject } from "rea
 import { useFrame, useLoader, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { FlavorLook } from "@/lib/iceCream/flavors";
-import { TOPPING_BY_ID, type ToppingId } from "@/lib/iceCream/toppings";
+import { GARNISHES, type Garnish, type GarnishId } from "@/lib/iceCream/garnishes";
 import { SceneCanvas } from "./SceneCanvas";
-import { getPart, TOPPINGS_MODEL_URL, useParts } from "./models";
+import { getPart, INGREDIENTS_MODEL_URL, TOPPINGS_MODEL_URL, useParts } from "./models";
 
 export const HERO_PHOTO = "/images/hero-icecream.webp";
 const HERO_MASK = "/images/hero-icecream-mask.webp";
-/** The canvas is larger than the photo by this share on each side, so toppings can drift outside it. */
+/** The canvas is larger than the photo by this share on each side, so ingredients can drift outside it. */
 export const HERO_BLEED = 0.14;
 
 const vertexShader = /* glsl */ `
@@ -109,9 +109,9 @@ const Photo = ({ look, pointer, still, onReady }: { look: FlavorLook; pointer: P
   return <mesh ref={mesh} material={material} scale={size} renderOrder={1}><planeGeometry /></mesh>;
 };
 
-/** Position around the photo (1 = half its size), depth, size, and which of the 3 paired toppings to use. */
+/** Position around the photo (1 = half its size), depth, size, and which of the flavour's 3 garnishes to use. */
 const SLOTS: { x: number; y: number; z: number; size: number; kind: 0 | 1 | 2 }[] = [
-  { x: -0.94, y: 0.30, z: 1.1, size: 1.25, kind: 0 }, { x: 0.84, y: -0.30, z: 1.3, size: 1.3, kind: 0 },
+  { x: -0.84, y: 0.18, z: 1.1, size: 1.15, kind: 0 }, { x: 0.84, y: -0.30, z: 1.3, size: 1.3, kind: 0 },
   { x: -0.52, y: -0.90, z: 1.2, size: 0.95, kind: 0 }, { x: 0.50, y: 0.94, z: -0.9, size: 1.0, kind: 0 },
   { x: -0.40, y: 0.90, z: -0.8, size: 1.05, kind: 1 }, { x: 1.02, y: 0.34, z: -0.6, size: 1.0, kind: 1 },
   { x: -1.04, y: -0.26, z: -0.5, size: 1.0, kind: 1 }, { x: 0.60, y: -0.76, z: 1.4, size: 1.0, kind: 1 },
@@ -119,27 +119,21 @@ const SLOTS: { x: number; y: number; z: number; size: number; kind: 0 | 1 | 2 }[
   { x: -0.86, y: -0.62, z: 0.9, size: 0.85, kind: 2 }, { x: 0.92, y: 0.76, z: 0.7, size: 0.8, kind: 2 },
 ];
 
-const Floating = ({ slot, index, id, unit, pointer, still }: { slot: (typeof SLOTS)[number]; index: number; id: ToppingId; unit: number; pointer: Pointer; still: boolean }) => {
-  const parts = useParts(TOPPINGS_MODEL_URL);
+const Floating = ({ slot, index, id, unit, pointer, still }: { slot: (typeof SLOTS)[number]; index: number; id: GarnishId; unit: number; pointer: Pointer; still: boolean }) => {
+  const toppings = useParts(TOPPINGS_MODEL_URL);
+  const ingredients = useParts(INGREDIENTS_MODEL_URL);
   const group = useRef<THREE.Group>(null);
   const [shown, setShown] = useState(id);
   const pop = useRef(0);
 
-  const topping = TOPPING_BY_ID.get(shown)!;
-  const { meshes, center, scale } = useMemo(() => {
-    const meshes = topping.nodes.map((node) => getPart(parts, node));
+  const { meshes, center, scale, bestSide } = useMemo(() => {
+    const { file, nodes, bestSide }: Garnish = GARNISHES[shown];
+    const meshes = nodes.map((node) => getPart(file === "toppings" ? toppings : ingredients, node));
     const sphere = meshes[0].geometry.boundingSphere!.clone();
     meshes.slice(1).forEach((part) => sphere.union(part.geometry.boundingSphere!));
     // Evens out sizes: a chocolate chip is enlarged, a long wafer is reduced.
-    return { meshes, center: sphere.center.clone().negate(), scale: Math.pow(0.36 / sphere.radius, 0.55) };
-  }, [parts, topping]);
-  const tint = useMemo(() => {
-    if (!topping.colors) return null;
-    const material = meshes[0].material.clone();
-    material.color.set(topping.colors[index % topping.colors.length]);
-    return material;
-  }, [topping, meshes, index]);
-  useEffect(() => () => { tint?.dispose(); }, [tint]);
+    return { meshes, bestSide, center: sphere.center.clone().negate(), scale: Math.pow(0.36 / sphere.radius, 0.55) };
+  }, [toppings, ingredients, shown]);
 
   useFrame(({ clock }, delta) => {
     const g = group.current;
@@ -156,12 +150,15 @@ const Floating = ({ slot, index, id, unit, pointer, still }: { slot: (typeof SLO
       slot.y * unit * 0.5 + pointer.current.y * slot.z * 0.08 + Math.sin(t * 0.8 + phase * 1.3) * 0.09,
       slot.z,
     );
-    g.rotation.set(0.5 + Math.sin(t * 0.35 + phase) * 0.45, phase + t * 0.3 * (index % 2 ? 1 : -1), Math.cos(t * 0.3 + phase) * 0.4);
+    const spin = phase + t * 0.3 * (index % 2 ? 1 : -1), sway = Math.sin(t * 0.35 + phase), rock = Math.cos(t * 0.3 + phase);
+    if (bestSide === "top") g.rotation.set(1.05 + sway * 0.25, spin, rock * 0.25); // turns about its own axis, facing us
+    else if (bestSide === "side") g.rotation.set(0.15 + sway * 0.2, rock * 0.5, spin);
+    else g.rotation.set(0.5 + sway * 0.45, spin, rock * 0.4);
   });
 
   return (
     <group ref={group} scale={0.0001}>
-      {meshes.map((part, i) => <mesh key={i} geometry={part.geometry} material={tint ?? part.material} position={center} />)}
+      {meshes.map((part, i) => <mesh key={i} geometry={part.geometry} material={part.material} position={center} />)}
     </group>
   );
 };
@@ -182,12 +179,12 @@ const Contents = ({ look, pointerTarget, still, onReady }: { look: FlavorLook; p
       <directionalLight position={[3, 5, 6]} intensity={2} color="#fff4e6" />
       <directionalLight position={[-5, 1, -2]} intensity={1.2} color="#ffd9c2" />
       <Photo look={look} pointer={pointer} still={still} onReady={onReady} />
-      {SLOTS.map((slot, i) => <Floating key={i} slot={slot} index={i} id={look.pairsWith[slot.kind]} unit={unit} pointer={pointer} still={still} />)}
+      {SLOTS.map((slot, i) => <Floating key={i} slot={slot} index={i} id={look.garnish[slot.kind]} unit={unit} pointer={pointer} still={still} />)}
     </>
   );
 };
 
-/** The hero photo inside a 3D scene: toppings drift in front of and behind it, and its flavour can change. */
+/** The hero photo inside a 3D scene: its ingredients drift in front of and behind it, and its flavour can change. */
 const HeroScene = ({ look, still, onReady, onError }: { look: FlavorLook; still: boolean; onReady: () => void; onError: () => void }) => {
   const pointer = useRef(new THREE.Vector2());
   useEffect(() => {
