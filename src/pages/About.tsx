@@ -1,6 +1,7 @@
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { IceCreamCone } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 
@@ -23,7 +24,7 @@ const About = () => {
               transition={{ duration: 0.5 }}
               className="text-center mb-16"
             >
-              <IceCreamCone className="h-20 w-20 text-orange-500 mx-auto mb-6" />
+              <LogoMark className="mx-auto mb-6 h-24 w-24" />
               <h1 className="text-5xl font-bold text-gray-800 mb-4">
                 {t('about.title')}
               </h1>

@@ -273,6 +273,12 @@ The project uses a custom orange-inspired color palette defined in `tailwind.con
 
 Modify these colors in `tailwind.config.ts` to match your brand identity.
 
+### Logo and hero word
+
+- `public/logo.svg` is the logo with the name, `public/favicon.svg` the mark alone (also shown on the sign-in, menu and about pages). `favicon.ico` and `apple-touch-icon.png` are pictures of the same mark: export them again if the mark changes.
+- The logo colours are `sauce` and `cocoa` in `tailwind.config.ts`. The display font is [Coiny](https://fontsource.org/fonts/coiny) (SIL Open Font License), used through the `font-display` class.
+- The big word in the hero (`hero.title1`) is drawn by `src/components/SauceWord.tsx` in the colours of the chosen flavor. It only knows the capitals in `src/lib/sauceLetters.ts`: a word with any other letter is shown in the display font, without the sauce.
+
 ### 3D models
 
 The hero and the `/mix` page use GLB files from `public/models/`. The code finds each piece by its **object name**:

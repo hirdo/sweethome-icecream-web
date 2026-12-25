@@ -1,4 +1,4 @@
-import { IceCreamCone, Search, X, Menu as MenuIcon } from "lucide-react";
+import { Search, X, Menu as MenuIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import UserMenu from "./UserMenu";
 import { useEffect, useState } from "react";
@@ -9,6 +9,7 @@ import CartDialog from "./CartDialog";
 import { Input } from "./ui/input";
 import { useSearch } from "@/contexts/SearchContext";
 import { useTranslation } from "react-i18next";
+import Logo from "./Logo";
 
 const Navbar = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -47,9 +48,8 @@ const Navbar = () => {
     <nav className="bg-white border-b border-orange-100 shadow-sm sticky top-0 z-50">
       <div className="container mx-auto px-4 py-3">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center space-x-2">
-            <IceCreamCone className="h-8 w-8 text-orange-500" />
-            <span className="text-xl font-bold text-orange-gradient sm:text-2xl">Sweethome</span>
+          <Link to="/" className="shrink-0">
+            <Logo className="h-8 sm:h-10" />
           </Link>
           
           {/* Desktop Navigation */}

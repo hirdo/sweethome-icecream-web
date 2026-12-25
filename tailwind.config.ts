@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import defaultTheme from "tailwindcss/defaultTheme";
 
 export default {
   darkMode: ["class"],
@@ -18,6 +19,10 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        // Logo and hero headline only. Body text keeps the default sans.
+        display: ["Coiny", ...defaultTheme.fontFamily.sans],
+      },
       colors: {
         // Ice cream inspired colors with orange theme
         cream: "#FFF5E6",
@@ -37,6 +42,9 @@ export default {
         mint: "#98FF98",
         chocolate: "#7B3F00",
         vanilla: "#F3E5AB",
+        // The logo colours: orange sauce, and the darker browns under it.
+        sauce: { DEFAULT: "#D64309", dark: "#8F2A05" },
+        cocoa: "#6B2A12",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
@@ -80,6 +88,11 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        pour: {
+          from: { transform: "translateY(-190px)" },
+          "80%": { transform: "translateY(5px)" },
+          to: { transform: "translateY(0)" },
+        },
         float: {
           "0%, 100%": { transform: "translateY(0)" },
           "50%": { transform: "translateY(-10px)" },
@@ -88,6 +101,7 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        pour: "pour 1.4s cubic-bezier(0.3, 0.1, 0.2, 1) both",
         float: "float 3s ease-in-out infinite",
       },
     },

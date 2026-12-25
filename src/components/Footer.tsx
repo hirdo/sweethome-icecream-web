@@ -1,5 +1,6 @@
-import { IceCreamCone, Facebook, Instagram, Twitter } from "lucide-react";
+import { Facebook, Instagram, Twitter } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Logo from "./Logo";
 
 const Footer = () => {
   const { t } = useTranslation();
@@ -9,10 +10,7 @@ const Footer = () => {
       <div className="container mx-auto px-4 py-12">
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="flex flex-col items-center md:items-start space-y-4 mb-8 md:mb-0">
-            <div className="flex items-center space-x-2">
-              <IceCreamCone className="h-8 w-8 text-orange-500" />
-              <span className="text-2xl font-bold text-orange-gradient">Sweethome</span>
-            </div>
+            <Logo className="h-12" />
             <div className="flex space-x-4">
               <a href="#" className="text-gray-500 hover:text-orange-500 transition-colors">
                 <Facebook className="h-5 w-5" />

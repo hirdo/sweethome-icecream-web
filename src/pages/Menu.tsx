@@ -2,7 +2,7 @@ import FeaturedFlavors from "@/components/FeaturedFlavors";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import { SearchProvider } from "@/contexts/SearchContext";
-import { IceCreamCone } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import { useState, useEffect } from "react";
@@ -50,7 +50,7 @@ const Menu = () => {
                 transition={{ duration: 0.5 }}
                 className="flex justify-center mb-4"
               >
-                <IceCreamCone className="h-12 w-12 text-orange-500" />
+                <LogoMark className="h-16 w-16" />
               </motion.div>
               <motion.h1 
                 initial={{ y: 20, opacity: 0 }}

@@ -5,7 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
-import { IceCreamCone, Mail, Lock, ArrowRight } from "lucide-react";
+import { Mail, Lock, ArrowRight } from "lucide-react";
+import { LogoMark } from "@/components/Logo";
 import { useTranslation } from "react-i18next";
 
 const Auth = () => {
@@ -64,9 +65,9 @@ const Auth = () => {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              className="inline-block bg-orange-100 p-3 rounded-full mb-4"
+              className="inline-block mb-4"
             >
-              <IceCreamCone className="w-8 h-8 text-orange-500" />
+              <LogoMark className="h-20 w-20" />
             </motion.div>
             <h2 className="text-2xl font-bold text-gray-800">
               {isLogin ? t('auth.welcomeBack') : t('auth.createAccount')}
