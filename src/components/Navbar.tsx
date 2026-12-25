@@ -9,7 +9,15 @@ import CartDialog from "./CartDialog";
 import { Input } from "./ui/input";
 import { useSearch } from "@/contexts/SearchContext";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/lib/utils";
 import Logo from "./Logo";
+
+const PAGES = [
+  { to: "/", label: "common.home" },
+  { to: "/menu", label: "common.menu" },
+  { to: "/about", label: "common.about" },
+  { to: "/contact", label: "common.contact" },
+];
 
 const Navbar = () => {
   const [user, setUser] = useState<User | null>(null);
@@ -44,6 +52,10 @@ const Navbar = () => {
     }
   }, [location.pathname, setSearchQuery]);
 
+  // The mixer is reached from the menu, so it counts as part of it.
+  const currentPage = location.pathname === "/mix" ? "/menu" : location.pathname;
+  const pageButton = (to: string) => cn("text-gray-700 hover:text-orange-500 hover:bg-orange-50", to === currentPage && "bg-orange-50 text-orange-500");
+
   return (
     <nav className="bg-white border-b border-orange-100 shadow-sm sticky top-0 z-50">
       <div className="container mx-auto px-4 py-3">
@@ -54,56 +66,13 @@ const Navbar = () => {
           
           {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:space-x-4">
-            <Link to="/">
-              <Button 
-                variant="ghost" 
-                className={`text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.home')}
-              </Button>
-            </Link>
-            <Link to="/menu">
-              <Button 
-                variant="ghost" 
-                className={`text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/menu" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.menu')}
-              </Button>
-            </Link>
-            <Link to="/mix">
-              <Button 
-                variant="ghost" 
-                className={`text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/mix" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.mix')}
-              </Button>
-            </Link>
-            <Link to="/about">
-              <Button 
-                variant="ghost" 
-                className={`text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/about" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.about')}
-              </Button>
-            </Link>
-            <Link to="/contact">
-              <Button 
-                variant="ghost" 
-                className={`text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/contact" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.contact')}
-              </Button>
-            </Link>
+            {PAGES.map(({ to, label }) => (
+              <Link key={to} to={to}>
+                <Button variant="ghost" className={pageButton(to)}>
+                  {t(label)}
+                </Button>
+              </Link>
+            ))}
           </div>
 
           <div className="flex items-center sm:space-x-2">
@@ -165,56 +134,13 @@ const Navbar = () => {
         {/* Mobile Navigation Menu */}
         {showMobileMenu && (
           <div className="lg:hidden py-4 space-y-2">
-            <Link to="/" onClick={() => setShowMobileMenu(false)}>
-              <Button 
-                variant="ghost" 
-                className={`w-full justify-start text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.home')}
-              </Button>
-            </Link>
-            <Link to="/menu" onClick={() => setShowMobileMenu(false)}>
-              <Button 
-                variant="ghost" 
-                className={`w-full justify-start text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/menu" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.menu')}
-              </Button>
-            </Link>
-            <Link to="/mix" onClick={() => setShowMobileMenu(false)}>
-              <Button 
-                variant="ghost" 
-                className={`w-full justify-start text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/mix" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.mix')}
-              </Button>
-            </Link>
-            <Link to="/about" onClick={() => setShowMobileMenu(false)}>
-              <Button 
-                variant="ghost" 
-                className={`w-full justify-start text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/about" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.about')}
-              </Button>
-            </Link>
-            <Link to="/contact" onClick={() => setShowMobileMenu(false)}>
-              <Button 
-                variant="ghost" 
-                className={`w-full justify-start text-gray-700 hover:text-orange-500 hover:bg-orange-50 ${
-                  location.pathname === "/contact" ? "bg-orange-50 text-orange-500" : ""
-                }`}
-              >
-                {t('common.contact')}
-              </Button>
-            </Link>
+            {PAGES.map(({ to, label }) => (
+              <Link key={to} to={to} onClick={() => setShowMobileMenu(false)}>
+                <Button variant="ghost" className={cn("w-full justify-start", pageButton(to))}>
+                  {t(label)}
+                </Button>
+              </Link>
+            ))}
           </div>
         )}
       </div>
@@ -223,3 +149,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+

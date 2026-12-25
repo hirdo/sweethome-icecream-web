@@ -32,4 +32,11 @@ export const matchesPrice = (flavor: Flavor, range: PriceRange | null, isEnglish
   return price >= range[0] && price <= range[1];
 };
 
+/** Popular flavors first, then new ones, because only the first few show at once. The rest keep their order. */
+export const bestFirst = (flavors: Flavor[]) => {
+  const rank = (flavor: Flavor) => (flavor.is_popular ? 0 : flavor.is_new ? 1 : 2);
+  return [...flavors].sort((a, b) => rank(a) - rank(b));
+};
+
 export const matchesCategory = (flavor: Flavor, category: Category) => category === "all" || flavor[category];
+

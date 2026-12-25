@@ -69,20 +69,20 @@ const UserMenu = ({ user }: UserMenuProps) => {
         </div>
         <DropdownMenuItem 
           onClick={() => navigate("/order-history")} 
-          className="cursor-pointer hover:bg-orange-50 hover:text-orange-600 rounded-md"
+          className="cursor-pointer rounded-md"
         >
           <ClipboardList className="mr-2 h-4 w-4" />
           {t('common.orderHistory')}
         </DropdownMenuItem>
         <DropdownMenuItem 
           onClick={() => navigate("/change-password")} 
-          className="cursor-pointer hover:bg-orange-50 hover:text-orange-600 rounded-md"
+          className="cursor-pointer rounded-md"
         >
           <Lock className="mr-2 h-4 w-4" />
           {t('common.changePassword')}
         </DropdownMenuItem>
         <DropdownMenuSub>
-          <DropdownMenuSubTrigger className="cursor-pointer hover:bg-orange-50 hover:text-orange-600 rounded-md">
+          <DropdownMenuSubTrigger className="cursor-pointer rounded-md">
             <Languages className="mr-2 h-4 w-4" />
             {t('common.language')}
           </DropdownMenuSubTrigger>
@@ -96,7 +96,7 @@ const UserMenu = ({ user }: UserMenuProps) => {
         <DropdownMenuSeparator className="my-2 bg-orange-100" />
         <DropdownMenuItem 
           onClick={handleLogout} 
-          className="cursor-pointer text-red-600 hover:text-red-700 hover:bg-red-50 rounded-md"
+          className="cursor-pointer rounded-md text-red-600 focus:bg-red-50 focus:text-red-700"
         >
           <LogOut className="mr-2 h-4 w-4" />
           {t('common.logout')}
@@ -107,3 +107,4 @@ const UserMenu = ({ user }: UserMenuProps) => {
 };
 
 export default UserMenu;
+

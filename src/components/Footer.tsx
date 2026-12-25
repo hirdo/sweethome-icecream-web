@@ -30,7 +30,7 @@ const Footer = () => {
     <footer className="relative overflow-hidden bg-[#FBDDB0] text-cocoa bg-waffle">
       <SauceEdge color="#fff" />
       <div className="container relative mx-auto px-4 pb-8 pt-32">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[1fr_1.7fr_1fr] lg:grid-cols-[1.6fr_1fr_1.5fr_1fr]">
+        <div className="grid grid-cols-[1.4fr_1fr] gap-x-6 gap-y-10 sm:grid-cols-[1.2fr_1.7fr_1fr] lg:grid-cols-[1.5fr_1.2fr_1.5fr_1fr]">
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <Logo className="h-12 sm:h-14" />
             <ul className="-ml-2.5 mt-3 flex">
@@ -45,7 +45,7 @@ const Footer = () => {
           </div>
           <nav aria-label={t("footer.pages")}>
             <h2 className={HEADING}>{t("footer.pages")}</h2>
-            <ul className="space-y-1.5">
+            <ul className="grid grid-flow-col grid-rows-3 justify-start gap-x-6 gap-y-1.5 lg:gap-x-10">
               {PAGES.map(({ to, label }) => (
                 <li key={to}>
                   <Link to={to} className={LINK}>{t(label)}</Link>

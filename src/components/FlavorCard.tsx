@@ -3,6 +3,7 @@ import { Check, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Flavor } from "@/hooks/useFlavors";
 import { lookOf } from "@/lib/iceCream/flavors";
+import { MENU_CARD, MENU_CARD_BODY, MENU_CARD_PHOTO, MENU_CARD_SAUCE } from "@/lib/menuCard";
 import { formatPrice } from "@/lib/price";
 import { cn } from "@/lib/utils";
 import FlavorPhoto from "./FlavorPhoto";
@@ -11,9 +12,6 @@ import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
 
 const LONG_DESCRIPTION = 80;
-const CARD = "flex flex-col overflow-hidden rounded-3xl";
-const PHOTO = "h-36 w-full sm:h-52";
-const BODY = "relative flex min-h-[230px] flex-1 flex-col overflow-hidden px-3 pb-4 pt-12 sm:px-5 sm:pb-5";
 
 const Description = ({ text }: { text: string }) => {
   const { t } = useTranslation();
@@ -85,24 +83,24 @@ const FlavorCard = ({ flavor, isSignedIn, onAdd }: FlavorCardProps) => {
 
   return (
     <article
-      className={cn(CARD, "group/card bg-[--cream] shadow-[0_6px_0_var(--edge)]")}
+      className={cn(MENU_CARD, "group/card bg-[--cream] shadow-[0_6px_0_var(--edge)]")}
       style={{ "--cream": `color-mix(in srgb, ${cream} 42%, white)`, "--edge": `color-mix(in srgb, ${sauce} 70%, #6B2A12)` } as CSSProperties}
     >
       <div className="relative">
-        <FlavorPhoto src={flavor.image_url} alt={name} nameEn={flavor.name_en} className={PHOTO} />
+        <FlavorPhoto src={flavor.image_url} alt={name} nameEn={flavor.name_en} className={MENU_CARD_PHOTO} />
         <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
           {stickers.map(({ text, color }) => (
             <span key={text} className={cn("-rotate-3 rounded-xl px-2.5 py-1 text-xs font-bold text-white sm:text-sm", color)}>{text}</span>
           ))}
         </div>
       </div>
-      <div className={BODY}>
+      <div className={MENU_CARD_BODY}>
         <SauceEdge
           color={sauce}
           scale={0.5}
           // Any number that differs from flavor to flavor and stays the same for one flavor.
           shift={-37 * flavor.name_en.length}
-          className="transition-transform duration-500 ease-out group-hover/card:translate-y-1.5 motion-reduce:transform-none"
+          className={MENU_CARD_SAUCE}
         />
         <h3 className="text-balance font-display text-xl leading-snug text-cocoa sm:text-2xl">{name}</h3>
         <p className="mb-3 mt-1 text-sm leading-relaxed text-[#4A2A1C] sm:text-base">
@@ -126,9 +124,9 @@ const FlavorCard = ({ flavor, isSignedIn, onAdd }: FlavorCardProps) => {
 
 /** Same size as a card, so little moves when the menu arrives. */
 export const FlavorCardSkeleton = () => (
-  <div aria-hidden className={cn(CARD, "bg-[#FDF0DC] shadow-[0_6px_0_#F7D198] motion-reduce:[&_*]:animate-none")}>
-    <Skeleton className={cn(PHOTO, "rounded-none bg-[#FBDDB0]")} />
-    <div className={cn(BODY, "gap-3")}>
+  <div aria-hidden className={cn(MENU_CARD, "bg-[#FDF0DC] shadow-[0_6px_0_#F7D198] motion-reduce:[&_*]:animate-none")}>
+    <Skeleton className={cn(MENU_CARD_PHOTO, "rounded-none bg-[#FBDDB0]")} />
+    <div className={cn(MENU_CARD_BODY, "gap-3")}>
       <Skeleton className="h-7 w-1/2 bg-[#FBDDB0]" />
       <Skeleton className="h-4 w-full bg-[#FBDDB0]/60" />
       <Skeleton className="h-4 w-2/3 bg-[#FBDDB0]/60" />

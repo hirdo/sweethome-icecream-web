@@ -8,7 +8,7 @@
     "loginWith": "Đăng nhập với tài khoản",
     "home": "Trang chủ",
     "menu": "Thực đơn",
-    "about": "Về chúng tôi",
+    "about": "Giới thiệu",
     "contact": "Liên hệ",
     "searchPlaceholder": "Tìm kiếm kem...",
     "cart": "Giỏ hàng",
@@ -36,7 +36,10 @@
   },
   "menu": {
     "ourMenu": "Thực đơn của chúng tôi",
-    "menuDescription": "Khám phá thế giới kem đa dạng của chúng tôi với những hương vị độc đáo và hấp dẫn"
+    "menuDescription": "Khám phá thế giới kem đa dạng của chúng tôi với những hương vị độc đáo và hấp dẫn",
+    "mixDescription": "Chọn đế, vị kem và topping theo ý bạn, xem ly kem hiện ra ngay.",
+    "mixFrom": "từ",
+    "mixStart": "Mix ngay"
   },
   "featuredFlavors": {
     "noFlavorsFound": "Không tìm thấy kem phù hợp với tìm kiếm của bạn",
@@ -52,7 +55,8 @@
     "clearFilters": "Xoá bộ lọc",
     "loadError": "Chưa tải được thực đơn. Bạn kiểm tra mạng rồi thử lại nhé.",
     "retry": "Thử lại",
-    "added": "Đã thêm"
+    "added": "Đã thêm",
+    "seeAll": "Xem tất cả {{total}} hương vị"
   },
   "contact": {
     "title": "Liên hệ với chúng tôi",

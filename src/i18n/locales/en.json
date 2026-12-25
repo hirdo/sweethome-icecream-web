@@ -36,7 +36,10 @@
   },
   "menu": {
     "ourMenu": "Our Menu",
-    "menuDescription": "Explore our diverse world of ice cream with unique and enticing flavors"
+    "menuDescription": "Explore our diverse world of ice cream with unique and enticing flavors",
+    "mixDescription": "Pick a base, flavors and toppings, and watch your cup come together.",
+    "mixFrom": "from",
+    "mixStart": "Start mixing"
   },
   "featuredFlavors": {
     "noFlavorsFound": "No ice cream flavors found matching your search",
@@ -53,7 +56,8 @@
     "clearFilters": "Clear filters",
     "loadError": "The menu could not be loaded. Please check your connection and try again.",
     "retry": "Try again",
-    "added": "Added"
+    "added": "Added",
+    "seeAll": "See all {{total}} flavors"
   },
   "contact": {
     "title": "Contact Us",
