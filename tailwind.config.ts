@@ -92,6 +92,11 @@ export default {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
+        /* Pressed onto the paper once. */
+        stamp: {
+          from: { opacity: "0", scale: "1.7" },
+          to: { opacity: "1", scale: "1" },
+        },
         pour: {
           from: { transform: "translateY(-190px)" },
           "80%": { transform: "translateY(5px)" },
@@ -105,6 +110,7 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        stamp: "stamp 0.35s cubic-bezier(0.5, 0, 0.8, 0.4) 0.25s both",
         pour: "pour 1.4s cubic-bezier(0.3, 0.1, 0.2, 1) both",
         float: "float 3s ease-in-out infinite",
       },

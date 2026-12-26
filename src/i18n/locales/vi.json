@@ -79,11 +79,6 @@
     "ingredients": "Nguyên liệu tươi",
     "welcome": "Mời bạn vào"
   },
-  "orderSuccess": {
-    "title": "Đặt hàng thành công!",
-    "message": "Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ gửi email xác nhận đơn hàng cho bạn trong thời gian sớm nhất.",
-    "continueShopping": "Tiếp tục mua hàng"
-  },
   "hero": {
     "title1": "KEM",
     "title2": "được làm từ",
@@ -138,7 +133,7 @@
   },
   "payment": {
     "processing": "Đang xử lý...",
-    "confirmOrder": "Xác nhận đặt hàng",
+    "confirmOrder": "Đặt hàng và lấy mã QR",
     "orderSummary": "Đơn hàng của bạn",
     "quantity": "Số lượng",
     "subtotal": "Tạm tính",
@@ -154,8 +149,18 @@
     "expressShipping": "Giao hàng nhanh (1-2 ngày)",
     "paymentMethod": "Phương thức thanh toán",
     "momo": "Ví MoMo",
-    "qr": "Quét mã QR",
-    "title": "Thanh toán đơn hàng"
+    "qr": "Chuyển khoản bằng mã QR",
+    "title": "Thanh toán đơn hàng",
+    "qrHint": "Mã QR hiện ra ngay sau khi bạn đặt hàng. Quét bằng app ngân hàng của bạn.",
+    "notSupported": "Chưa hỗ trợ",
+    "phoneHint": "Từ 8 đến 20 chữ số, ví dụ 0901 234 567",
+    "errors": {
+      "price_changed": "Giá vừa thay đổi. Bạn xoá món khỏi giỏ rồi thêm lại để thấy giá mới nhé.",
+      "item_unavailable": "Có món trong giỏ vừa hết hàng. Bạn bỏ món đó ra rồi đặt lại nhé.",
+      "invalid_customer": "Bạn kiểm tra lại tên, email, số điện thoại và địa chỉ nhé.",
+      "not_signed_in": "Bạn đăng nhập để đặt hàng nhé. Giỏ hàng vẫn được giữ.",
+      "unknown": "Chưa đặt được hàng. Bạn kiểm tra mạng rồi thử lại nhé."
+    }
   },
   "changePassword": {
     "updating": "Đang cập nhật...",
@@ -180,7 +185,11 @@
   },
   "orderHistory": {
     "filterByStatus": "Lọc theo trạng thái",
-    "allOrders": "Tất cả đơn hàng"
+    "allOrders": "Tất cả đơn hàng",
+    "awaitingPayment": "Chờ thanh toán",
+    "paymentExpired": "Quá hạn thanh toán",
+    "payNow": "Mở mã QR để thanh toán",
+    "order": "Đơn {{code}}"
   },
   "mix": {
     "title": "Tự mix ly kem của bạn",
@@ -216,6 +225,41 @@
     "soldOut": "Hết hàng",
     "cannotOrder": "Ly này có món đang hết hàng.",
     "back": "Quay lại"
+  },
+  "orderPayment": {
+    "title": "Quét mã để thanh toán",
+    "intro": "Mở app ngân hàng và quét mã này. Số tiền và nội dung đã được điền sẵn.",
+    "qrLabel": "Mã QR chuyển khoản {{amount}}",
+    "saveQr": "Lưu ảnh mã QR",
+    "notSaved": "Chưa lưu được ảnh. Bạn chụp màn hình giúp nhé.",
+    "samePhone": "Đang dùng điện thoại? Lưu ảnh này rồi chọn ảnh trong phần quét QR của app ngân hàng.",
+    "amount": "Số tiền",
+    "message": "Nội dung chuyển khoản",
+    "messageHint": "Giữ nguyên để cửa hàng nhận ra đơn của bạn.",
+    "accountName": "Chủ tài khoản",
+    "copy": "Chép",
+    "copied": "Đã chép {{text}}",
+    "notCopied": "Chưa chép được. Bạn bấm giữ dòng chữ để chép nhé.",
+    "waiting": "Đang chờ tiền về",
+    "until": "Mã dùng được đến {{time}} ngày {{date}}",
+    "canLeave": "Bạn có thể đóng trang này và mở lại mã trong",
+    "loading": "Đang tải đơn hàng",
+    "paidTitle": "Đã nhận được tiền, cảm ơn bạn!",
+    "paid": "Cửa hàng đang chuẩn bị đơn của bạn.",
+    "paidStamp": "Đã thanh toán",
+    "viewOrders": "Xem đơn hàng",
+    "orderMore": "Đặt thêm kem",
+    "expiredTitle": "Mã thanh toán đã quá hạn",
+    "expired": "Nếu chưa chuyển tiền, bạn đặt lại đơn mới nhé. Nếu đã chuyển rồi, bạn liên hệ cửa hàng và báo mã {{code}}.",
+    "orderAgain": "Đặt lại",
+    "noAccountTitle": "Đơn của bạn đã được lưu",
+    "noAccount": "Cửa hàng chưa cập nhật tài khoản nhận tiền nên chưa có mã QR. Bạn chưa cần chuyển khoản.",
+    "signInTitle": "Đăng nhập để xem đơn này",
+    "signIn": "Chỉ người đặt mới xem được đơn hàng.",
+    "notFoundTitle": "Không tìm thấy đơn hàng",
+    "notFound": "Đường dẫn chưa đúng, hoặc đơn này thuộc tài khoản khác.",
+    "loadErrorTitle": "Chưa tải được đơn hàng",
+    "loadError": "Bạn kiểm tra mạng rồi thử lại nhé."
   }
 }
 

@@ -81,11 +81,6 @@
     "ingredients": "Fresh ingredients",
     "welcome": "Come on in"
   },
-  "orderSuccess": {
-    "title": "Order Successful!",
-    "message": "Thank you for your order. We will send you an order confirmation email as soon as possible.",
-    "continueShopping": "Continue Shopping"
-  },
   "hero": {
     "title1": "ICE CREAM",
     "title2": "made with",
@@ -140,7 +135,7 @@
   },
   "payment": {
     "processing": "Processing...",
-    "confirmOrder": "Confirm Order",
+    "confirmOrder": "Place order and get the QR code",
     "orderSummary": "Your Order",
     "quantity": "Quantity",
     "subtotal": "Subtotal",
@@ -156,8 +151,18 @@
     "expressShipping": "Express Shipping (1-2 days)",
     "paymentMethod": "Payment Method",
     "momo": "MoMo Wallet",
-    "qr": "QR Code",
-    "title": "Order Payment"
+    "qr": "Bank transfer by QR code",
+    "title": "Order Payment",
+    "qrHint": "The QR code appears as soon as you order. Scan it with a Vietnamese banking app.",
+    "notSupported": "Not supported yet",
+    "phoneHint": "8 to 20 digits, for example 0901 234 567",
+    "errors": {
+      "price_changed": "A price has just changed. Remove the item from your cart and add it again to see the new price.",
+      "item_unavailable": "Something in your cart has just sold out. Remove it and order again.",
+      "invalid_customer": "Please check your name, email, phone number and address.",
+      "not_signed_in": "Please log in to order. Your cart will be waiting.",
+      "unknown": "The order could not be placed. Please check your connection and try again."
+    }
   },
   "changePassword": {
     "updating": "Updating...",
@@ -182,7 +187,11 @@
   },
   "orderHistory": {
     "filterByStatus": "Filter by Status",
-    "allOrders": "All Orders"
+    "allOrders": "All Orders",
+    "awaitingPayment": "Awaiting payment",
+    "paymentExpired": "Payment expired",
+    "payNow": "Open the QR code to pay",
+    "order": "Order {{code}}"
   },
   "mix": {
     "title": "Mix your own ice cream",
@@ -218,6 +227,41 @@
     "soldOut": "Sold out",
     "cannotOrder": "Something in this mix is sold out.",
     "back": "Back"
+  },
+  "orderPayment": {
+    "title": "Scan to pay",
+    "intro": "Open your banking app and scan this code. The amount and the message are already filled in.",
+    "qrLabel": "QR code to transfer {{amount}}",
+    "saveQr": "Save QR image",
+    "notSaved": "The image could not be saved. Please take a screenshot.",
+    "samePhone": "On your phone? Save this image, then pick it in the QR scanner of your banking app.",
+    "amount": "Amount",
+    "message": "Transfer message",
+    "messageHint": "Keep it exactly like this, so the shop can find your order.",
+    "accountName": "Account holder",
+    "copy": "Copy",
+    "copied": "Copied {{text}}",
+    "notCopied": "Could not copy. Press and hold the text instead.",
+    "waiting": "Waiting for your payment",
+    "until": "This code works until {{time}} on {{date}}",
+    "canLeave": "You can close this page and open the code again from your",
+    "loading": "Loading the order",
+    "paidTitle": "Payment received, thank you!",
+    "paid": "The shop is preparing your order.",
+    "paidStamp": "Paid",
+    "viewOrders": "View my orders",
+    "orderMore": "Order more ice cream",
+    "expiredTitle": "This payment code has expired",
+    "expired": "If you have not paid, please place a new order. If you have, contact the shop and mention {{code}}.",
+    "orderAgain": "Order again",
+    "noAccountTitle": "Your order is saved",
+    "noAccount": "The shop has not set up its bank account yet, so there is no QR code. You do not need to transfer anything for now.",
+    "signInTitle": "Log in to see this order",
+    "signIn": "Only the person who placed an order can see it.",
+    "notFoundTitle": "Order not found",
+    "notFound": "The link is not right, or the order belongs to another account.",
+    "loadErrorTitle": "The order could not be loaded",
+    "loadError": "Please check your connection and try again."
   }
 }
 

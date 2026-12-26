@@ -57,6 +57,30 @@ export type Database = {
         }
         Relationships: []
       }
+      shop_bank_account: {
+        Row: {
+          id: boolean
+          bank_bin: string
+          bank_name: string
+          account_number: string
+          account_name: string
+        }
+        Insert: {
+          id?: boolean
+          bank_bin: string
+          bank_name: string
+          account_number: string
+          account_name: string
+        }
+        Update: {
+          id?: boolean
+          bank_bin?: string
+          bank_name?: string
+          account_number?: string
+          account_name?: string
+        }
+        Relationships: []
+      }
       orders: {
         Row: {
           id: string
@@ -77,6 +101,9 @@ export type Database = {
           payment_status: string
           order_status_id: number
           updated_at: string | null
+          payment_code: string | null
+          payment_expires_at: string | null
+          paid_at: string | null
         }
         Insert: {
           id?: string
@@ -97,6 +124,9 @@ export type Database = {
           payment_status: string
           order_status_id?: number
           updated_at?: string | null
+          payment_code?: string | null
+          payment_expires_at?: string | null
+          paid_at?: string | null
         }
         Update: {
           id?: string
@@ -117,6 +147,9 @@ export type Database = {
           payment_status?: string
           order_status_id?: number
           updated_at?: string | null
+          payment_code?: string | null
+          payment_expires_at?: string | null
+          paid_at?: string | null
         }
         Relationships: [
           {
@@ -266,7 +299,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_order: {
+        Args: {
+          p_items: Json
+          p_customer_name: string
+          p_email: string
+          p_phone: string
+          p_address: string
+          p_shipping_method: Database["public"]["Enums"]["shipping_method"]
+          p_expected_total: number
+        }
+        Returns: string
+      }
     }
     Enums: {
       // order_status: "pending" | "processing" | "completed" | "cancelled"
@@ -389,3 +433,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+

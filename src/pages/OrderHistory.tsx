@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useToast } from "@/components/ui/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
+import { paymentPath } from "@/lib/checkout";
+import { formatPrice } from "@/lib/price";
 import { Loader2, Filter, Package, Calendar, Clock } from "lucide-react";
 import { Database } from "@/integrations/supabase/types";
 import { MixContents, OrderItemPicture } from "@/components/OrderItem";
@@ -52,45 +54,34 @@ const ORDER_STATUSES: OrderStatus[] = [
   { id: 5, description_en: "refunded", description_vi: "hoàn tiền" }
 ];
 
-const OrderStatusBadge = ({ status }: { status: string }) => {
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case "pending":
-      case "đang chờ":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200";
-      case "processing":
-      case "đang xử lý":
-        return "bg-blue-100 text-blue-800 border-blue-200";
-      case "completed":
-      case "hoàn thành":
-        return "bg-green-100 text-green-800 border-green-200";
-      case "cancelled":
-      case "đã hủy":
-        return "bg-red-100 text-red-800 border-red-200";
-      case "refunded":
-      case "hoàn tiền":
-        return "bg-purple-100 text-purple-800 border-purple-200";
-      default:
-        return "bg-gray-100 text-gray-800 border-gray-200";
-    }
-  };
+const BADGE_COLORS: Record<number, { badge: string; dot: string }> = {
+  1: { badge: "bg-yellow-100 text-yellow-800 border-yellow-200", dot: "bg-yellow-500" },
+  2: { badge: "bg-blue-100 text-blue-800 border-blue-200", dot: "bg-blue-500" },
+  3: { badge: "bg-green-100 text-green-800 border-green-200", dot: "bg-green-500" },
+  4: { badge: "bg-red-100 text-red-800 border-red-200", dot: "bg-red-500" },
+  5: { badge: "bg-purple-100 text-purple-800 border-purple-200", dot: "bg-purple-500" },
+};
+
+const OrderStatusBadge = ({ order }: { order: Order }) => {
+  const { t, i18n } = useTranslation();
+  const { id, description_en, description_vi } = order.order_status_lov;
+  const colors = BADGE_COLORS[id] ?? BADGE_COLORS[1];
+  // Until the money is there, that is what matters about an order.
+  const text =
+    id === 1 && order.payment_status === "pending"
+      ? t(canStillPay(order) ? "orderHistory.awaitingPayment" : "orderHistory.paymentExpired")
+      : i18n.language === "en" ? description_en : description_vi;
 
   return (
-    <span 
-      className={`px-3 py-1 rounded-full text-xs font-medium border ${getStatusColor(status)} 
-        flex items-center w-fit gap-1.5`}
-    >
-      <span className={`w-1.5 h-1.5 rounded-full ${
-        status === 'pending' || status === 'đang chờ' ? 'bg-yellow-500' : 
-        status === 'processing' || status === 'đang xử lý' ? 'bg-blue-500' : 
-        status === 'completed' || status === 'hoàn thành' ? 'bg-green-500' : 
-        status === 'refunded' || status === 'hoàn tiền' ? 'bg-purple-500' :
-        'bg-red-500'}`} 
-      />
-      {status.charAt(0).toUpperCase() + status.slice(1)}
+    <span className={`px-3 py-1 rounded-full text-xs font-medium border ${colors.badge} flex items-center w-fit gap-1.5`}>
+      <span className={`w-1.5 h-1.5 rounded-full ${colors.dot}`} />
+      {text.charAt(0).toUpperCase() + text.slice(1)}
     </span>
   );
 };
+
+const canStillPay = (order: Order) =>
+  order.order_status_id === 1 && order.payment_status === "pending" && !!order.payment_expires_at && Date.parse(order.payment_expires_at) > Date.now();
 
 const OrderHistory = () => {
   const [orders, setOrders] = useState<Order[]>([]);
@@ -101,13 +92,7 @@ const OrderHistory = () => {
   const { t, i18n } = useTranslation();
   const isEnglish = i18n.language === 'en';
 
-  const formatPrice = (price: number) => {
-    if (isEnglish) {
-      return `$${price.toFixed(2)}`;
-    }
-    return `${price.toLocaleString()}đ`;
-  };
-
+  const money = (price: number) => formatPrice(price, isEnglish);
   useEffect(() => {
     const fetchOrders = async () => {
       const { data: { user } } = await supabase.auth.getUser();
@@ -257,9 +242,9 @@ const OrderHistory = () => {
                       <CardTitle className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex flex-col md:flex-row md:items-center gap-4">
                           <span className="text-lg font-bold text-orange-600">
-                            Order #{order.id.slice(0, 8)}
+                            {t("orderHistory.order", { code: order.payment_code ?? order.id.slice(0, 8) })}
                           </span>
-                          <OrderStatusBadge status={isEnglish ? order.order_status_lov.description_en : order.order_status_lov.description_vi} />
+                          <OrderStatusBadge order={order} />
                         </div>
                         <div className="flex items-center gap-6 text-sm text-gray-500">
                           <div className="flex items-center gap-2">
@@ -298,14 +283,14 @@ const OrderHistory = () => {
                                 <div>
                                   <p className="font-medium text-gray-800">{isEnglish ? item.name_en : item.name}</p>
                                   <MixContents mix={item.mix} />
-                                  <p className="text-sm text-gray-500">Quantity: {item.quantity}</p>
+                                  <p className="text-sm text-gray-500">{t('payment.quantity')}: {item.quantity}</p>
                                   <p className="text-sm font-medium text-orange-600 mt-1">
-                                    {formatPrice(isEnglish ? item.price_usd : item.price)} x {item.quantity}
+                                    {money(isEnglish ? item.price_usd : item.price)} x {item.quantity}
                                   </p>
                                 </div>
                               </div>
                               <span className="font-medium text-orange-600 text-lg">
-                                {formatPrice(isEnglish ? item.total_usd : item.total)}
+                                {money(isEnglish ? item.total_usd : item.total)}
                               </span>
                             </div>
                           ))}
@@ -314,16 +299,23 @@ const OrderHistory = () => {
                         <div className="space-y-3 pt-4 border-t border-orange-100">
                           <div className="flex justify-between text-gray-600">
                             <span>{t('payment.subtotal')}</span>
-                            <span>{formatPrice(isEnglish ? order.subtotal_usd : order.subtotal)}</span>
+                            <span>{money(isEnglish ? order.subtotal_usd : order.subtotal)}</span>
                           </div>
                           <div className="flex justify-between text-gray-600">
                             <span>{t('payment.shippingFee')}</span>
-                            <span>{formatPrice(isEnglish ? order.shipping_fee_usd : order.shipping_fee)}</span>
+                            <span>{money(isEnglish ? order.shipping_fee_usd : order.shipping_fee)}</span>
                           </div>
                           <div className="flex justify-between text-lg font-bold text-orange-600 pt-2 border-t border-orange-100">
                             <span>{t('payment.total')}</span>
-                            <span>{formatPrice(isEnglish ? order.total_usd : order.total)}</span>
+                            <span>{money(isEnglish ? order.total_usd : order.total)}</span>
                           </div>
+                          {canStillPay(order) && (
+                            <div className="pt-2 text-right">
+                              <Button asChild className="bg-orange-600 text-white hover:bg-orange-700">
+                                <Link to={paymentPath(order.id)}>{t('orderHistory.payNow')}</Link>
+                              </Button>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </CardContent>
@@ -338,4 +330,5 @@ const OrderHistory = () => {
   );
 };
 
-export default OrderHistory; 
+export default OrderHistory;
+
